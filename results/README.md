@@ -30,6 +30,9 @@ not be mixed in one table.
 | `results_pad_train_v210_leakfree_PLUS_drit.csv`, `..._cyclegan.csv`, `..._distancegan.csv`, `..._stargan-v2.csv` (+ `_per_fold`) | the chain (notch, then leak-free matching) on the course GAN sets of PLUS, variants 003, 003, 001, 001 |
 | `results_pad_train_v210_PLUS_development.csv` | ablation on PLUS, twins from all real PAI: notch only, notch + ring matching, ring x sector matching at rmin 0 and strengths 0.5 and 0.75, rmin 0.03, the retrained CycleGAN sets untouched |
 | `results_pad_train_v210_PLUS_cyclegan100.csv` | the retrained CycleGAN sets, stock and fixed smooth layer, after 40 more epochs (61 to 100, learning rate restarted), untouched |
+| `results_pad_train_v210_PLUS_cyclegan_spec1.csv`, `..._spec1_full.csv`, `..._spec1_scratch.csv` | the fixed-layer CycleGAN trained with the spectral profile loss (`--lambda_spec 1`): on 192 px crops, fine-tuned for 10 epochs on full-width images, trained from scratch on full-width images; untouched |
+| `results_pad_train_v210_PLUS_cyclegan_fsc_scratch.csv` | the control of the from-scratch run: the same training without the loss, untouched |
+| `results_pad_train_v210_leakfree_PLUS_cyclegan_fsc_scratch.csv` (+ `_per_fold`) | the chain (notch, then leak-free matching, rmin 0.05) on that control set |
 | `results_pad_train_v210_IDIAP_notch.csv` | notch only on IDIAP (harmful on all three extractors) |
 | `results_pad_train_v210_SCUT_dither.csv` | dither probe on SCUT, LBP only: flat 3x3 neighbourhoods flipped by one grey level with probability 0.4 and 1.0 |
 | `results_probe_PLUS_v210.csv` | radial-spectrum SVM probe: real attacks against untouched AE_Res, applied to the cleaned fold-0 set and the fixed-layer CycleGAN set before and after cleaning |
@@ -77,6 +80,18 @@ and `r0.05` the window variants, `cyclegan_fsc_clean*` the chain on the fixed-la
 (rmin 0.05, 0 and 0.02). `quality_PLUS_leakfree_v210_fold0.csv`, `quality_IDIAP_nmties_v210_fold0.csv`,
 `quality_SCUT_nmties_v210_fold0.csv` and `quality_SCUT_noise0.5.csv` are the 2.1.0 recipes on fold 0 (PSNR is
 inf for images the noise matching left unchanged: 10 on IDIAP, 274 on SCUT).
+`quality_SCUT_match_v210_fold0.csv` is the SCUT matching recipe,
+`quality_PLUS_gan_<gan>_leakfree_v210_fold0.csv` the chain on the four course GAN sets and
+`quality_PLUS_cyclegan_fsc_scratch_leakfree_v210_fold0.csv` the chain on the full-width control
+CycleGAN, all on fold 0.
+
+## Diagnostics
+
+`haralick_gap.json` is the output of `tools/haralick_gap.py`: per dataset and synthetic source the
+distance between the class centres in the standardised Haralick space, the median distance of a
+real attack to its sixth nearest bona fide and sixth nearest synthetic sample, the share of real
+attacks whose six nearest training samples are mostly bona fide, and the three features with the
+largest gap between bona fide and real attacks.
 
 ## Smoke test
 

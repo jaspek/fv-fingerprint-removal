@@ -1,4 +1,5 @@
-# Sets up the official CycleGAN code with the fixed smooth convolution variant, next to this folder.
+# Sets up the official CycleGAN code with the fixed smooth convolution variant and the spectral profile loss,
+# next to this folder.
 #
 #   cd retrain
 #   powershell -ExecutionPolicy Bypass -File cyclegan_fsc\setup_cyclegan.ps1
@@ -20,6 +21,7 @@ git checkout -q 2a7afba2895d52556dd5dfe07e8555ef657ced6f
 git apply --check (Join-Path $here "pytorch_cyclegan.patch")
 git apply (Join-Path $here "pytorch_cyclegan.patch")
 Copy-Item (Join-Path $here "fsc_networks.py") "models\fsc_networks.py" -Force
+Copy-Item (Join-Path $here "spectral_loss.py") "models\spectral_loss.py" -Force
 Invoke-WebRequest "https://raw.githubusercontent.com/popura/fixed-smooth-conv/f914a0ccc86946ca064f5376556bb3b88bb81caa/src/layer.py" -OutFile "models\fsc_layer.py"
 pip install dominate
-Write-Host "CycleGAN with --netG resnet_9blocks_fsc and --netD basic_fsc is ready in $(Get-Location)"
+Write-Host "CycleGAN with --netG resnet_9blocks_fsc, --netD basic_fsc and --lambda_spec is ready in $(Get-Location)"

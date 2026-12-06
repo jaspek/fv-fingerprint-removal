@@ -1,0 +1,7 @@
+dataset,extractor,protocol,train_attack,APCER,BPCER,ACER
+PLUS,fourier,baseline,spoof,0.04808429118773946,0.0907088122605364,0.06939655172413794
+PLUS,fourier,synthetic,leak-free,0.10409961685823754,0.06959770114942529,0.08684865900383142
+PLUS,haralick,baseline,spoof,0.0,0.0,0.0
+PLUS,haralick,synthetic,leak-free,0.0,0.0,0.0
+PLUS,lbp,baseline,spoof,0.0,0.0,0.0
+PLUS,lbp,synthetic,leak-free,0.007222222222222222,0.0,0.003611111111111111

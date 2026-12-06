@@ -35,6 +35,12 @@ Two frequency-domain operators, both leaving the phase untouched, plus one pixel
 - `dither` (probe only): flips flat 3x3 neighbourhoods by one grey level to change the share of
   equal-valued neighbours without touching the spectrum.
 
+On the generator side, a **spectral profile loss** (`retrain/cyclegan_fsc/spectral_loss.py`, option
+`--lambda_spec`): during CycleGAN training the log energy of the generated image in 32 rings times 8
+orientation sectors is compared with a running mean of the real attack images (L1 over the cells
+above 0.05 cycles per pixel). It follows the spectral regularisation of Durall et al. (CVPR 2020),
+with ring times sector cells in place of the radial profile.
+
 ## Results
 
 pad-train 2.1.0 (Python 3.12, scikit-learn 1.9.1) with its defaults: `fourier` with all 30 bands,
@@ -99,7 +105,9 @@ The chain of PLUS (notch, then leak-free spectrum matching) on the four GAN sets
 
 LBP and Haralick are closed for every GAN without per-GAN tuning; the Fourier detector keeps 19 to
 52 % with a fold spread of about 20 points, and the CycleGAN set, the least detectable one
-untouched, ends up worst.
+untouched, ends up worst. Image quality of the cleaned sets against the untouched ones on fold 0
+(`quality_PLUS_gan_<gan>_leakfree_v210_fold0.csv`): PSNR 32.3, 34.5, 34.5 and 33.2 dB, SSIM 0.88,
+0.93, 0.92 and 0.88 in the order of the table.
 
 Ablation on PLUS (`results_pad_train_v210_PLUS_development.csv`, twins drawn from all real attack
 images, so not leak-free), Fourier / LBP APCER: notch alone 98.0 / 95.1, notch + ring-energy
@@ -108,6 +116,14 @@ matching without sectors 84.7 / 0.7, ring times sector matching at full strength
 partial strengths 0.5 and 0.75 leave 94.3 / 82.5 and 34.2 / 21.4. Haralick is 0 in every row. On
 IDIAP the notch alone is harmful: Fourier 79.6 to 100, LBP 74.6 to 95.8, Haralick 51.3 to 98.3, the
 pressed-down bins are a fingerprint of their own (`results_pad_train_v210_IDIAP_notch.csv`).
+
+Why the scaled Haralick detector shows 0 on PLUS (`tools/haralick_gap.py`,
+`results/haralick_gap.json`): in the standardised feature space the class centres of bona fide and
+real attack images are 8.4 apart on PLUS, against 4.4 on IDIAP and 4.5 on SCUT. For a real attack
+the sixth nearest synthetic sample lies at 3.5 and the sixth nearest bona fide sample at 6.4, so the
+k-NN vote does not flip; on IDIAP the two distances are 2.6 and 2.9, on SCUT 4.2 and 3.3. The DRIT
+set is the exception on PLUS (9.3 against 8.1, APCER 98.1). The Haralick column on PLUS is
+therefore no test of the fingerprint.
 
 Generator side: a CycleGAN retrained on PLUS with the fixed smooth convolution layer of
 Kinoshita and Kiya (Osakabe et al., IWAIT 2021) loses the checkerboard peaks but keeps the
@@ -118,6 +134,26 @@ to 100 with the learning rate restarted changes nothing: Fourier 99.3 and 98.1 %
 10.4 % (stock and fixed layer), and the ring-energy deficit above 0.03 cycles per pixel stays at
 2 to 4 dB, 1 dB deeper for the fixed layer. The deficit is not a matter of training length
 (`results_pad_train_v210_PLUS_cyclegan100.csv`).
+
+The spectral profile loss on the fixed-layer CycleGAN, PLUS, APCER in percent, and the ring energy
+against real attacks in dB at rings 8, 24, 40 and 56 of 64:
+
+| generator | Fourier | LBP | Haralick | ring energy, dB |
+|---|---|---|---|---|
+| fixed layer, 192 px crops | 99.2 | 3.0 | 0.0 | -3.3 / -1.7 / -1.8 / -8.1 |
+| + spectral loss, 192 px crops | 84.3 | 0.5 | 0.0 | -2.6 / -1.9 / -0.9 / +0.0 |
+| + spectral loss, full width, 10 epochs of fine-tuning | 27.9 | 9.1 | 0.0 | -0.3 / +0.2 / +0.5 / +0.3 |
+| + spectral loss, full width, from scratch | 24.7 | 0.2 | 0.0 | -0.1 / +0.1 / +0.4 / +0.3 |
+| no loss, full width, from scratch (control) | 98.0 | 84.9 | 0.0 | -0.0 / +0.2 / -0.8 / -9.3 |
+| control, then notch + leak-free matching, rmin 0.05 | 10.4 | 0.7 | 0.0 | -0.5 / -0.5 / -0.5 / +0.1 |
+| baseline | 4.8 | 0.0 | 0.0 | |
+
+Trained on 192 px crops the loss closes the deficit only in that geometry: on full 736 x 192 images
+the same generator keeps it, so the generator has to be trained on full-width images. The last
+two generator rows differ only in the loss: the Fourier detector goes from 98.0 to 24.7 % with no
+post-processing. The post hoc chain on the control set reaches 10.4 % at a PSNR of 34.3 dB and an
+SSIM of 0.93. Fourier BPCER: 5.1 with the loss, 0.6 for the control, 7.0 for the chain, 9.1 for the
+baseline.
 
 Detector probe (`results_probe_PLUS_v210.csv`): a radial-spectrum SVM trained to separate real
 attacks from untouched AE_Res samples (accuracy 0.999) calls 12 % of the cleaned fold-0 samples
@@ -134,8 +170,8 @@ because the fold partition depends on the scikit-learn version, see
 
 | folder | content |
 |---|---|
-| `tools/` | removal operators (`apply_removal.py`), quality metrics, sweep scripts, runners for the harness, the batch driver `run_all_experiments.ps1` |
-| `retrain/` | CycleGAN data preparation and export, the fixed-smooth-convolution networks, the patch for the official CycleGAN code |
+| `tools/` | removal operators (`apply_removal.py`), quality metrics, sweep scripts, runners for the harness, the batch driver `run_all_experiments.ps1`, the Haralick distance diagnostic `haralick_gap.py` |
+| `retrain/` | CycleGAN data preparation and export, the fixed-smooth-convolution networks, the spectral profile loss, the patch for the official CycleGAN code |
 | `results/` | every result table as CSV, with an index |
 
 ## Data
@@ -199,7 +235,8 @@ the Python 3.12 with pad-train, and writes tables and logs below `results/`.
 
 `retrain/cyclegan_fsc/setup_cyclegan.ps1` clones the official CycleGAN code at the tested commit,
 applies the patch (two new network names, `--netG resnet_9blocks_fsc` and `--netD basic_fsc`: a
-hold kernel after every transposed convolution and before every stride-2 convolution) and fetches
+hold kernel after every transposed convolution and before every stride-2 convolution; and the
+options of the spectral profile loss in the CycleGAN model), copies `spectral_loss.py` and fetches
 the fixed-smooth-convolution layer from its original repository, which has no licence file and is
 therefore not redistributed here. Then, from `retrain/`:
 
@@ -227,9 +264,39 @@ python test.py --dataroot ../datasets/plus_fv --name plus_fsc --model test --mod
 python ../export_synthetic.py --results results_100/plus_fsc/test_100/images --data-root <root> --name CycleGAN-fsc-100 --dataset PLUS
 ```
 
+The spectral profile loss is switched on with `--lambda_spec 1` (`--spec_rings 32`, `--spec_sectors 8`,
+`--spec_rmin 0.05` and `--spec_ema 0.99` are the defaults); the training log then shows `spec_A` and
+`spec_B`, the weighted loss, and `db_A` and `db_B`, the signed deficit of the generated batch against
+the running real profile in dB. Training on full-width images (`--preprocess none`), from scratch,
+with the loss and as a control without it, then export and evaluation as above:
+
+```
+python train.py --dataroot ../datasets/plus_fv --name plus_fsc_spec1_scratch --model cycle_gan --netG resnet_9blocks_fsc --netD basic_fsc --input_nc 1 --output_nc 1 --preprocess none --no_flip --batch_size 8 --num_threads 8 --n_epochs 30 --n_epochs_decay 30 --save_epoch_freq 5 --lambda_spec 1
+python train.py --dataroot ../datasets/plus_fv --name plus_fsc_scratch --model cycle_gan --netG resnet_9blocks_fsc --netD basic_fsc --input_nc 1 --output_nc 1 --preprocess none --no_flip --batch_size 8 --num_threads 8 --n_epochs 30 --n_epochs_decay 30 --save_epoch_freq 5
+python test.py --dataroot ../datasets/plus_fv --name plus_fsc_spec1_scratch --model test --model_suffix _A --netG resnet_9blocks_fsc --input_nc 1 --output_nc 1 --preprocess none --no_dropout --num_test 2048 --no_flip
+python ../export_synthetic.py --results results/plus_fsc_spec1_scratch/test_latest/images --data-root <root> --name CycleGAN-fsc-spec1-scratch --dataset PLUS
+python ../../tools/run_pad_train_cleaned.py --data-root <root> --source CycleGAN-fsc-spec1-scratch --datasets PLUS --out ../../results/results_pad_train_v210_PLUS_cyclegan_spec1_scratch.csv
+```
+
+The control is tested and exported the same way under the name `CycleGAN-fsc-scratch`. Batch 8 at
+full width needs a large GPU; a 12 GB card runs batch 1. On Windows `--preprocess none`
+needs `--num_threads 0`. The crop-trained run is the first training command of this section with
+`--lambda_spec 1` added, the fine-tuned run continues it with `--preprocess none --batch_size 1
+--lr 0.0001 --n_epochs 5 --n_epochs_decay 5 --continue_train`.
+
+The post hoc chain on the control set, leak-free, from the repository root:
+
+```
+python tools/apply_removal.py --in <root>/CycleGAN-fsc-scratch/PLUS_matched/spoof/samples --out <root>/CycleGAN-fsc-scratch-notch/PLUS_matched/spoof/samples --op peaks:t=1.0,size=7,rmin=0.1
+python tools/run_pad_train_leakfree.py --data-root <root> --dataset PLUS --notched CycleGAN-fsc-scratch-notch --out-prefix CycleGAN-fsc-scratch-leakfree-v210 --out results/results_pad_train_v210_leakfree_PLUS_cyclegan_fsc_scratch.csv
+```
+
 ## References
 
 - Vorderleitner, Uhl: synthetic finger-vein PAI data and the SAC 2025 PAD study.
 - Osakabe, Tanaka, Kinoshita, Kiya: CycleGAN without checkerboard artifacts (IWAIT 2021), based
   on Kinoshita and Kiya, fixed smooth convolutional layer (ICASSP 2020).
 - Wesselkamp et al.: frequency-domain attacks on GAN fingerprints (2022).
+- Durall, Keuper, Keuper: Watch your Up-Convolution: CNN Based Generative Deep Neural Networks are
+  Failing to Reproduce Spectral Distributions (CVPR 2020), the spectral regularisation behind the
+  spectral profile loss.

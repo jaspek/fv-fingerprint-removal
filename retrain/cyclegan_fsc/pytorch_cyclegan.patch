@@ -1,3 +1,61 @@
+diff --git a/models/cycle_gan_model.py b/models/cycle_gan_model.py
+index 9fa37b1..df501c5 100644
+--- a/models/cycle_gan_model.py
++++ b/models/cycle_gan_model.py
+@@ -40,6 +40,11 @@ class CycleGANModel(BaseModel):
+         parser.set_defaults(no_dropout=True)  # default CycleGAN did not use dropout
+         if is_train:
+             parser.add_argument("--lambda_A", type=float, default=10.0, help="weight for cycle loss (A -> B -> A)")
++            parser.add_argument("--lambda_spec", type=float, default=0.0, help="weight of the spectral profile loss: ring x sector log energy of the generated image against a running mean of the real target domain (0 = off)")
++            parser.add_argument("--spec_rings", type=int, default=32, help="rings of the spectral profile (equal width over 0 .. 0.5*sqrt(2) cycles per pixel)")
++            parser.add_argument("--spec_sectors", type=int, default=8, help="orientation sectors of the spectral profile")
++            parser.add_argument("--spec_rmin", type=float, default=0.05, help="lowest ring centre, in cycles per pixel, that enters the spectral loss")
++            parser.add_argument("--spec_ema", type=float, default=0.99, help="momentum of the running real-domain profile")
+             parser.add_argument("--lambda_B", type=float, default=10.0, help="weight for cycle loss (B -> A -> B)")
+             parser.add_argument(
+                 "--lambda_identity",
+@@ -59,6 +64,9 @@ class CycleGANModel(BaseModel):
+         BaseModel.__init__(self, opt)
+         # specify the training losses you want to print out. The training/test scripts will call <BaseModel.get_current_losses>
+         self.loss_names = ["D_A", "G_A", "cycle_A", "idt_A", "D_B", "G_B", "cycle_B", "idt_B"]
++        self.lambda_spec = float(getattr(opt, "lambda_spec", 0.0)) if self.isTrain else 0.0
++        if self.lambda_spec > 0:
++            self.loss_names += ["spec_A", "spec_B", "db_A", "db_B"]   # db_*: signed deficit of the fake against the target, dB
+         # specify the images you want to save/display. The training/test scripts will call <BaseModel.get_current_visuals>
+         visual_names_A = ["real_A", "fake_B", "rec_A"]
+         visual_names_B = ["real_B", "fake_A", "rec_B"]
+@@ -92,6 +100,10 @@ class CycleGANModel(BaseModel):
+             self.criterionGAN = networks.GANLoss(opt.gan_mode).to(self.device)  # define GAN loss.
+             self.criterionCycle = torch.nn.L1Loss()
+             self.criterionIdt = torch.nn.L1Loss()
++            if self.lambda_spec > 0:
++                from .spectral_loss import SpectralProfileLoss
++                self.criterionSpec_A = SpectralProfileLoss(opt.spec_rings, opt.spec_sectors, opt.spec_rmin, opt.spec_ema)  # target real_B, applied to fake_B
++                self.criterionSpec_B = SpectralProfileLoss(opt.spec_rings, opt.spec_sectors, opt.spec_rmin, opt.spec_ema)  # target real_A, applied to fake_A
+             # initialize optimizers; schedulers will be automatically created by function <BaseModel.setup>.
+             self.optimizer_G = torch.optim.Adam(itertools.chain(self.netG_A.parameters(), self.netG_B.parameters()), lr=opt.lr, betas=(opt.beta1, 0.999))
+             self.optimizer_D = torch.optim.Adam(itertools.chain(self.netD_A.parameters(), self.netD_B.parameters()), lr=opt.lr, betas=(opt.beta1, 0.999))
+@@ -175,8 +187,19 @@ class CycleGANModel(BaseModel):
+         self.loss_cycle_A = self.criterionCycle(self.rec_A, self.real_A) * lambda_A
+         # Backward cycle loss || G_A(G_B(B)) - B||
+         self.loss_cycle_B = self.criterionCycle(self.rec_B, self.real_B) * lambda_B
++        # Spectral profile loss: fake_B against the running real_B profile, fake_A against real_A
++        if self.lambda_spec > 0:
++            self.criterionSpec_A.update(self.real_B)
++            self.criterionSpec_B.update(self.real_A)
++            self.loss_spec_A = self.criterionSpec_A(self.fake_B) * self.lambda_spec
++            self.loss_spec_B = self.criterionSpec_B(self.fake_A) * self.lambda_spec
++            self.loss_db_A = self.criterionSpec_A.deficit_db(self.fake_B)
++            self.loss_db_B = self.criterionSpec_B.deficit_db(self.fake_A)
++        else:
++            self.loss_spec_A = 0
++            self.loss_spec_B = 0
+         # combined loss and calculate gradients
+-        self.loss_G = self.loss_G_A + self.loss_G_B + self.loss_cycle_A + self.loss_cycle_B + self.loss_idt_A + self.loss_idt_B
++        self.loss_G = self.loss_G_A + self.loss_G_B + self.loss_cycle_A + self.loss_cycle_B + self.loss_idt_A + self.loss_idt_B + self.loss_spec_A + self.loss_spec_B
+         self.loss_G.backward()
+ 
+     def optimize_parameters(self):
 diff --git a/models/networks.py b/models/networks.py
 index ec1686f..20fd3a4 100644
 --- a/models/networks.py

@@ -1,0 +1,7 @@
+dataset,extractor,protocol,train_attack,APCER,BPCER,ACER
+PLUS,fourier,baseline,spoof,0.048084291187739464,0.0907088122605364,0.06939655172413792
+PLUS,fourier,synthetic,CycleGAN-fsc-scratch,0.9803256704980843,0.005555555555555555,0.4929406130268199
+PLUS,haralick,baseline,spoof,0.0,0.0,0.0
+PLUS,haralick,synthetic,CycleGAN-fsc-scratch,0.0,0.0022222222222222222,0.0011111111111111111
+PLUS,lbp,baseline,spoof,0.0,0.0,0.0
+PLUS,lbp,synthetic,CycleGAN-fsc-scratch,0.8490804597701149,0.0,0.42454022988505746
