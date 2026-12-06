@@ -2,13 +2,14 @@
  "PLUS": {
   "n_bona_fide": 393,
   "n_real_attack": 393,
+  "k": 6,
   "sources": {
    "AE_Res": {
     "n_synthetic": 400,
     "centre_bona_fide_to_real_attack": 8.351418992618456,
     "centre_synthetic_to_real_attack": 5.1254046164750555,
-    "median_dist_to_6th_bona_fide": 6.433463374390362,
-    "median_dist_to_6th_synthetic": 3.525879940374354,
+    "median_dist_to_kth_bona_fide": 6.433463374390362,
+    "median_dist_to_kth_synthetic": 3.525879940374354,
     "share_real_attacks_nearer_bona_fide": 0.0,
     "top_features": [
      {
@@ -38,8 +39,8 @@
     "n_synthetic": 360,
     "centre_bona_fide_to_real_attack": 10.893641591628526,
     "centre_synthetic_to_real_attack": 11.59317703923587,
-    "median_dist_to_6th_bona_fide": 8.095529787786031,
-    "median_dist_to_6th_synthetic": 9.273720837914631,
+    "median_dist_to_kth_bona_fide": 8.095529787786031,
+    "median_dist_to_kth_synthetic": 9.273720837914631,
     "share_real_attacks_nearer_bona_fide": 0.9567430025445293,
     "top_features": [
      {
@@ -70,14 +71,15 @@
  "IDIAP": {
   "n_bona_fide": 240,
   "n_real_attack": 240,
+  "k": 1,
   "sources": {
    "AE_Res": {
     "n_synthetic": 400,
     "centre_bona_fide_to_real_attack": 4.352389922777505,
     "centre_synthetic_to_real_attack": 4.440408734673588,
-    "median_dist_to_6th_bona_fide": 2.931719135933154,
-    "median_dist_to_6th_synthetic": 2.6291472138808136,
-    "share_real_attacks_nearer_bona_fide": 0.32916666666666666,
+    "median_dist_to_kth_bona_fide": 2.024887498833849,
+    "median_dist_to_kth_synthetic": 2.2202793218679524,
+    "share_real_attacks_nearer_bona_fide": 0.6083333333333333,
     "top_features": [
      {
       "name": "Correlation",
@@ -106,8 +108,8 @@
     "n_synthetic": 380,
     "centre_bona_fide_to_real_attack": 4.1285173549412155,
     "centre_synthetic_to_real_attack": 5.748508582397068,
-    "median_dist_to_6th_bona_fide": 2.4916336667000234,
-    "median_dist_to_6th_synthetic": 4.965746146612721,
+    "median_dist_to_kth_bona_fide": 1.5311525087298214,
+    "median_dist_to_kth_synthetic": 4.747439525745175,
     "share_real_attacks_nearer_bona_fide": 1.0,
     "top_features": [
      {
@@ -138,14 +140,15 @@
  "SCUT": {
   "n_bona_fide": 3600,
   "n_real_attack": 3600,
+  "k": 1,
   "sources": {
    "AE_Res": {
     "n_synthetic": 400,
     "centre_bona_fide_to_real_attack": 4.5040033156607855,
     "centre_synthetic_to_real_attack": 5.986181375616365,
-    "median_dist_to_6th_bona_fide": 3.26714931020536,
-    "median_dist_to_6th_synthetic": 4.156038368979525,
-    "share_real_attacks_nearer_bona_fide": 0.7691666666666667,
+    "median_dist_to_kth_bona_fide": 2.8270312562563724,
+    "median_dist_to_kth_synthetic": 2.9850377371574375,
+    "share_real_attacks_nearer_bona_fide": 0.5641666666666667,
     "top_features": [
      {
       "name": "Contrast",
@@ -174,9 +177,9 @@
     "n_synthetic": 360,
     "centre_bona_fide_to_real_attack": 4.459184504207715,
     "centre_synthetic_to_real_attack": 6.900139896476332,
-    "median_dist_to_6th_bona_fide": 3.2913115859073105,
-    "median_dist_to_6th_synthetic": 5.505264844359516,
-    "share_real_attacks_nearer_bona_fide": 0.9863888888888889,
+    "median_dist_to_kth_bona_fide": 2.8672985708497656,
+    "median_dist_to_kth_synthetic": 4.402775922851934,
+    "share_real_attacks_nearer_bona_fide": 0.9208333333333333,
     "top_features": [
      {
       "name": "Contrast",

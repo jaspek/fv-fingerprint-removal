@@ -36,9 +36,12 @@ import pad_train
 from pad_train.config import settings
 from pad_train.data import image_files, parallel_map, read_image
 from pad_train.evaluation import ID_COLUMNS, METRIC_COLUMNS, cross_validate, extract_features
-from pad_train.features.registry import get_extractor
+from pad_train.features.registry import available_extractors, get_extractor
 
 TOOLS = Path(__file__).resolve().parent
+# The 13 mahotas statistics are registered as "haralick" in the released pad-train 2.x and as "haralick_mahotas" in
+# its development version; use whichever this installation has.
+HARALICK = "haralick_mahotas" if "haralick_mahotas" in available_extractors() else "haralick"
 COLUMNS = [*ID_COLUMNS, "fold", *METRIC_COLUMNS]
 
 
@@ -51,7 +54,7 @@ def main():
     ap.add_argument("--spoof-dir", default=None, help="real PAI folder with one sub-folder per subject (default: PLUS layout)")
     ap.add_argument("--match", default="strength=1.0,mode=1,energy=1,sectors=8,rmin=0.05", help="specmatch options")
     ap.add_argument("--op-name", default="specmatch", help="operator that takes --ref: specmatch, specfill or noisematch")
-    ap.add_argument("--extractors", nargs="+", default=["fourier", "haralick_mahotas", "lbp"])
+    ap.add_argument("--extractors", nargs="+", default=["fourier", HARALICK, "lbp"])
     ap.add_argument("--out-prefix", default="AE_Res-leakfree")
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true", help="only print the fold split and the planned commands")

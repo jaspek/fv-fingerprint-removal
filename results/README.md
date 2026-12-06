@@ -89,8 +89,9 @@ CycleGAN, all on fold 0.
 
 `haralick_gap.json` is the output of `tools/haralick_gap.py`: per dataset and synthetic source the
 distance between the class centres in the standardised Haralick space, the median distance of a
-real attack to its sixth nearest bona fide and sixth nearest synthetic sample, the share of real
-attacks whose six nearest training samples are mostly bona fide, and the three features with the
+real attack to its k-th nearest bona fide and k-th nearest synthetic sample (k of the PAD: 6 on
+PLUS, 1 on IDIAP and SCUT), the share of real attacks whose k nearest training samples are mostly
+bona fide, and the three features with the
 largest gap between bona fide and real attacks.
 
 ## Smoke test

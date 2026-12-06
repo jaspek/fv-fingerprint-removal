@@ -12,6 +12,11 @@ from pathlib import Path
 
 import pad_train
 from pad_train.config import DataSource, settings
+from pad_train.features.registry import available_extractors
+
+# The 13 mahotas statistics are registered as "haralick" in the released pad-train 2.x and as "haralick_mahotas" in
+# its development version; use whichever this installation has.
+HARALICK = "haralick_mahotas" if "haralick_mahotas" in available_extractors() else "haralick"
 
 
 def main():
@@ -19,7 +24,7 @@ def main():
     ap.add_argument("--data-root", required=True)
     ap.add_argument("--source", action="append", required=True, help="folder name below the data root (repeatable)")
     ap.add_argument("--datasets", nargs="+", default=["PLUS"])
-    ap.add_argument("--extractors", nargs="+", default=["fourier", "haralick_mahotas", "lbp"])
+    ap.add_argument("--extractors", nargs="+", default=["fourier", HARALICK, "lbp"])
     ap.add_argument("--per-fold", action="store_true")
     ap.add_argument("--scale", action="store_true", help="standardise the features before the k-NN (StandardScaler fitted on the training fold only)")
     ap.add_argument("--out", required=True)

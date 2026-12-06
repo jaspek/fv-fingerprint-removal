@@ -44,7 +44,9 @@ with ring times sector cells in place of the radial profile.
 ## Results
 
 pad-train 2.1.0 (Python 3.12, scikit-learn 1.9.1) with its defaults: `fourier` with all 30 bands,
-Haralick scaled per fold, LBP raw. All cleaned rows are leak-free: the twins, or the noise level,
+`haralick` (the 13 mahotas statistics, mean over the four directions) scaled per fold, `lbp` raw.
+The `_best` and `_worst` variants of the Fourier and Haralick extractors are not used. The k of the
+k-NN is the package default per dataset: 6 on PLUS, 1 on IDIAP and SCUT. All cleaned rows are leak-free: the twins, or the noise level,
 of each cross-validation fold come only from that fold's training subjects. APCER in percent of a
 PAD trained on the synthetic set and tested on real attacks, five subject-disjoint folds,
 baseline = trained on real attacks.
@@ -119,10 +121,10 @@ pressed-down bins are a fingerprint of their own (`results_pad_train_v210_IDIAP_
 
 Why the scaled Haralick detector shows 0 on PLUS (`tools/haralick_gap.py`,
 `results/haralick_gap.json`): in the standardised feature space the class centres of bona fide and
-real attack images are 8.4 apart on PLUS, against 4.4 on IDIAP and 4.5 on SCUT. For a real attack
-the sixth nearest synthetic sample lies at 3.5 and the sixth nearest bona fide sample at 6.4, so the
-k-NN vote does not flip; on IDIAP the two distances are 2.6 and 2.9, on SCUT 4.2 and 3.3. The DRIT
-set is the exception on PLUS (9.3 against 8.1, APCER 98.1). The Haralick column on PLUS is
+real attack images are 8.4 apart on PLUS, against 4.4 on IDIAP and 4.5 on SCUT. Measured with the k
+of the PAD, the k-th nearest synthetic sample of a real attack lies at 3.5 on PLUS and the k-th
+nearest bona fide sample at 6.4, so the vote does not flip; on IDIAP the two distances are 2.2 and
+2.0, on SCUT 3.0 and 2.8. The DRIT set is the exception on PLUS (9.3 against 8.1, APCER 98.1). The Haralick column on PLUS is
 therefore no test of the fingerprint.
 
 Generator side: a CycleGAN retrained on PLUS with the fixed smooth convolution layer of
@@ -189,6 +191,10 @@ matplotlib. The harness needs Python 3.12 as well:
 ```
 pip install --upgrade pad-train
 ```
+
+The runners default to `fourier`, the mahotas Haralick extractor and `lbp`. The Haralick one is
+registered as `haralick` in the released pad-train 2.x and as `haralick_mahotas` in its development
+version; the scripts use whichever name the installation has.
 
 ## Reproducing the results
 
