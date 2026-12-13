@@ -1,0 +1,8 @@
+﻿dataset extractor  protocol            train_attack    APCER    BPCER     ACER
+   PLUS   fourier  baseline                   spoof 0.048084 0.090709 0.069397
+   PLUS   fourier synthetic CycleGAN-fsc-feat3-PLUS 0.211609 0.069751 0.140680
+   PLUS  haralick  baseline                   spoof 0.000000 0.000000 0.000000
+   PLUS  haralick synthetic CycleGAN-fsc-feat3-PLUS 0.000000 0.000000 0.000000
+   PLUS       lbp  baseline                   spoof 0.000000 0.000000 0.000000
+   PLUS       lbp synthetic CycleGAN-fsc-feat3-PLUS 0.000000 0.000000 0.000000
+-> F:\FH_Salzburg\Media_Security\Proseminar\fv-fingerprint-removal\results\results_pad_train_v210_PLUS_cyclegan_feat3.csv

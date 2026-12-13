@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator-Side Fingerprint Removal via Differentiable PAD-Feature Losses</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --slide-bg: #ffffff;
+      --ink: #172030;
+      --muted: #526075;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --teal: #0b7a75;
+      --teal-soft: #e6f5f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --border: #d8e0ea;
+      --code-bg: #f1f5f9;
+      --shadow: 0 18px 45px rgba(15, 35, 65, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 56px 24px;
+    }
+
+    .slide {
+      display: none;
+      width: min(1240px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 80px);
+      background: var(--slide-bg);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 36px 46px 44px 46px;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    /* Top / Bottom Chrome */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .slide-header .tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .slide-header h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      min-height: 0;
+    }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 12px;
+    }
+
+    /* Title slide */
+    .title-slide {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f6fc 60%, #e7f3f2 100%);
+      justify-content: space-between;
+      padding: 52px 58px 42px 58px;
+    }
+    .title-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .title-slide h1 {
+      margin: 0 0 14px 0;
+      font-size: 40px;
+      line-height: 1.14;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .title-sub {
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 880px;
+      margin: 0;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+    .pill strong { color: var(--accent); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: stretch; }
+    .grid-12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: stretch; }
+    .card {
+      background: #fafbfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.accent { background: var(--accent-soft); border-color: #bfd7ee; }
+    .card.teal { background: var(--teal-soft); border-color: #b2dfdb; }
+    .card.amber { background: var(--amber-soft); border-color: #fcd34d; }
+    .card.green { background: var(--green-soft); border-color: #86efac; }
+    .card.red { background: var(--red-soft); border-color: #fca5a5; }
+
+    .card h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card p, .card li {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: #263244;
+    }
+    ul.compact {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    code, .mono {
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 12.2px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f3a62;
+    }
+    .eq-box {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13px;
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 6px;
+      color: #0f172a;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 10.3px;
+      line-height: 1.28;
+      padding: 9px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre;
+    }
+    .code-block .kw { color: #93c5fd; }
+    .code-block .fn { color: #5eead4; }
+    .code-block .str { color: #fcd34d; }
+    .code-block .num-lit { color: #fca5a5; }
+    .code-block .cm { color: #94a3b8; }
+    .code-block .hl {
+      background: rgba(56, 189, 248, 0.14);
+      display: inline-block;
+      width: 100%;
+    }
+    .formula-banner {
+      background: #f8fafc;
+      border: 1.5px solid #bfd7ee;
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .formula-banner .sub-note {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .f-std { color: #475569; }
+    .f-spec { color: var(--accent); }
+    .f-pad { color: var(--teal); }
+    .grid-code { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 16px; align-items: stretch; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #eef3f9;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .good { color: var(--green); font-weight: 700; }
+    .warn { color: var(--amber); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.done { background: var(--green-soft); color: var(--green); }
+    .badge.run { background: var(--amber-soft); color: var(--amber); }
+    .badge.wait { background: #e2e8f0; color: #475569; }
+
+    /* SVG helpers */
+    .diagram-wrap {
+      background: #fafcff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg { max-width: 100%; height: auto; display: block; }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(23, 32, 48, 0.9);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      backdrop-filter: blur(6px);
+      z-index: 20;
+    }
+    .nav-bar button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .nav-bar button:hover { background: rgba(255, 255, 255, 0.28); }
+    .progress-track {
+      width: 120px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #38bdf8;
+      width: 9.1%;
+      transition: width 0.2s ease;
+    }
+
+    @media print {
+      body { background: #fff; overflow: visible; }
+      .nav-bar { display: none !important; }
+      .stage { display: block; padding: 0; width: auto; height: auto; }
+      .slide {
+        display: flex !important;
+        width: 100%;
+        height: 100vh;
+        max-height: none;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide title-slide active" data-title="Title">
+      <div>
+        <span class="title-kicker">Proseminar Media Security &middot; WS 2026/27 &middot; University of Salzburg</span>
+        <h1>Generator-Side Fingerprint Removal via Differentiable PAD-Feature Losses</h1>
+        <p class="title-sub">
+          Retraining CycleGAN directly against differentiable Fourier, Uniform LBP, and Mahotas Haralick surrogates &mdash; eliminating post-processing while preserving real attack detectability under <code>pad-train 2.1.0</code>.
+        </p>
+        <div class="pill-row">
+          <div class="pill"><strong>Branch:</strong> <code>cyclegan-feature-losses</code></div>
+          <div class="pill"><strong>Harness:</strong> <code>pad-train 2.1.0</code> (all 30 Fourier bands, scaled Haralick, raw LBP)</div>
+          <div class="pill"><strong>Goal:</strong> Zero post-processing (pure <code>G_A(bona fide)</code>)</div>
+          <div class="pill"><strong>Datasets:</strong> IDIAP, PLUS, SCUT</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card accent">
+          <h3>Why Retrain?</h3>
+          <p>Post-hoc spectral matching closes Fourier &amp; Haralick on PLUS/IDIAP, but leaves generator-level texture artifacts and requires real twin images at inference time.</p>
+        </div>
+        <div class="card teal">
+          <h3>Core Technical Challenge</h3>
+          <p>LBP uses non-differentiable step thresholding (<code>I_p &ge; I_c</code>) and histograms; Haralick uses discrete 256&times;256 integer GLCM binning.</p>
+        </div>
+        <div class="card green">
+          <h3>Our Solution</h3>
+          <p>Exact-Forward / Smooth-Backward STE surrogates + <code>O(H&middot;W)</code> bilinear GLCM + queue-based distribution matching + learnable noise head.</p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span><code>fv-fingerprint-removal</code> &middot; Progress Update</span>
+        <span>Slide 1 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROGRESS SINCE LAST CHECKPOINT -->
+    <section class="slide" data-title="Progress Since Last Checkpoint">
+      <div class="slide-header">
+        <h2>Progress Since Last Checkpoint (<code>main @ a9995d2</code>)</h2>
+        <span class="tag">Status &amp; Milestones</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Where We Were (<code>main</code>)</h3>
+            <ul class="compact">
+              <li>Post-hoc operators (<code>peaks</code>, <code>specmatch</code>, <code>noisematch</code>, <code>specfill</code>) closed PLUS &amp; IDIAP, leaving SCUT LBP at 100% and Haralick at ~25&ndash;30%.</li>
+              <li>Generator side had only fixed-smooth-conv CycleGAN + <code>SpectralProfileLoss</code> (ring&times;sector EMA L1) on PLUS &rarr; cut Fourier APCER from 98% to <strong>24.7%</strong>, but ignored LBP and Haralick.</li>
+              <li>Local environment used editable <code>pad-train 1.2.0</code> (lower-thirds Fourier on IDIAP/SCUT).</li>
+              <li>Deterministic <code>ResnetGeneratorFSC</code> lacked stochastic noise synthesis.</li>
+            </ul>
+          </div>
+          <div class="card teal">
+            <h3>What We Built on <code>cyclegan-feature-losses</code></h3>
+            <ul class="compact">
+              <li><strong>Upgraded to <code>pad-train 2.1.0</code></strong> for consistent evaluation across all datasets.</li>
+              <li><strong>Three differentiable PAD surrogates</strong> (<code>feature_losses.py</code>): exact 30-band Fourier, Uniform LBP <code>(8,1)+(16,2)</code>, and 13-stat 256-level Haralick.</li>
+              <li><strong>Distribution matching</strong> (<code>moments</code> / <code>mmd</code>) with real/fake FIFO queues + <code>LearnedNoiseHead</code> inside <code>G_A</code>.</li>
+              <li><strong>Lossless <code>--preprocess pad4</code> + <code>testA</code> fix</strong>, preventing bicubic smoothing and <code>trainB</code> overwrites.</li>
+              <li><strong>RTX 3090 + 32-CPU acceleration</strong> (<code>bfloat16</code> AMP, <code>--preload_ram</code>, 32-thread export/eval) &amp; full command logging (<code>executed_commands.txt</code>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card accent" style="padding: 10px 16px;">
+          <p><strong>Current Execution State:</strong> All three datasets complete under <code>pad-train 2.1.0</code> with zero post-processing &mdash; <code>IDIAP</code> (Fourier <strong>0.0%</strong>, LBP <strong>56.7%</strong>, Haralick <strong>4.2%</strong>), <code>PLUS</code> (Fourier <strong>21.2%</strong>, LBP <strong>0.0%</strong>, Haralick <strong>0.0%</strong>), and <code>SCUT</code> (Fourier <strong>12.6%</strong>, LBP <strong>72.8%</strong>, Haralick <strong>0.7%</strong>).</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>retrain/cyclegan_fsc/</code> &middot; <code>retrain/run_feature_loss_experiments.ps1</code></span>
+        <span>Slide 2 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE -->
+    <section class="slide" data-title="Training Architecture">
+      <div class="slide-header">
+        <h2>End-to-End CycleGAN Feature-Loss Architecture</h2>
+        <span class="tag">System Overview</span>
+      </div>
+      <div class="slide-body">
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1060 330" width="100%" aria-label="CycleGAN Differentiable Feature-Loss Architecture">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7a75"/>
+              </marker>
+              <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+            </defs>
+
+            <!-- Inputs -->
+            <rect x="18" y="65" width="145" height="62" rx="8" fill="#e8f1fa" stroke="#0f4c81" stroke-width="1.6"/>
+            <text x="90" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#172030">Bona Fide (real_A)</text>
+            <text x="90" y="110" text-anchor="middle" font-size="11" fill="#475569">pad4 + RAM preloaded</text>
+
+            <rect x="18" y="215" width="145" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+            <text x="90" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#172030">Real PAI (real_B)</text>
+            <text x="90" y="260" text-anchor="middle" font-size="11" fill="#475569">Target domain</text>
+
+            <!-- Generator -->
+            <rect x="205" y="48" width="210" height="96" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="2"/>
+            <text x="310" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f4c81">Generator G_A (AMP bf16)</text>
+            <text x="310" y="96" text-anchor="middle" font-size="11.5" fill="#172030">ResNet-9 + Fixed Smooth Conv</text>
+            <rect x="223" y="108" width="174" height="26" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+            <text x="310" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">+ LearnedNoiseHead (before Tanh)</text>
+
+            <!-- fake_B -->
+            <rect x="455" y="65" width="115" height="62" rx="8" fill="#e6f5f4" stroke="#0b7a75" stroke-width="1.8"/>
+            <text x="512" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#0b7a75">fake_B</text>
+            <text x="512" y="111" text-anchor="middle" font-size="11" fill="#334155">Synthetic PAI</text>
+
+            <!-- Standard CycleGAN losses -->
+            <rect x="438" y="165" width="150" height="58" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+            <text x="513" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">CycleGAN Losses</text>
+            <text x="513" y="207" text-anchor="middle" font-size="11" fill="#475569">D_A (FSC), Cycle, Idt</text>
+
+            <!-- Differentiable Feature Extractors -->
+            <rect x="625" y="18" width="215" height="54" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5"/>
+            <text x="732" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f4c81">SpectralProfileLoss (0.5)</text>
+            <text x="732" y="58" text-anchor="middle" font-size="11" fill="#475569">32 rings &times; 8 sectors log energy</text>
+
+            <rect x="625" y="84" width="215" height="54" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5"/>
+            <text x="732" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f4c81">DifferentiableFourier (1.0)</text>
+            <text x="732" y="124" text-anchor="middle" font-size="11" fill="#475569">30 pixel-radius bands, log1p, L2</text>
+
+            <rect x="625" y="150" width="215" height="54" rx="8" fill="#ffffff" stroke="#0b7a75" stroke-width="1.5"/>
+            <text x="732" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b7a75">DifferentiableLBP (2.5)</text>
+            <text x="732" y="190" text-anchor="middle" font-size="11" fill="#475569">Exact-fwd / Smooth-bwd (28 bins)</text>
+
+            <rect x="625" y="216" width="215" height="54" rx="8" fill="#ffffff" stroke="#0b7a75" stroke-width="1.5"/>
+            <text x="732" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b7a75">DifferentiableHaralick (0.5)</text>
+            <text x="732" y="256" text-anchor="middle" font-size="11" fill="#475569">O(HW) soft GLCM, 13 mahotas stats</text>
+
+            <!-- Distribution matching & Queues -->
+            <rect x="876" y="68" width="166" height="196" rx="10" fill="#e8f1fa" stroke="#0f4c81" stroke-width="1.8"/>
+            <text x="959" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">Distribution Match</text>
+            <text x="959" y="115" text-anchor="middle" font-size="11" fill="#172030">(float32, standardized)</text>
+            <rect x="890" y="130" width="138" height="36" rx="6" fill="#fff" stroke="#94a3b8"/>
+            <text x="959" y="152" text-anchor="middle" font-size="11" font-weight="600" fill="#172030">Real Queue (256)</text>
+            <rect x="890" y="176" width="138" height="36" rx="6" fill="#fff" stroke="#94a3b8"/>
+            <text x="959" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#172030">Fake Queue (32)</text>
+            <text x="959" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">Mean + Std + Cov</text>
+            <text x="959" y="252" text-anchor="middle" font-size="10.5" fill="#334155">+ 0.25 MSE + ST scale</text>
+
+            <!-- Arrows -->
+            <line x1="163" y1="96" x2="202" y2="96" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="415" y1="96" x2="452" y2="96" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr)"/>
+            <line x1="512" y1="127" x2="512" y2="162" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+
+            <path d="M 570 96 L 598 96 L 598 45 L 622 45" fill="none" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr)"/>
+            <line x1="570" y1="96" x2="622" y2="111" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#arr)"/>
+            <path d="M 570 96 L 598 96 L 598 177 L 622 177" fill="none" stroke="#0b7a75" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+            <path d="M 570 96 L 598 96 L 598 243 L 622 243" fill="none" stroke="#0b7a75" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+            <line x1="840" y1="111" x2="873" y2="111" stroke="#0f4c81" stroke-width="1.6" marker-end="url(#arr)"/>
+            <line x1="840" y1="177" x2="873" y2="177" stroke="#0b7a75" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+            <line x1="840" y1="243" x2="873" y2="243" stroke="#0b7a75" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+
+            <!-- real_B into Real Queue -->
+            <path d="M 163 255 L 605 255 L 605 292 L 959 292 L 959 267" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+            <text x="530" y="308" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">no_grad() updates target statistics from real_B</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Precision Isolation</h3>
+            <p>Convs run in <code>bfloat16</code> (<code>--amp</code>) for RTX 3090 speed; FFT, LBP, and Haralick explicitly cast to <code>float32</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Target Direction (<code>AtoB</code>)</h3>
+            <p>Only <code>fake_B = G_A(real_A)</code> becomes synthetic attack data, halving feature-loss compute &amp; VRAM.</p>
+          </div>
+          <div class="card">
+            <h3>Zero Post-Processing</h3>
+            <p>At test time (<code>test.py</code>), <code>G_A</code> runs directly on <code>testA</code> and crops padding back if needed.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>models/cycle_gan_model.py</code> &middot; <code>models/fsc_networks.py</code></span>
+        <span>Slide 3 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: JOINT GENERATOR LOSS & CODE -->
+    <section class="slide" data-title="Joint Generator Loss & Code">
+      <div class="slide-header">
+        <h2>Joint Generator Objective &amp; Single-Step Implementation</h2>
+        <span class="tag">Joint Loss &amp; Code</span>
+      </div>
+      <div class="slide-body" style="gap: 10px;">
+        <div class="formula-banner">
+          <div>
+            &Lscr;<sub>G</sub> =
+            <span class="f-std">&Lscr;<sub>GAN</sub> + 10&middot;&Lscr;<sub>cycle</sub> + 5&middot;&Lscr;<sub>idt</sub></span> +
+            <span class="f-spec">0.5&middot;&Lscr;<sub>spec</sub> + 1.0&middot;&Lscr;<sub>Fourier</sub></span> +
+            <span class="f-pad">2.5&middot;&Lscr;<sub>LBP</sub> + 0.5&middot;&Lscr;<sub>Haralick</sub></span>
+          </div>
+          <div class="sub-note">
+            &Lscr;<sub>GAN</sub>, &Lscr;<sub>cycle</sub>, &Lscr;<sub>idt</sub>, &Lscr;<sub>spec</sub> act on both directions (<code>A&harr;B</code>);
+            &Lscr;<sub>Fourier</sub>, &Lscr;<sub>LBP</sub>, &Lscr;<sub>Haralick</sub> match <code>fake_B = G_A(real_A)</code> to <code>real_B</code> queues (<code>--feat_direction AtoB</code>) in one <code>loss_G.backward()</code> pass.
+          </div>
+        </div>
+
+        <div class="grid-code">
+          <div class="card" style="padding: 10px 12px; gap: 6px;">
+            <h3><code>models/cycle_gan_model.py</code> &mdash; <code>__init__</code> (L144&ndash;149) &amp; <code>backward_G</code> (L249&ndash;274)</h3>
+            <pre class="code-block"><span class="cm"># __init__: register all three differentiable PAD feature losses</span>
+<span class="kw">if</span> self.lambda_fourier &gt; <span class="num-lit">0</span>:
+    <span class="fn">_make_feat_pair</span>(<span class="str">"four"</span>, self.lambda_fourier, DifferentiableFourier, <span class="kw">True</span>)
+<span class="kw">if</span> self.lambda_lbp &gt; <span class="num-lit">0</span>:
+    <span class="fn">_make_feat_pair</span>(<span class="str">"lbp"</span>, self.lambda_lbp, <span class="kw">lambda</span>: DifferentiableLBP(tau=opt.lbp_tau), <span class="kw">True</span>)
+<span class="kw">if</span> self.lambda_haralick &gt; <span class="num-lit">0</span>:
+    <span class="fn">_make_feat_pair</span>(<span class="str">"hara"</span>, self.lambda_haralick, <span class="kw">lambda</span>: DifferentiableHaralick(levels=opt.haralick_levels), <span class="kw">True</span>)
+<span class="cm"># backward_G: Differentiable PAD feature distribution losses (float32)</span>
+feat_total = <span class="num-lit">0</span>
+<span class="kw">for</span> tag, weight, crit_a, crit_b <span class="kw">in</span> self.feat_specs:
+    crit_a.<span class="fn">update_real</span>(self.real_B)
+<span class="hl">    la = <span class="fn">crit_a</span>(self.fake_B) * weight</span>
+    <span class="fn">setattr</span>(self, <span class="str">f"loss_{tag}_A"</span>, la)
+<span class="hl">    feat_total = feat_total + la</span>
+    <span class="kw">if</span> crit_b <span class="kw">is not None</span>:
+        crit_b.<span class="fn">update_real</span>(self.real_A)
+        lb = <span class="fn">crit_b</span>(self.fake_A) * weight
+        <span class="fn">setattr</span>(self, <span class="str">f"loss_{tag}_B"</span>, lb)
+        feat_total = feat_total + lb
+<span class="cm"># combined loss and calculate gradients</span>
+self.loss_G = (
+    self.loss_G_A.<span class="fn">float</span>()
+    + self.loss_G_B.<span class="fn">float</span>()
+    + self.loss_cycle_A.<span class="fn">float</span>()
+    + self.loss_cycle_B.<span class="fn">float</span>()
+    + (self.loss_idt_A.<span class="fn">float</span>() <span class="kw">if</span> <span class="fn">isinstance</span>(self.loss_idt_A, torch.Tensor) <span class="kw">else</span> self.loss_idt_A)
+    + (self.loss_idt_B.<span class="fn">float</span>() <span class="kw">if</span> <span class="fn">isinstance</span>(self.loss_idt_B, torch.Tensor) <span class="kw">else</span> self.loss_idt_B)
+    + self.loss_spec_A
+    + self.loss_spec_B
+<span class="hl">    + feat_total</span>
+)
+<span class="hl">self.loss_G.<span class="fn">backward</span>()</span></pre>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="card" style="padding: 10px 12px; gap: 6px; flex: 1;">
+              <h3>Active Term Weights</h3>
+              <table style="font-size: 11.8px;">
+                <thead>
+                  <tr><th>Term</th><th class="num">Weight / Flag</th><th>Scope</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>&Lscr;<sub>GAN</sub></td><td class="num"><code>1.0</code></td><td><code>A&harr;B</code></td></tr>
+                  <tr><td>&Lscr;<sub>cycle</sub></td><td class="num"><code>10.0</code> (<code>lambda_A/B</code>)</td><td><code>A&harr;B</code></td></tr>
+                  <tr><td>&Lscr;<sub>idt</sub></td><td class="num"><code>5.0</code> (<code>0.5&times;10</code>)</td><td><code>A&harr;B</code></td></tr>
+                  <tr><td>&Lscr;<sub>spec</sub></td><td class="num"><code>0.5</code> (<code>--lambda_spec</code>)</td><td><code>A&harr;B</code></td></tr>
+                  <tr><td><strong>&Lscr;<sub>Fourier</sub></strong></td><td class="num"><code>1.0</code> (<code>--lambda_fourier</code>)</td><td><code>A&rarr;B</code></td></tr>
+                  <tr><td><strong>&Lscr;<sub>LBP</sub></strong></td><td class="num"><code>2.5</code> (<code>--lambda_lbp</code>)</td><td><code>A&rarr;B</code></td></tr>
+                  <tr><td><strong>&Lscr;<sub>Haralick</sub></strong></td><td class="num"><code>0.5</code> (<code>--lambda_haralick</code>)</td><td><code>A&rarr;B</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card teal" style="padding: 10px 12px; gap: 5px;">
+              <h3>Why Optimize Jointly?</h3>
+              <p style="font-size: 12.2px;">All 3 PAD surrogates share one <code>float32</code> sum in <code>self.loss_G</code> and one <code>optimizer_G.step()</code>, preventing spectral fixes from breaking texture (and vice versa). LBP gets the highest weight (<code>2.5</code>) because micro-pixel comparisons are the hardest to match.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>models/cycle_gan_model.py</code> &middot; <code>backward_G()</code></span>
+        <span>Slide 4 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: DIFFERENTIABLE FOURIER -->
+    <section class="slide" data-title="Differentiable Fourier">
+      <div class="slide-header">
+        <h2>1. Differentiable Fourier Loss (Exact <code>pad-train</code> Mirror)</h2>
+        <span class="tag">Extractor 1 of 3</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-12">
+          <div class="card">
+            <h3>Why <code>SpectralProfileLoss</code> Alone Left 24.7% on PLUS</h3>
+            <ul class="compact">
+              <li><strong>Different geometry:</strong> <code>SpectralProfileLoss</code> used 32&times;8 normalized frequency cells above <code>rmin=0.05</code>; <code>pad-train</code> uses <strong>30 concentric pixel-radius rings</strong> including low frequencies, <code>log1p</code>, and L2 normalization.</li>
+              <li><strong>Mean collapse:</strong> Matching only an EMA mean pulled fakes to one point while k-NN compares against the full real-attack spread.</li>
+            </ul>
+            <div class="eq-box">g = ((x.mean(1) + 1.0) * 127.5).clamp(0, 255)
+P = |fftshift(fft2(g))|^2          # smooth everywhere
+B_k = sum_{(u,v) in ring k} P(u,v) # index_add_ over 30 rings
+f = normalize(log1p(B_0..29))      # exact match &lt; 4.8e-8</div>
+          </div>
+          <div class="card teal">
+            <h3>Verification on Real Data (RTX 3090)</h3>
+            <table>
+              <thead>
+                <tr><th>Dataset</th><th class="num">Image Shape</th><th class="num">Max Abs Diff</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>PLUS</td><td class="num">192 &times; 736</td><td class="num good">3.24e-8</td></tr>
+                <tr><td>IDIAP</td><td class="num">248 &times; 664</td><td class="num good">3.58e-8</td></tr>
+                <tr><td>SCUT</td><td class="num">640 &times; 288</td><td class="num good">4.72e-8</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Cost (batch=8, 736&times;192):</strong> <code>2.1&ndash;3.8 ms</code> steady-state, <code>70.6 MB</code> VRAM.</p>
+            <p><strong>Standardization matters:</strong> Raw L2-normalized high-frequency bands have tiny magnitude (~0.01) vs low bands (~0.5). Standardizing by <code>real_B</code> band std boosts high-frequency gradient signal by ~10&sup3;&times;.</p>
+          </div>
+        </div>
+        <div class="card accent" style="padding: 10px 16px;">
+          <p><strong>Combined Spectral Supervision:</strong> Keeping <code>SpectralProfileLoss</code> (<code>0.5</code>) alongside standardized <code>DifferentiableFourier</code> (<code>1.0</code>) aligns both orientation sectors and exact <code>pad-train</code> radial bands.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>DifferentiableFourier</code> &middot; <code>pad_train/features/fourier.py</code></span>
+        <span>Slide 5 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: DIFFERENTIABLE LBP -->
+    <section class="slide" data-title="Differentiable LBP">
+      <div class="slide-header">
+        <h2>2. Differentiable Uniform LBP: Exact-Forward / Smooth-Backward</h2>
+        <span class="tag">Extractor 2 of 3</span>
+      </div>
+      <div class="slide-body">
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1020 155" width="100%" aria-label="Differentiable LBP Forward and Backward Flow">
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+              </marker>
+              <marker id="a2t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b7a75"/>
+              </marker>
+            </defs>
+            <rect x="12" y="45" width="120" height="64" rx="8" fill="#e8f1fa" stroke="#0f4c81" stroke-width="1.5"/>
+            <text x="72" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#172030">g in [0, 255]</text>
+            <text x="72" y="92" text-anchor="middle" font-size="11" fill="#475569">Continuous fake_B</text>
+
+            <!-- Top exact path -->
+            <rect x="172" y="10" width="215" height="58" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+            <text x="279" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Forward Exact (no_grad)</text>
+            <text x="279" y="51" text-anchor="middle" font-size="11" fill="#475569">round(g) &rarr; conv2d &ge; g &rarr; scatter</text>
+
+            <!-- Bottom smooth path -->
+            <rect x="172" y="86" width="215" height="58" rx="8" fill="#e6f5f4" stroke="#0b7a75" stroke-width="1.6"/>
+            <text x="279" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0b7a75">Backward Smooth (tau=0.35)</text>
+            <text x="279" y="127" text-anchor="middle" font-size="11" fill="#172030">logsigmoid &rarr; 58+242 uniform einsum</text>
+
+            <!-- Checkpoint badge -->
+            <rect x="422" y="86" width="185" height="58" rx="8" fill="#fff" stroke="#0b7a75" stroke-width="1.4"/>
+            <text x="514" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0b7a75">Chunked Checkpointing</text>
+            <text x="514" y="127" text-anchor="middle" font-size="11" fill="#475569">16k px chunks: 3.13 GB &rarr; 0.99 GB</text>
+
+            <!-- STE combine -->
+            <rect x="645" y="38" width="210" height="78" rx="9" fill="#e8f1fa" stroke="#0f4c81" stroke-width="1.8"/>
+            <text x="750" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f4c81">STE Histogram Output</text>
+            <text x="750" y="82" text-anchor="middle" font-size="11.5" font-family="Consolas, monospace" fill="#172030">h = h_exact + (h_soft - sg(h_soft))</text>
+            <text x="750" y="101" text-anchor="middle" font-size="10.5" fill="#475569">Exact 28-bin value + smooth Jacobian</text>
+
+            <rect x="890" y="45" width="118" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <text x="949" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">L1 vs skimage</text>
+            <text x="949" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">0.004&ndash;0.011</text>
+
+            <path d="M 132 70 L 152 70 L 152 39 L 169 39" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a2)"/>
+            <path d="M 132 82 L 152 82 L 152 115 L 169 115" fill="none" stroke="#0b7a75" stroke-width="1.6" marker-end="url(#a2t)"/>
+            <line x1="387" y1="115" x2="419" y2="115" stroke="#0b7a75" stroke-width="1.6" marker-end="url(#a2t)"/>
+            <path d="M 387 39 L 622 39 L 622 65 L 642 65" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#a2)"/>
+            <path d="M 607 115 L 626 115 L 626 90 L 642 90" fill="none" stroke="#0b7a75" stroke-width="1.6" marker-end="url(#a2t)"/>
+            <line x1="855" y1="77" x2="887" y2="77" stroke="#0f4c81" stroke-width="1.8" marker-end="url(#a2)"/>
+          </svg>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Circular Sampling via Conv</h3>
+            <p>Precomputes fixed bilinear <code>conv2d</code> kernels of size <code>(P, 1, 2R+1, 2R+1)</code> matching <code>skimage</code> at <code>(8, 1)</code> and <code>(16, 2)</code>.</p>
+          </div>
+          <div class="card">
+            <h3>2. Exact Uniform Enumeration</h3>
+            <p>Only <strong>58</strong> bitstrings for <code>P=8</code> and <strong>242</strong> for <code>P=16</code> have &le;2 circular transitions: exact product of bit probs via <code>logsigmoid</code> + <code>einsum</code>.</p>
+          </div>
+          <div class="card amber">
+            <h3>3. Why Naive STE Failed</h3>
+            <p>Rounding <code>g</code> before a sharp sigmoid kills gradients at integer diffs (<code>&sigma;&prime;(5)=0.006</code>). Decoupling exact forward from smooth <code>tau=0.35</code> backward fixes both bias and vanishing grads.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>DifferentiableLBP</code> &middot; <code>pad_train/features/lbp.py</code></span>
+        <span>Slide 6 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DIFFERENTIABLE HARALICK -->
+    <section class="slide" data-title="Differentiable Haralick">
+      <div class="slide-header">
+        <h2>3. Differentiable Haralick: <code>O(H&middot;W)</code> Soft GLCM &amp; 13 Mahotas Stats</h2>
+        <span class="tag">Extractor 3 of 3</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-12">
+          <div class="card">
+            <h3>Bilinear Soft Binning (All 256 Levels, 342 MB VRAM)</h3>
+            <p>A naive <code>256&times;H&times;W</code> soft assignment would require hundreds of MB per layer. Instead, each continuous intensity <code>v &isin; [0, 255]</code> splits weight linearly between only <strong>two</strong> adjacent bins:</p>
+            <div class="eq-box">i0 = floor(v),  i1 = i0 + 1,  w1 = v - i0,  w0 = 1 - w1
+# Neighbor pair (a, b) scatters to 4 cells in G&times;G:
+C[i0_a, i0_b] += w0_a * w0_b   C[i0_a, i1_b] += w0_a * w1_b
+C[i1_a, i0_b] += w1_a * w0_b   C[i1_a, i1_b] += w1_a * w1_b</div>
+            <p>Symmetrized (<code>C + C^T</code>) across Mahotas' 4 directions <code>(0,1), (1,1), (1,0), (1,-1)</code>, then normalized to <code>P</code>. Uses Exact-Forward / Smooth-Backward STE just like LBP.</p>
+          </div>
+
+          <div class="diagram-wrap" style="flex-direction: column; gap: 10px; padding: 14px;">
+            <svg viewBox="0 0 380 210" width="100%" aria-label="2x2 Bilinear GLCM Scatter">
+              <text x="190" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">Bilinear 2&times;2 Scatter in 256&times;256 GLCM</text>
+              <!-- Grid -->
+              <rect x="95" y="42" width="180" height="140" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+              <line x1="185" y1="42" x2="185" y2="182" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+              <line x1="95" y1="112" x2="275" y2="112" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+              <!-- 4 corners -->
+              <circle cx="95" cy="42" r="7" fill="#0f4c81"/>
+              <circle cx="275" cy="42" r="7" fill="#0b7a75"/>
+              <circle cx="95" cy="182" r="7" fill="#0b7a75"/>
+              <circle cx="275" cy="182" r="7" fill="#0f4c81"/>
+              <!-- Point (a,b) -->
+              <circle cx="155" cy="90" r="6" fill="#b45309"/>
+              <text x="166" y="86" font-size="11.5" font-weight="700" fill="#b45309">(v_a, v_b)</text>
+              <!-- Labels -->
+              <text x="86" y="46" text-anchor="end" font-size="11" fill="#172030">i0_a</text>
+              <text x="86" y="186" text-anchor="end" font-size="11" fill="#172030">i1_a</text>
+              <text x="95" y="200" text-anchor="middle" font-size="11" fill="#172030">i0_b</text>
+              <text x="275" y="200" text-anchor="middle" font-size="11" fill="#172030">i1_b</text>
+            </svg>
+            <table style="font-size: 12px;">
+              <thead>
+                <tr><th>Dataset</th><th class="num">Max Rel Diff (all 13 stats)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>PLUS / IDIAP / SCUT</td><td class="num good">&le; 1.39e-6 (&ldquo;0.00000&rdquo;)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card teal" style="padding: 10px 16px;">
+          <p><strong>Exact Mahotas Details Verified:</strong> Uses <code>log2</code> entropies, <code>f6 = SumSq - f5^2</code> (not Haralick's typo), and <code>f9 = px_minus_y.var()</code> over length <code>max(img)+1</code> &mdash; matching <code>mahotas.features.haralick(..., return_mean=True)</code> to <code>1e-6</code> in <code>~17 ms/iter</code>.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>DifferentiableHaralick</code> &middot; <code>pad_train/features/haralick.py</code></span>
+        <span>Slide 7 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: DISTRIBUTION MATCHING & NOISE HEAD -->
+    <section class="slide" data-title="Distribution Matching & Noise Head">
+      <div class="slide-header">
+        <h2>Preventing Collapse &amp; Restoring Sensor Noise</h2>
+        <span class="tag">Optimization Design</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card">
+            <h3><code>DistributionFeatureLoss</code> (FIFO Queues)</h3>
+            <ul class="compact">
+              <li><strong>Why not EMA mean?</strong> k-NN depends on class variance &amp; covariance, not just the centroid.</li>
+              <li><strong>Feature standardization:</strong> Every feature is z-scored by running <code>real_B</code> mean &amp; std (critical for Haralick where Contrast &sim; 100 vs ASM &sim; 0.01).</li>
+              <li><strong>Moments objective:</strong> Matches standardized mean, std, and full covariance matrix, plus a <code>0.25&times;MSE</code> quadratic penalty on extreme outlier dims.</li>
+              <li><strong>Straight-through gradient scaling:</strong> Pool of 4 live + 32 detached fakes shrinks gradients by <code>9&times;</code>; <code>raw.detach() + (raw - raw.detach()) * (N_pool / N_batch)</code> keeps logged loss clean and gradient full-strength.</li>
+            </ul>
+          </div>
+          <div class="card teal">
+            <h3><code>LearnedNoiseHead</code> (<code>resnet_9blocks_fsc_noise</code>)</h3>
+            <ul class="compact">
+              <li><strong>The architectural bottleneck:</strong> Deterministic ResNet + fixed <code>2&times;2</code> hold upsampling acts as a low-pass filter, unable to synthesize stochastic sensor noise from smooth inputs.</li>
+              <li><strong>Learnable noise injection (before <code>Tanh</code>):</strong>
+                <div class="eq-box" style="margin-top:6px;">x_out = x + white_scale * N(0, I)
+          + color_scale * Conv3x3_1x1(N(0, I))</div>
+              </li>
+              <li>On IDIAP, CycleGAN autonomously learned <code>white_scale &approx; 0.010</code> and <code>color_scale &approx; 0.083</code>, closing the high-frequency noise floor with zero post-processing.</li>
+              <li><code>--preload_ram</code> + <code>bfloat16</code> AMP cut training time to <code>0.25&ndash;0.29 s/img</code> (<code>data: 0.001 s</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>DistributionFeatureLoss</code> &middot; <code>LearnedNoiseHead</code></span>
+        <span>Slide 8 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: IDIAP DEBUGGING PROGRESSION -->
+    <section class="slide" data-title="IDIAP Debugging Progression">
+      <div class="slide-header">
+        <h2>Iterative Diagnostics &amp; Bug Fixes on IDIAP (<code>pad-train 2.1.0</code>)</h2>
+        <span class="tag">Engineering Progression</span>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Iteration</th>
+              <th>What Changed / What Diagnostic Revealed</th>
+              <th class="num">Fourier APCER</th>
+              <th class="num">LBP APCER</th>
+              <th class="num">Haralick APCER</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Untouched <code>AE_Res</code></td>
+              <td>Diffusion baseline from README (no removal)</td>
+              <td class="num bad">79.6%</td>
+              <td class="num bad">74.6%</td>
+              <td class="num bad">51.3%</td>
+            </tr>
+            <tr>
+              <td><strong>v1</strong> (deterministic)</td>
+              <td><code>resnet_9blocks_fsc</code>, <code>use_ste=True, tau=0.03</code>, <code>9&times;</code> queue dilution, <code>test.py</code> overwrote <code>testA</code> with <code>trainB</code>!</td>
+              <td class="num bad">99.6%</td>
+              <td class="num bad">100.0%</td>
+              <td class="num bad">96.7%</td>
+            </tr>
+            <tr>
+              <td><strong>v2</strong> (+NoiseHead, fixed <code>testA</code>)</td>
+              <td>Added <code>LearnedNoiseHead</code>, fixed <code>../testA</code>; diagnostic showed <code>__make_power_2</code> bicubic <code>665&times;250&rarr;664&times;248</code> smoothed <code>trainB</code>!</td>
+              <td class="num good">2.1%</td>
+              <td class="num bad">90.4%</td>
+              <td class="num bad">71.3%</td>
+            </tr>
+            <tr>
+              <td><strong>v3</strong> (+<code>--preprocess pad4</code>)</td>
+              <td>Lossless reflection padding + crop-back; Fourier &amp; Haralick closed! Smooth <code>tau=0.5</code> still under-reported hard LBP error (<code>0.55 vs 0.89 std</code>).</td>
+              <td class="num good">0.0%</td>
+              <td class="num warn">59.6%</td>
+              <td class="num good">2.5%</td>
+            </tr>
+            <tr>
+              <td><strong>v4</strong> (+Exact-Fwd STE)</td>
+              <td>Exact-Forward / Smooth-Backward STE + <code>lambda_lbp=2.5, tau=0.35</code> (BPCER <code>0.4%</code> across all 3).</td>
+              <td class="num good">0.0%</td>
+              <td class="num warn">56.7%</td>
+              <td class="num good">4.2%</td>
+            </tr>
+            <tr>
+              <td>Real baseline (<code>spoof</code>)</td>
+              <td>Upper-bound PAD trained on real attacks</td>
+              <td class="num">0.0%</td>
+              <td class="num">2.9%</td>
+              <td class="num">1.3%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2">
+          <div class="card red">
+            <h3>Two Subtle Data-Pipeline Pitfalls Caught</h3>
+            <p>1) Passing root dataset folder to <code>test.py --model test</code> triggered <code>rglob("*")</code>, overwriting <code>testA</code> with <code>trainB</code>.<br/>
+               2) Bicubic 1&ndash;2 px resizing acted as a low-pass filter on <code>trainB</code>, corrupting Haralick from <code>4%</code> to <code>71%</code>.</p>
+          </div>
+          <div class="card green">
+            <h3>Takeaway for IDIAP</h3>
+            <p>Fourier (<strong>0.0%</strong>) and Haralick (<strong>4.2%</strong>) are essentially closed with zero post-processing; remaining gap is strictly fine-grained <code>uint8</code> LBP transitions (<code>56.7%</code>).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>results_pad_train_v210_IDIAP_cyclegan_feat3.csv</code></span>
+        <span>Slide 9 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ALL-DATASET RESULTS & NEXT STEPS -->
+    <section class="slide" data-title="All-Dataset Results & Next Steps">
+      <div class="slide-header">
+        <h2>Results Across All Datasets (<code>pad-train 2.1.0</code>, No Post-Processing)</h2>
+        <span class="tag">Evaluation &amp; Discussion</span>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Recipe / Source</th>
+              <th class="num">Fourier (APCER / BPCER)</th>
+              <th class="num">LBP (APCER / BPCER)</th>
+              <th class="num">Haralick (APCER / BPCER)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IDIAP</strong></td>
+              <td>Untouched <code>AE_Res</code> / Baseline</td>
+              <td class="num">79.6% / 0.0%</td>
+              <td class="num">74.6% / 2.9%</td>
+              <td class="num">51.3% / 1.3%</td>
+              <td><span class="badge wait">ref</span></td>
+            </tr>
+            <tr>
+              <td><strong>IDIAP</strong></td>
+              <td><code>CycleGAN-fsc-feat3-IDIAP</code> (60 ep)</td>
+              <td class="num good">0.0% / 0.4%</td>
+              <td class="num warn">56.7% / 0.4%</td>
+              <td class="num good">4.2% / 0.4%</td>
+              <td><span class="badge done">Done</span></td>
+            </tr>
+            <tr>
+              <td><strong>PLUS</strong></td>
+              <td>Untouched <code>AE_Res</code> / Baseline</td>
+              <td class="num">98.0% / 4.8%</td>
+              <td class="num">98.4% / 0.0%</td>
+              <td class="num">0.0% / 0.0%</td>
+              <td><span class="badge wait">ref</span></td>
+            </tr>
+            <!-- PLUS_ROW -->
+            <tr>
+              <td><strong>PLUS</strong></td>
+              <td><code>CycleGAN-fsc-feat3-PLUS</code> (60 ep)</td>
+              <td class="num warn">21.2% / 7.0%</td>
+              <td class="num good">0.0% / 0.0%</td>
+              <td class="num good">0.0% / 0.0%</td>
+              <td><span class="badge done">Done</span></td>
+            </tr>
+            <!-- /PLUS_ROW -->
+            <tr>
+              <td><strong>SCUT</strong></td>
+              <td>Untouched <code>AE_Res</code> / Baseline</td>
+              <td class="num">94.1% / 4.6%</td>
+              <td class="num">100.0% / 1.4%</td>
+              <td class="num">59.6% / 0.1%</td>
+              <td><span class="badge wait">ref</span></td>
+            </tr>
+            <!-- SCUT_ROW -->
+            <tr>
+              <td><strong>SCUT</strong></td>
+              <td><code>CycleGAN-fsc-feat3-SCUT</code> (30 ep)</td>
+              <td class="num good">12.6% / 0.2%</td>
+              <td class="num warn">72.8% / 0.6%</td>
+              <td class="num good">0.7% / 0.0%</td>
+              <td><span class="badge done">Done</span></td>
+            </tr>
+            <!-- /SCUT_ROW -->
+          </tbody>
+        </table>
+
+        <div class="grid-2">
+          <div class="card accent" style="padding: 11px 14px; gap: 6px;">
+            <h3>What Works &amp; Why</h3>
+            <ul class="compact" style="gap: 4px;">
+              <li>On <strong>IDIAP</strong>, Fourier (<strong>0.0%</strong>) &amp; Haralick (<strong>4.2%</strong>) are closed without post-processing.</li>
+              <li>On <strong>PLUS</strong>, LBP &amp; Haralick hit <strong>0.0% / 0.0%</strong> and Fourier drops to <strong>21.2%</strong> (beating <code>SpectralProfileLoss</code>-only <code>24.7%</code> &amp; post-hoc CycleGAN <code>52.4%</code>).</li>
+              <li><strong>On SCUT (breakthrough vs. post-hoc):</strong> Haralick drops to <strong>0.7%</strong> (crushing the <code>24.5&ndash;30%</code> post-hoc floor), Fourier reaches <strong>12.6%</strong>, and LBP breaks the <code>99.7&ndash;100%</code> post-hoc wall down to <strong>72.8%</strong> &mdash; with zero post-processing.</li>
+            </ul>
+          </div>
+          <div class="card teal" style="padding: 11px 14px; gap: 6px;">
+            <h3>Methodological Caveat &amp; Next Steps</h3>
+            <ul class="compact" style="gap: 4px;">
+              <li><strong>CV vs. Generator Split:</strong> <code>pad-train</code> runs <strong>5-fold subject-disjoint CV</strong> on the k-NN PAD, while CycleGAN trained once on all <code>trainB</code> (same as course GAN/diffusion baselines). <strong>See Slide 11</strong> for exact splits &amp; protocol options.</li>
+              <li><strong>Closing LBP &amp; Visual Quality:</strong> Test <code>--feat_match mmd</code> / tie-share regularization on IDIAP LBP and measure PSNR/SSIM.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>retrain/executed_commands.txt</code> &middot; Print to PDF via browser Ctrl+P</span>
+        <span>Slide 10 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: DATA SPLITS & EVALUATION PROTOCOL -->
+    <section class="slide" data-title="Data Splits & Evaluation Protocol">
+      <div class="slide-header">
+        <h2>Data Splits &amp; Evaluation Protocol (Verification with Professor)</h2>
+        <span class="tag">Protocol &amp; Leakage</span>
+      </div>
+      <div class="slide-body" style="gap: 10px;">
+        <table style="font-size: 12.5px;">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Source Subsets Merged</th>
+              <th class="num"><code>trainA</code> (Bona Fide)</th>
+              <th class="num"><code>trainB</code> (Real PAI)</th>
+              <th class="num"><code>testA</code> (Translated to Synthetic)</th>
+              <th>Held-Out CycleGAN Test Set</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IDIAP</strong></td>
+              <td><code>train + dev</code></td>
+              <td class="num">240</td>
+              <td class="num">240</td>
+              <td class="num">240</td>
+              <td><span class="badge wait">None (all subjects)</span></td>
+            </tr>
+            <tr>
+              <td><strong>PLUS</strong></td>
+              <td><code>full</code></td>
+              <td class="num">1800</td>
+              <td class="num">393</td>
+              <td class="num">1800</td>
+              <td><span class="badge wait">None (all subjects)</span></td>
+            </tr>
+            <tr>
+              <td><strong>SCUT</strong></td>
+              <td><code>train + dev + test</code></td>
+              <td class="num">3600</td>
+              <td class="num">3600</td>
+              <td class="num">2048</td>
+              <td><span class="badge wait">None (all subjects)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card" style="padding: 8px 14px;">
+          <p style="font-size: 12.8px;"><strong>Note on <code>testA</code>:</strong> In <code>retrain/prepare_cyclegan_data.py</code>, <code>testA</code> is <em>not</em> a held-out evaluation split &mdash; it is the bona fide subset passed through trained <code>G_A</code> to generate <code>fake_B</code> synthetic attacks for <code>pad-train</code>.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card accent" style="padding: 11px 14px; gap: 6px;">
+            <h3><code>pad-train 2.1.0</code>: 5-Fold Subject-Disjoint PAD CV</h3>
+            <ul class="compact" style="gap: 4px;">
+              <li>Uses <code>GroupKFold(n_splits=5)</code> grouped by subject ID (<code>pad_train/evaluation.py</code>).</li>
+              <li>Each fold fits k-NN (and Haralick <code>StandardScaler</code>) on 4/5 subjects&rsquo; bona fide + synthetic PAI, testing on held-out 1/5 subjects&rsquo; bona fide + real PAI.</li>
+              <li>Matches the course&rsquo;s pre-existing synthetic sets (<code>AE_Res</code>, <code>VAE</code>, <code>CycleGAN</code>, <code>DRIT</code>, <code>DistanceGAN</code>, <code>StarGAN v2</code>), also trained once on all subjects.</li>
+            </ul>
+          </div>
+          <div class="card amber" style="padding: 11px 14px; gap: 6px;">
+            <h3>Leakage Question &amp; Options to Confirm</h3>
+            <ul class="compact" style="gap: 4px;">
+              <li><strong>Indirect overlap:</strong> Unlike per-fold post-processing (<code>specmatch</code>/<code>noisematch</code>), CycleGAN weights saw all subjects&rsquo; <code>trainB</code> attacks during training.</li>
+              <li><strong>Ready mechanism:</strong> <code>prepare_cyclegan_data.py --exclude-subjects</code> already supports leaving out fold test subjects.</li>
+              <li><strong>Confirm with Professor:</strong> Keep single-split parity with course GANs, add a <strong>fold-0 subject-disjoint check</strong> (<code>1&times;</code> cost + <code>--per-fold</code>), or retrain all 5 folds (<code>5&times;</code> GPU time)?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span><code>retrain/prepare_cyclegan_data.py</code> &middot; <code>pad_train/evaluation.py</code></span>
+        <span>Slide 11 / 11</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="nav-bar">
+    <button type="button" id="prevBtn">&larr; Prev</button>
+    <span id="counter">1 / 11</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <button type="button" id="nextBtn">Next &rarr;</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      let idx = 0;
+
+      function show(i) {
+        idx = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        fill.style.width = (((idx + 1) / slides.length) * 100).toFixed(1) + '%';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          show(idx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          show(idx - 1);
+        } else if (e.key === 'Home') {
+          show(0);
+        } else if (e.key === 'End') {
+          show(slides.length - 1);
+        }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

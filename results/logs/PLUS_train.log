@@ -1555,3 +1555,850 @@ learning rate 0.0001484 -> 0.0001419
 End of epoch 38 / 60 	 Time Taken: 283 sec
 [Rank 0] (epoch: 39, iters: 100, time: 0.252, data: 0.001) , D_A: 0.013, G_A: 0.783, cycle_A: 0.365, idt_A: 0.634, D_B: 0.097, G_B: 0.655, cycle_B: 1.457, idt_B: 0.077, spec_A: 0.194, spec_B: 0.131, db_A: -0.004, db_B: 0.338, four_A: 0.666, lbp_A: 3.108, hara_A: 0.388
 
+[Rank 0] (epoch: 39, iters: 200, time: 0.255, data: 0.001) , D_A: 0.007, G_A: 0.974, cycle_A: 0.395, idt_A: 0.590, D_B: 0.074, G_B: 0.355, cycle_B: 1.426, idt_B: 0.073, spec_A: 0.204, spec_B: 0.119, db_A: -0.435, db_B: -0.382, four_A: 0.562, lbp_A: 1.351, hara_A: 0.519
+
+[Rank 0] (epoch: 39, iters: 300, time: 0.248, data: 0.001) , D_A: 0.012, G_A: 0.918, cycle_A: 0.414, idt_A: 0.443, D_B: 0.281, G_B: 0.516, cycle_B: 1.194, idt_B: 0.178, spec_A: 0.236, spec_B: 0.184, db_A: -0.457, db_B: 1.292, four_A: 0.690, lbp_A: 2.145, hara_A: 0.354
+
+[Rank 0] (epoch: 39, iters: 400, time: 0.247, data: 0.001) , D_A: 0.007, G_A: 1.048, cycle_A: 0.306, idt_A: 0.420, D_B: 0.068, G_B: 0.677, cycle_B: 1.359, idt_B: 0.076, spec_A: 0.202, spec_B: 0.102, db_A: -0.421, db_B: 0.347, four_A: 0.390, lbp_A: 1.594, hara_A: 0.335
+
+[Rank 0] (epoch: 39, iters: 500, time: 0.248, data: 0.001) , D_A: 0.015, G_A: 1.008, cycle_A: 0.323, idt_A: 0.429, D_B: 0.099, G_B: 0.627, cycle_B: 1.138, idt_B: 0.091, spec_A: 0.203, spec_B: 0.131, db_A: 0.420, db_B: -0.709, four_A: 0.585, lbp_A: 3.512, hara_A: 0.449
+
+[Rank 0] (epoch: 39, iters: 600, time: 0.249, data: 0.001) , D_A: 0.005, G_A: 1.031, cycle_A: 0.321, idt_A: 0.498, D_B: 0.224, G_B: 0.415, cycle_B: 1.202, idt_B: 0.121, spec_A: 0.261, spec_B: 0.118, db_A: 0.374, db_B: -0.136, four_A: 0.711, lbp_A: 1.215, hara_A: 0.326
+
+[Rank 0] (epoch: 39, iters: 700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.959, cycle_A: 0.493, idt_A: 0.491, D_B: 0.195, G_B: 0.214, cycle_B: 1.197, idt_B: 0.142, spec_A: 0.200, spec_B: 0.226, db_A: 0.089, db_B: 1.001, four_A: 0.864, lbp_A: 1.296, hara_A: 0.269
+
+[Rank 0] (epoch: 39, iters: 800, time: 0.249, data: 0.001) , D_A: 0.014, G_A: 0.857, cycle_A: 0.497, idt_A: 0.509, D_B: 0.133, G_B: 0.751, cycle_B: 1.015, idt_B: 0.124, spec_A: 0.215, spec_B: 0.106, db_A: 0.149, db_B: -0.636, four_A: 0.481, lbp_A: 1.007, hara_A: 0.370
+
+[Rank 0] (epoch: 39, iters: 900, time: 0.248, data: 0.002) , D_A: 0.008, G_A: 0.996, cycle_A: 0.415, idt_A: 0.536, D_B: 0.204, G_B: 0.650, cycle_B: 1.242, idt_B: 0.111, spec_A: 0.225, spec_B: 0.114, db_A: -0.747, db_B: 0.761, four_A: 0.471, lbp_A: 1.213, hara_A: 0.386
+
+[Rank 0] (epoch: 39, iters: 1000, time: 0.248, data: 0.001) , D_A: 0.009, G_A: 0.932, cycle_A: 0.349, idt_A: 0.472, D_B: 0.261, G_B: 0.526, cycle_B: 1.325, idt_B: 0.135, spec_A: 0.242, spec_B: 0.128, db_A: -0.564, db_B: -0.575, four_A: 0.462, lbp_A: 2.708, hara_A: 0.482
+
+[Rank 0] (epoch: 39, iters: 1100, time: 0.254, data: 0.001) , D_A: 0.007, G_A: 0.992, cycle_A: 0.434, idt_A: 0.562, D_B: 0.028, G_B: 1.010, cycle_B: 1.114, idt_B: 0.148, spec_A: 0.290, spec_B: 0.141, db_A: -0.819, db_B: -0.754, four_A: 0.525, lbp_A: 1.352, hara_A: 0.497
+
+[Rank 0] (epoch: 39, iters: 1200, time: 0.249, data: 0.004) , D_A: 0.012, G_A: 0.808, cycle_A: 0.665, idt_A: 0.560, D_B: 0.077, G_B: 0.740, cycle_B: 1.285, idt_B: 0.140, spec_A: 0.242, spec_B: 0.151, db_A: -0.372, db_B: 0.684, four_A: 0.536, lbp_A: 1.627, hara_A: 0.375
+
+[Rank 0] (epoch: 39, iters: 1300, time: 0.308, data: 0.002) , D_A: 0.010, G_A: 0.897, cycle_A: 0.329, idt_A: 0.495, D_B: 0.179, G_B: 0.389, cycle_B: 1.259, idt_B: 0.083, spec_A: 0.228, spec_B: 0.152, db_A: -1.160, db_B: 0.839, four_A: 0.557, lbp_A: 4.072, hara_A: 0.516
+
+[Rank 0] (epoch: 39, iters: 1400, time: 0.252, data: 0.001) , D_A: 0.008, G_A: 1.049, cycle_A: 0.344, idt_A: 0.486, D_B: 0.102, G_B: 0.497, cycle_B: 1.155, idt_B: 0.089, spec_A: 0.214, spec_B: 0.100, db_A: 0.076, db_B: 0.261, four_A: 0.633, lbp_A: 1.467, hara_A: 0.338
+
+[Rank 0] (epoch: 39, iters: 1500, time: 0.251, data: 0.001) , D_A: 0.029, G_A: 1.061, cycle_A: 0.527, idt_A: 0.505, D_B: 0.120, G_B: 0.838, cycle_B: 1.325, idt_B: 0.173, spec_A: 0.238, spec_B: 0.120, db_A: -0.440, db_B: 0.603, four_A: 0.541, lbp_A: 1.780, hara_A: 0.468
+
+[Rank 0] (epoch: 39, iters: 1600, time: 0.250, data: 0.001) , D_A: 0.016, G_A: 1.047, cycle_A: 0.529, idt_A: 0.466, D_B: 0.169, G_B: 0.499, cycle_B: 1.267, idt_B: 0.202, spec_A: 0.206, spec_B: 0.145, db_A: -0.537, db_B: -0.840, four_A: 0.498, lbp_A: 2.771, hara_A: 0.476
+
+saving the latest model (epoch 39, total_iters 70000)
+[Rank 0] (epoch: 39, iters: 1700, time: 0.265, data: 0.001) , D_A: 0.014, G_A: 0.830, cycle_A: 0.295, idt_A: 0.464, D_B: 0.169, G_B: 0.205, cycle_B: 1.120, idt_B: 0.092, spec_A: 0.238, spec_B: 0.138, db_A: -0.194, db_B: -0.602, four_A: 0.571, lbp_A: 2.154, hara_A: 0.514
+
+[Rank 0] (epoch: 39, iters: 1800, time: 0.245, data: 0.000) , D_A: 0.015, G_A: 0.845, cycle_A: 0.416, idt_A: 0.481, D_B: 0.127, G_B: 0.403, cycle_B: 1.264, idt_B: 0.080, spec_A: 0.233, spec_B: 0.140, db_A: -0.195, db_B: 0.567, four_A: 0.372, lbp_A: 1.654, hara_A: 0.328
+
+learning rate 0.0001419 -> 0.0001355
+End of epoch 39 / 60 	 Time Taken: 287 sec
+[Rank 0] (epoch: 40, iters: 100, time: 0.246, data: 0.001) , D_A: 0.009, G_A: 0.903, cycle_A: 0.512, idt_A: 0.582, D_B: 0.175, G_B: 0.341, cycle_B: 1.246, idt_B: 0.178, spec_A: 0.281, spec_B: 0.185, db_A: -1.169, db_B: -1.213, four_A: 0.391, lbp_A: 2.257, hara_A: 0.390
+
+[Rank 0] (epoch: 40, iters: 200, time: 0.249, data: 0.001) , D_A: 0.007, G_A: 1.118, cycle_A: 0.341, idt_A: 0.555, D_B: 0.074, G_B: 0.753, cycle_B: 1.306, idt_B: 0.091, spec_A: 0.217, spec_B: 0.127, db_A: -0.058, db_B: 0.420, four_A: 0.767, lbp_A: 1.360, hara_A: 0.335
+
+[Rank 0] (epoch: 40, iters: 300, time: 0.292, data: 0.002) , D_A: 0.005, G_A: 0.965, cycle_A: 0.374, idt_A: 0.498, D_B: 0.233, G_B: 0.589, cycle_B: 1.273, idt_B: 0.113, spec_A: 0.230, spec_B: 0.129, db_A: -0.492, db_B: 0.560, four_A: 1.019, lbp_A: 1.483, hara_A: 0.366
+
+[Rank 0] (epoch: 40, iters: 400, time: 0.249, data: 0.002) , D_A: 0.006, G_A: 0.955, cycle_A: 0.461, idt_A: 0.664, D_B: 0.169, G_B: 0.573, cycle_B: 1.237, idt_B: 0.139, spec_A: 0.203, spec_B: 0.111, db_A: -0.707, db_B: 0.516, four_A: 0.476, lbp_A: 1.605, hara_A: 0.312
+
+[Rank 0] (epoch: 40, iters: 500, time: 0.264, data: 0.001) , D_A: 0.012, G_A: 0.811, cycle_A: 0.296, idt_A: 0.462, D_B: 0.169, G_B: 0.632, cycle_B: 1.223, idt_B: 0.095, spec_A: 0.278, spec_B: 0.130, db_A: -0.682, db_B: 0.134, four_A: 0.575, lbp_A: 1.384, hara_A: 0.282
+
+[Rank 0] (epoch: 40, iters: 600, time: 0.247, data: 0.001) , D_A: 0.009, G_A: 0.929, cycle_A: 0.372, idt_A: 0.489, D_B: 0.101, G_B: 0.660, cycle_B: 1.203, idt_B: 0.099, spec_A: 0.219, spec_B: 0.140, db_A: 0.160, db_B: -0.116, four_A: 0.494, lbp_A: 1.096, hara_A: 0.290
+
+[Rank 0] (epoch: 40, iters: 700, time: 0.245, data: 0.001) , D_A: 0.013, G_A: 0.843, cycle_A: 0.354, idt_A: 0.546, D_B: 0.107, G_B: 0.346, cycle_B: 1.228, idt_B: 0.100, spec_A: 0.214, spec_B: 0.150, db_A: -0.623, db_B: -0.603, four_A: 0.531, lbp_A: 2.230, hara_A: 0.567
+
+[Rank 0] (epoch: 40, iters: 800, time: 0.257, data: 0.001) , D_A: 0.006, G_A: 1.052, cycle_A: 0.407, idt_A: 0.415, D_B: 0.153, G_B: 0.502, cycle_B: 1.184, idt_B: 0.133, spec_A: 0.196, spec_B: 0.132, db_A: -0.341, db_B: 0.473, four_A: 0.545, lbp_A: 1.510, hara_A: 0.302
+
+[Rank 0] (epoch: 40, iters: 900, time: 0.288, data: 0.001) , D_A: 0.012, G_A: 0.838, cycle_A: 0.373, idt_A: 0.443, D_B: 0.063, G_B: 0.412, cycle_B: 1.208, idt_B: 0.112, spec_A: 0.283, spec_B: 0.131, db_A: -0.791, db_B: 0.565, four_A: 0.626, lbp_A: 2.275, hara_A: 0.394
+
+[Rank 0] (epoch: 40, iters: 1000, time: 0.272, data: 0.002) , D_A: 0.011, G_A: 1.000, cycle_A: 0.434, idt_A: 0.464, D_B: 0.129, G_B: 0.567, cycle_B: 1.275, idt_B: 0.150, spec_A: 0.211, spec_B: 0.107, db_A: -0.182, db_B: 0.096, four_A: 0.516, lbp_A: 1.077, hara_A: 0.451
+
+[Rank 0] (epoch: 40, iters: 1100, time: 0.297, data: 0.001) , D_A: 0.006, G_A: 0.897, cycle_A: 0.360, idt_A: 0.427, D_B: 0.179, G_B: 0.462, cycle_B: 1.091, idt_B: 0.104, spec_A: 0.208, spec_B: 0.137, db_A: -0.392, db_B: 0.495, four_A: 0.741, lbp_A: 2.486, hara_A: 0.334
+
+[Rank 0] (epoch: 40, iters: 1200, time: 0.275, data: 0.001) , D_A: 0.010, G_A: 1.174, cycle_A: 0.302, idt_A: 0.534, D_B: 0.170, G_B: 0.265, cycle_B: 1.277, idt_B: 0.078, spec_A: 0.243, spec_B: 0.149, db_A: 0.162, db_B: 0.755, four_A: 0.470, lbp_A: 2.763, hara_A: 0.329
+
+[Rank 0] (epoch: 40, iters: 1300, time: 0.249, data: 0.001) , D_A: 0.008, G_A: 1.047, cycle_A: 0.393, idt_A: 0.620, D_B: 0.107, G_B: 0.793, cycle_B: 1.177, idt_B: 0.147, spec_A: 0.226, spec_B: 0.122, db_A: -0.168, db_B: -0.184, four_A: 0.618, lbp_A: 1.629, hara_A: 0.411
+
+[Rank 0] (epoch: 40, iters: 1400, time: 0.249, data: 0.001) , D_A: 0.011, G_A: 0.819, cycle_A: 0.337, idt_A: 0.712, D_B: 0.143, G_B: 0.493, cycle_B: 1.196, idt_B: 0.109, spec_A: 0.230, spec_B: 0.101, db_A: -0.272, db_B: -0.106, four_A: 0.459, lbp_A: 1.749, hara_A: 0.264
+
+[Rank 0] (epoch: 40, iters: 1500, time: 0.250, data: 0.001) , D_A: 0.021, G_A: 0.788, cycle_A: 0.422, idt_A: 0.562, D_B: 0.141, G_B: 0.578, cycle_B: 1.300, idt_B: 0.165, spec_A: 0.232, spec_B: 0.182, db_A: -0.084, db_B: 1.393, four_A: 0.536, lbp_A: 2.244, hara_A: 0.468
+
+[Rank 0] (epoch: 40, iters: 1600, time: 0.248, data: 0.002) , D_A: 0.023, G_A: 0.770, cycle_A: 0.246, idt_A: 0.583, D_B: 0.182, G_B: 0.712, cycle_B: 1.313, idt_B: 0.069, spec_A: 0.248, spec_B: 0.088, db_A: -0.313, db_B: 0.148, four_A: 0.477, lbp_A: 0.923, hara_A: 0.326
+
+[Rank 0] (epoch: 40, iters: 1700, time: 0.255, data: 0.002) , D_A: 0.016, G_A: 1.120, cycle_A: 0.478, idt_A: 0.452, D_B: 0.117, G_B: 0.838, cycle_B: 1.043, idt_B: 0.145, spec_A: 0.227, spec_B: 0.116, db_A: -0.298, db_B: -0.536, four_A: 0.456, lbp_A: 1.538, hara_A: 0.366
+
+[Rank 0] (epoch: 40, iters: 1800, time: 0.264, data: 0.002) , D_A: 0.038, G_A: 0.702, cycle_A: 0.276, idt_A: 0.429, D_B: 0.200, G_B: 0.194, cycle_B: 1.287, idt_B: 0.092, spec_A: 0.202, spec_B: 0.164, db_A: -0.140, db_B: 0.830, four_A: 0.530, lbp_A: 1.502, hara_A: 0.400
+
+learning rate 0.0001355 -> 0.0001290
+saving the model at the end of epoch 40, iters 72000
+End of epoch 40 / 60 	 Time Taken: 293 sec
+[Rank 0] (epoch: 41, iters: 100, time: 0.248, data: 0.001) , D_A: 0.011, G_A: 1.035, cycle_A: 0.341, idt_A: 0.444, D_B: 0.103, G_B: 0.542, cycle_B: 1.203, idt_B: 0.119, spec_A: 0.210, spec_B: 0.097, db_A: -0.377, db_B: 0.367, four_A: 0.696, lbp_A: 1.171, hara_A: 0.332
+
+[Rank 0] (epoch: 41, iters: 200, time: 0.246, data: 0.002) , D_A: 0.005, G_A: 1.035, cycle_A: 0.333, idt_A: 0.394, D_B: 0.121, G_B: 0.441, cycle_B: 1.047, idt_B: 0.101, spec_A: 0.264, spec_B: 0.122, db_A: -0.718, db_B: -0.478, four_A: 0.483, lbp_A: 2.149, hara_A: 0.480
+
+[Rank 0] (epoch: 41, iters: 300, time: 0.249, data: 0.002) , D_A: 0.004, G_A: 1.021, cycle_A: 0.375, idt_A: 0.466, D_B: 0.248, G_B: 0.486, cycle_B: 1.201, idt_B: 0.104, spec_A: 0.195, spec_B: 0.145, db_A: 0.390, db_B: 0.625, four_A: 0.576, lbp_A: 1.775, hara_A: 0.376
+
+[Rank 0] (epoch: 41, iters: 400, time: 0.248, data: 0.001) , D_A: 0.015, G_A: 0.738, cycle_A: 0.329, idt_A: 0.466, D_B: 0.181, G_B: 0.452, cycle_B: 1.174, idt_B: 0.082, spec_A: 0.248, spec_B: 0.116, db_A: 0.175, db_B: -0.101, four_A: 0.509, lbp_A: 1.587, hara_A: 0.360
+
+[Rank 0] (epoch: 41, iters: 500, time: 0.246, data: 0.001) , D_A: 0.017, G_A: 1.018, cycle_A: 0.358, idt_A: 0.393, D_B: 0.166, G_B: 0.508, cycle_B: 0.982, idt_B: 0.123, spec_A: 0.195, spec_B: 0.145, db_A: -0.480, db_B: -0.975, four_A: 0.549, lbp_A: 1.712, hara_A: 0.403
+
+[Rank 0] (epoch: 41, iters: 600, time: 0.247, data: 0.001) , D_A: 0.018, G_A: 1.128, cycle_A: 0.429, idt_A: 0.592, D_B: 0.137, G_B: 0.427, cycle_B: 1.102, idt_B: 0.088, spec_A: 0.213, spec_B: 0.124, db_A: -0.826, db_B: 0.426, four_A: 0.541, lbp_A: 1.119, hara_A: 0.331
+
+[Rank 0] (epoch: 41, iters: 700, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 1.011, cycle_A: 0.273, idt_A: 0.460, D_B: 0.127, G_B: 0.902, cycle_B: 1.209, idt_B: 0.081, spec_A: 0.228, spec_B: 0.135, db_A: 0.416, db_B: -0.516, four_A: 0.598, lbp_A: 2.005, hara_A: 0.350
+
+[Rank 0] (epoch: 41, iters: 800, time: 0.247, data: 0.002) , D_A: 0.015, G_A: 1.120, cycle_A: 0.366, idt_A: 0.457, D_B: 0.157, G_B: 0.857, cycle_B: 1.234, idt_B: 0.108, spec_A: 0.231, spec_B: 0.138, db_A: -0.047, db_B: -0.215, four_A: 0.620, lbp_A: 2.820, hara_A: 0.371
+
+[Rank 0] (epoch: 41, iters: 900, time: 0.248, data: 0.001) , D_A: 0.014, G_A: 0.802, cycle_A: 0.336, idt_A: 0.647, D_B: 0.123, G_B: 0.229, cycle_B: 1.372, idt_B: 0.107, spec_A: 0.223, spec_B: 0.132, db_A: 0.069, db_B: -0.068, four_A: 0.547, lbp_A: 1.473, hara_A: 0.233
+
+[Rank 0] (epoch: 41, iters: 1000, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 0.863, cycle_A: 0.294, idt_A: 0.568, D_B: 0.056, G_B: 0.577, cycle_B: 1.188, idt_B: 0.087, spec_A: 0.221, spec_B: 0.161, db_A: -0.560, db_B: 1.099, four_A: 0.431, lbp_A: 1.004, hara_A: 0.263
+
+[Rank 0] (epoch: 41, iters: 1100, time: 0.248, data: 0.001) , D_A: 0.009, G_A: 0.923, cycle_A: 0.359, idt_A: 0.501, D_B: 0.086, G_B: 0.377, cycle_B: 1.218, idt_B: 0.128, spec_A: 0.212, spec_B: 0.118, db_A: -0.286, db_B: 0.324, four_A: 0.517, lbp_A: 1.398, hara_A: 0.301
+
+[Rank 0] (epoch: 41, iters: 1200, time: 0.248, data: 0.000) , D_A: 0.010, G_A: 0.962, cycle_A: 0.614, idt_A: 0.443, D_B: 0.132, G_B: 0.385, cycle_B: 1.198, idt_B: 0.188, spec_A: 0.204, spec_B: 0.108, db_A: -0.144, db_B: -0.104, four_A: 0.565, lbp_A: 1.530, hara_A: 0.431
+
+[Rank 0] (epoch: 41, iters: 1300, time: 0.247, data: 0.001) , D_A: 0.013, G_A: 1.144, cycle_A: 0.361, idt_A: 0.413, D_B: 0.126, G_B: 0.338, cycle_B: 1.157, idt_B: 0.155, spec_A: 0.224, spec_B: 0.123, db_A: -0.629, db_B: 0.278, four_A: 0.543, lbp_A: 1.501, hara_A: 0.259
+
+[Rank 0] (epoch: 41, iters: 1400, time: 0.246, data: 0.001) , D_A: 0.013, G_A: 1.066, cycle_A: 0.277, idt_A: 0.421, D_B: 0.138, G_B: 0.506, cycle_B: 1.185, idt_B: 0.087, spec_A: 0.211, spec_B: 0.143, db_A: -0.953, db_B: 0.557, four_A: 0.537, lbp_A: 1.581, hara_A: 0.359
+
+[Rank 0] (epoch: 41, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.006, G_A: 0.947, cycle_A: 0.363, idt_A: 0.454, D_B: 0.112, G_B: 0.564, cycle_B: 1.088, idt_B: 0.136, spec_A: 0.197, spec_B: 0.127, db_A: -0.685, db_B: 0.328, four_A: 0.440, lbp_A: 0.943, hara_A: 0.261
+
+[Rank 0] (epoch: 41, iters: 1600, time: 0.256, data: 0.001) , D_A: 0.015, G_A: 0.902, cycle_A: 0.381, idt_A: 0.562, D_B: 0.185, G_B: 0.597, cycle_B: 1.218, idt_B: 0.110, spec_A: 0.221, spec_B: 0.129, db_A: -0.200, db_B: -0.025, four_A: 0.530, lbp_A: 1.624, hara_A: 0.437
+
+[Rank 0] (epoch: 41, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.022, G_A: 0.749, cycle_A: 0.386, idt_A: 0.532, D_B: 0.136, G_B: 0.247, cycle_B: 1.337, idt_B: 0.161, spec_A: 0.261, spec_B: 0.155, db_A: -1.387, db_B: 0.789, four_A: 0.535, lbp_A: 1.089, hara_A: 0.277
+
+[Rank 0] (epoch: 41, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.008, G_A: 0.842, cycle_A: 0.300, idt_A: 0.456, D_B: 0.036, G_B: 0.751, cycle_B: 1.054, idt_B: 0.083, spec_A: 0.242, spec_B: 0.150, db_A: -1.322, db_B: 0.903, four_A: 0.750, lbp_A: 2.166, hara_A: 0.314
+
+learning rate 0.0001290 -> 0.0001226
+End of epoch 41 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 42, iters: 100, time: 0.249, data: 0.002) , D_A: 0.005, G_A: 1.014, cycle_A: 0.275, idt_A: 0.478, D_B: 0.127, G_B: 0.416, cycle_B: 1.119, idt_B: 0.075, spec_A: 0.238, spec_B: 0.143, db_A: -1.020, db_B: -0.466, four_A: 0.515, lbp_A: 1.233, hara_A: 0.374
+
+[Rank 0] (epoch: 42, iters: 200, time: 0.246, data: 0.002) , D_A: 0.007, G_A: 0.898, cycle_A: 0.283, idt_A: 0.455, D_B: 0.107, G_B: 0.410, cycle_B: 1.060, idt_B: 0.072, spec_A: 0.232, spec_B: 0.125, db_A: -0.689, db_B: 0.058, four_A: 0.446, lbp_A: 0.894, hara_A: 0.239
+
+[Rank 0] (epoch: 42, iters: 300, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.939, cycle_A: 0.321, idt_A: 0.521, D_B: 0.112, G_B: 0.322, cycle_B: 1.179, idt_B: 0.076, spec_A: 0.204, spec_B: 0.109, db_A: -0.637, db_B: -0.055, four_A: 0.481, lbp_A: 1.907, hara_A: 0.422
+
+[Rank 0] (epoch: 42, iters: 400, time: 0.246, data: 0.002) , D_A: 0.009, G_A: 0.922, cycle_A: 0.568, idt_A: 0.581, D_B: 0.142, G_B: 0.462, cycle_B: 1.219, idt_B: 0.194, spec_A: 0.237, spec_B: 0.109, db_A: 0.641, db_B: -0.313, four_A: 0.587, lbp_A: 1.324, hara_A: 0.383
+
+[Rank 0] (epoch: 42, iters: 500, time: 0.252, data: 0.001) , D_A: 0.010, G_A: 0.824, cycle_A: 0.335, idt_A: 0.512, D_B: 0.171, G_B: 0.604, cycle_B: 1.212, idt_B: 0.093, spec_A: 0.230, spec_B: 0.119, db_A: -0.597, db_B: 0.015, four_A: 0.665, lbp_A: 1.877, hara_A: 0.294
+
+[Rank 0] (epoch: 42, iters: 600, time: 0.247, data: 0.001) , D_A: 0.010, G_A: 0.809, cycle_A: 0.290, idt_A: 0.360, D_B: 0.125, G_B: 0.711, cycle_B: 1.048, idt_B: 0.079, spec_A: 0.243, spec_B: 0.115, db_A: -1.066, db_B: 0.080, four_A: 0.533, lbp_A: 1.250, hara_A: 0.237
+
+[Rank 0] (epoch: 42, iters: 700, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 1.016, cycle_A: 0.590, idt_A: 0.525, D_B: 0.136, G_B: 0.523, cycle_B: 1.310, idt_B: 0.132, spec_A: 0.194, spec_B: 0.112, db_A: -0.600, db_B: 0.267, four_A: 0.497, lbp_A: 1.072, hara_A: 0.234
+
+[Rank 0] (epoch: 42, iters: 800, time: 0.248, data: 0.001) , D_A: 0.008, G_A: 0.930, cycle_A: 0.373, idt_A: 0.454, D_B: 0.242, G_B: 0.243, cycle_B: 1.084, idt_B: 0.089, spec_A: 0.198, spec_B: 0.116, db_A: -0.489, db_B: -0.072, four_A: 0.607, lbp_A: 1.409, hara_A: 0.277
+
+[Rank 0] (epoch: 42, iters: 900, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 1.042, cycle_A: 0.358, idt_A: 0.395, D_B: 0.159, G_B: 0.549, cycle_B: 1.170, idt_B: 0.126, spec_A: 0.225, spec_B: 0.139, db_A: -0.004, db_B: -0.319, four_A: 0.553, lbp_A: 1.753, hara_A: 0.454
+
+[Rank 0] (epoch: 42, iters: 1000, time: 0.246, data: 0.000) , D_A: 0.007, G_A: 0.880, cycle_A: 0.282, idt_A: 0.448, D_B: 0.148, G_B: 0.447, cycle_B: 1.180, idt_B: 0.087, spec_A: 0.221, spec_B: 0.129, db_A: -0.397, db_B: 0.620, four_A: 0.562, lbp_A: 1.278, hara_A: 0.271
+
+[Rank 0] (epoch: 42, iters: 1100, time: 0.246, data: 0.001) , D_A: 0.011, G_A: 1.137, cycle_A: 0.364, idt_A: 0.407, D_B: 0.114, G_B: 0.371, cycle_B: 1.094, idt_B: 0.100, spec_A: 0.237, spec_B: 0.135, db_A: -0.885, db_B: -0.611, four_A: 0.555, lbp_A: 1.959, hara_A: 0.394
+
+[Rank 0] (epoch: 42, iters: 1200, time: 0.249, data: 0.001) , D_A: 0.011, G_A: 0.823, cycle_A: 0.342, idt_A: 0.378, D_B: 0.319, G_B: 0.445, cycle_B: 1.068, idt_B: 0.098, spec_A: 0.193, spec_B: 0.129, db_A: 0.049, db_B: 0.330, four_A: 0.485, lbp_A: 1.316, hara_A: 0.330
+
+saving the latest model (epoch 42, total_iters 75000)
+[Rank 0] (epoch: 42, iters: 1300, time: 0.247, data: 0.001) , D_A: 0.014, G_A: 1.084, cycle_A: 0.424, idt_A: 0.501, D_B: 0.095, G_B: 0.381, cycle_B: 1.110, idt_B: 0.140, spec_A: 0.207, spec_B: 0.130, db_A: -0.325, db_B: 0.370, four_A: 0.423, lbp_A: 1.696, hara_A: 0.391
+
+[Rank 0] (epoch: 42, iters: 1400, time: 0.249, data: 0.001) , D_A: 0.029, G_A: 0.640, cycle_A: 0.474, idt_A: 0.400, D_B: 0.157, G_B: 0.646, cycle_B: 1.178, idt_B: 0.158, spec_A: 0.219, spec_B: 0.152, db_A: 0.085, db_B: 0.623, four_A: 0.514, lbp_A: 2.408, hara_A: 0.320
+
+[Rank 0] (epoch: 42, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 0.900, cycle_A: 0.344, idt_A: 0.403, D_B: 0.140, G_B: 0.335, cycle_B: 1.055, idt_B: 0.099, spec_A: 0.245, spec_B: 0.110, db_A: -1.528, db_B: -0.467, four_A: 0.346, lbp_A: 1.296, hara_A: 0.374
+
+[Rank 0] (epoch: 42, iters: 1600, time: 0.247, data: 0.001) , D_A: 0.010, G_A: 1.081, cycle_A: 0.265, idt_A: 0.362, D_B: 0.150, G_B: 0.589, cycle_B: 1.078, idt_B: 0.069, spec_A: 0.246, spec_B: 0.131, db_A: -1.050, db_B: -0.505, four_A: 0.663, lbp_A: 1.375, hara_A: 0.497
+
+[Rank 0] (epoch: 42, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.018, G_A: 1.159, cycle_A: 0.264, idt_A: 0.518, D_B: 0.121, G_B: 0.530, cycle_B: 1.371, idt_B: 0.083, spec_A: 0.244, spec_B: 0.100, db_A: -1.160, db_B: -0.160, four_A: 0.520, lbp_A: 1.664, hara_A: 0.204
+
+[Rank 0] (epoch: 42, iters: 1800, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 1.090, cycle_A: 0.335, idt_A: 0.451, D_B: 0.107, G_B: 0.436, cycle_B: 1.162, idt_B: 0.122, spec_A: 0.252, spec_B: 0.155, db_A: -1.268, db_B: 0.869, four_A: 0.791, lbp_A: 1.903, hara_A: 0.342
+
+learning rate 0.0001226 -> 0.0001161
+End of epoch 42 / 60 	 Time Taken: 280 sec
+[Rank 0] (epoch: 43, iters: 100, time: 0.249, data: 0.002) , D_A: 0.018, G_A: 0.709, cycle_A: 0.284, idt_A: 0.430, D_B: 0.179, G_B: 0.651, cycle_B: 1.147, idt_B: 0.094, spec_A: 0.205, spec_B: 0.145, db_A: -0.815, db_B: -0.519, four_A: 0.496, lbp_A: 1.459, hara_A: 0.431
+
+[Rank 0] (epoch: 43, iters: 200, time: 0.247, data: 0.002) , D_A: 0.006, G_A: 1.074, cycle_A: 0.384, idt_A: 0.494, D_B: 0.150, G_B: 0.734, cycle_B: 1.356, idt_B: 0.078, spec_A: 0.221, spec_B: 0.152, db_A: -0.513, db_B: 0.984, four_A: 0.498, lbp_A: 1.702, hara_A: 0.323
+
+[Rank 0] (epoch: 43, iters: 300, time: 0.245, data: 0.002) , D_A: 0.005, G_A: 1.000, cycle_A: 0.333, idt_A: 0.383, D_B: 0.106, G_B: 0.390, cycle_B: 1.190, idt_B: 0.132, spec_A: 0.207, spec_B: 0.108, db_A: -0.672, db_B: -0.022, four_A: 0.750, lbp_A: 2.431, hara_A: 0.425
+
+[Rank 0] (epoch: 43, iters: 400, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 0.964, cycle_A: 0.291, idt_A: 0.436, D_B: 0.111, G_B: 0.568, cycle_B: 1.165, idt_B: 0.064, spec_A: 0.268, spec_B: 0.199, db_A: -1.645, db_B: 0.900, four_A: 0.486, lbp_A: 1.635, hara_A: 0.278
+
+[Rank 0] (epoch: 43, iters: 500, time: 0.248, data: 0.001) , D_A: 0.008, G_A: 1.005, cycle_A: 0.304, idt_A: 0.437, D_B: 0.102, G_B: 0.629, cycle_B: 1.130, idt_B: 0.079, spec_A: 0.245, spec_B: 0.106, db_A: -0.430, db_B: -0.056, four_A: 0.525, lbp_A: 2.314, hara_A: 0.282
+
+[Rank 0] (epoch: 43, iters: 600, time: 0.246, data: 0.001) , D_A: 0.014, G_A: 0.825, cycle_A: 0.492, idt_A: 0.569, D_B: 0.168, G_B: 0.486, cycle_B: 1.487, idt_B: 0.079, spec_A: 0.309, spec_B: 0.112, db_A: 1.386, db_B: -0.212, four_A: 1.238, lbp_A: 1.822, hara_A: 0.451
+
+[Rank 0] (epoch: 43, iters: 700, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 1.039, cycle_A: 0.409, idt_A: 0.609, D_B: 0.101, G_B: 0.437, cycle_B: 1.469, idt_B: 0.155, spec_A: 0.228, spec_B: 0.146, db_A: 0.708, db_B: 0.585, four_A: 1.038, lbp_A: 1.928, hara_A: 0.510
+
+[Rank 0] (epoch: 43, iters: 800, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 1.014, cycle_A: 0.427, idt_A: 0.538, D_B: 0.201, G_B: 0.324, cycle_B: 1.294, idt_B: 0.100, spec_A: 0.206, spec_B: 0.129, db_A: -0.294, db_B: 0.457, four_A: 0.742, lbp_A: 1.416, hara_A: 0.469
+
+[Rank 0] (epoch: 43, iters: 900, time: 0.245, data: 0.001) , D_A: 0.010, G_A: 0.857, cycle_A: 0.358, idt_A: 0.532, D_B: 0.079, G_B: 0.706, cycle_B: 1.190, idt_B: 0.089, spec_A: 0.227, spec_B: 0.103, db_A: -0.045, db_B: 0.249, four_A: 0.614, lbp_A: 1.582, hara_A: 0.349
+
+[Rank 0] (epoch: 43, iters: 1000, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 0.946, cycle_A: 0.288, idt_A: 0.572, D_B: 0.113, G_B: 0.537, cycle_B: 1.363, idt_B: 0.106, spec_A: 0.243, spec_B: 0.195, db_A: 0.395, db_B: 0.882, four_A: 0.674, lbp_A: 1.956, hara_A: 0.478
+
+[Rank 0] (epoch: 43, iters: 1100, time: 0.247, data: 0.001) , D_A: 0.010, G_A: 0.900, cycle_A: 0.274, idt_A: 0.472, D_B: 0.165, G_B: 0.498, cycle_B: 1.256, idt_B: 0.073, spec_A: 0.215, spec_B: 0.107, db_A: 0.231, db_B: -0.616, four_A: 0.570, lbp_A: 1.660, hara_A: 0.276
+
+[Rank 0] (epoch: 43, iters: 1200, time: 0.254, data: 0.001) , D_A: 0.005, G_A: 0.909, cycle_A: 0.435, idt_A: 0.502, D_B: 0.137, G_B: 0.541, cycle_B: 1.293, idt_B: 0.100, spec_A: 0.237, spec_B: 0.125, db_A: 0.807, db_B: 0.499, four_A: 0.489, lbp_A: 1.491, hara_A: 0.333
+
+[Rank 0] (epoch: 43, iters: 1300, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.020, cycle_A: 0.442, idt_A: 0.442, D_B: 0.122, G_B: 0.520, cycle_B: 1.113, idt_B: 0.100, spec_A: 0.239, spec_B: 0.112, db_A: 0.297, db_B: -0.311, four_A: 0.556, lbp_A: 1.156, hara_A: 0.357
+
+[Rank 0] (epoch: 43, iters: 1400, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 1.075, cycle_A: 0.364, idt_A: 0.485, D_B: 0.101, G_B: 0.615, cycle_B: 1.254, idt_B: 0.117, spec_A: 0.201, spec_B: 0.151, db_A: 0.095, db_B: 0.221, four_A: 0.424, lbp_A: 2.248, hara_A: 0.304
+
+[Rank 0] (epoch: 43, iters: 1500, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.109, cycle_A: 0.372, idt_A: 0.438, D_B: 0.113, G_B: 0.511, cycle_B: 1.233, idt_B: 0.107, spec_A: 0.218, spec_B: 0.181, db_A: -0.371, db_B: 1.224, four_A: 0.583, lbp_A: 1.949, hara_A: 0.412
+
+[Rank 0] (epoch: 43, iters: 1600, time: 0.247, data: 0.001) , D_A: 0.010, G_A: 0.913, cycle_A: 0.342, idt_A: 0.477, D_B: 0.229, G_B: 0.710, cycle_B: 1.345, idt_B: 0.128, spec_A: 0.249, spec_B: 0.108, db_A: -0.817, db_B: 0.053, four_A: 0.555, lbp_A: 1.423, hara_A: 0.337
+
+[Rank 0] (epoch: 43, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.014, G_A: 1.256, cycle_A: 0.344, idt_A: 0.596, D_B: 0.144, G_B: 0.466, cycle_B: 1.288, idt_B: 0.099, spec_A: 0.206, spec_B: 0.110, db_A: -0.146, db_B: -0.137, four_A: 0.540, lbp_A: 1.540, hara_A: 0.395
+
+[Rank 0] (epoch: 43, iters: 1800, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.861, cycle_A: 0.307, idt_A: 0.380, D_B: 0.082, G_B: 0.377, cycle_B: 1.154, idt_B: 0.122, spec_A: 0.267, spec_B: 0.147, db_A: -1.455, db_B: 0.974, four_A: 0.468, lbp_A: 1.617, hara_A: 0.305
+
+learning rate 0.0001161 -> 0.0001097
+End of epoch 43 / 60 	 Time Taken: 281 sec
+[Rank 0] (epoch: 44, iters: 100, time: 0.247, data: 0.001) , D_A: 0.011, G_A: 0.780, cycle_A: 0.335, idt_A: 0.502, D_B: 0.152, G_B: 0.314, cycle_B: 1.241, idt_B: 0.079, spec_A: 0.199, spec_B: 0.109, db_A: -0.669, db_B: -0.329, four_A: 0.658, lbp_A: 2.016, hara_A: 0.394
+
+[Rank 0] (epoch: 44, iters: 200, time: 0.248, data: 0.001) , D_A: 0.011, G_A: 0.805, cycle_A: 0.350, idt_A: 0.456, D_B: 0.071, G_B: 0.583, cycle_B: 1.183, idt_B: 0.102, spec_A: 0.225, spec_B: 0.125, db_A: -0.376, db_B: -0.412, four_A: 0.574, lbp_A: 1.885, hara_A: 0.315
+
+[Rank 0] (epoch: 44, iters: 300, time: 0.249, data: 0.002) , D_A: 0.005, G_A: 1.097, cycle_A: 0.361, idt_A: 0.396, D_B: 0.097, G_B: 0.575, cycle_B: 1.200, idt_B: 0.096, spec_A: 0.209, spec_B: 0.122, db_A: -0.547, db_B: 0.433, four_A: 0.508, lbp_A: 1.127, hara_A: 0.244
+
+[Rank 0] (epoch: 44, iters: 400, time: 0.248, data: 0.001) , D_A: 0.007, G_A: 1.003, cycle_A: 0.349, idt_A: 0.451, D_B: 0.067, G_B: 0.625, cycle_B: 1.121, idt_B: 0.101, spec_A: 0.181, spec_B: 0.127, db_A: 0.086, db_B: 0.423, four_A: 0.671, lbp_A: 1.298, hara_A: 0.264
+
+[Rank 0] (epoch: 44, iters: 500, time: 0.247, data: 0.002) , D_A: 0.006, G_A: 0.982, cycle_A: 0.360, idt_A: 0.445, D_B: 0.137, G_B: 0.411, cycle_B: 1.173, idt_B: 0.091, spec_A: 0.190, spec_B: 0.158, db_A: 0.116, db_B: 0.777, four_A: 0.544, lbp_A: 1.293, hara_A: 0.311
+
+[Rank 0] (epoch: 44, iters: 600, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.961, cycle_A: 0.345, idt_A: 0.478, D_B: 0.141, G_B: 0.391, cycle_B: 1.039, idt_B: 0.097, spec_A: 0.233, spec_B: 0.132, db_A: -1.028, db_B: -0.926, four_A: 0.567, lbp_A: 1.828, hara_A: 0.377
+
+[Rank 0] (epoch: 44, iters: 700, time: 0.246, data: 0.001) , D_A: 0.014, G_A: 0.841, cycle_A: 0.338, idt_A: 0.396, D_B: 0.113, G_B: 0.515, cycle_B: 1.139, idt_B: 0.091, spec_A: 0.303, spec_B: 0.138, db_A: -1.902, db_B: 0.811, four_A: 0.681, lbp_A: 1.477, hara_A: 0.408
+
+[Rank 0] (epoch: 44, iters: 800, time: 0.248, data: 0.002) , D_A: 0.010, G_A: 0.904, cycle_A: 0.310, idt_A: 0.417, D_B: 0.183, G_B: 0.778, cycle_B: 1.182, idt_B: 0.090, spec_A: 0.249, spec_B: 0.136, db_A: -0.400, db_B: 0.292, four_A: 0.425, lbp_A: 1.618, hara_A: 0.333
+
+[Rank 0] (epoch: 44, iters: 900, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.046, cycle_A: 0.398, idt_A: 0.474, D_B: 0.223, G_B: 0.252, cycle_B: 1.246, idt_B: 0.124, spec_A: 0.244, spec_B: 0.152, db_A: -1.511, db_B: 0.764, four_A: 0.481, lbp_A: 1.216, hara_A: 0.242
+
+[Rank 0] (epoch: 44, iters: 1000, time: 0.250, data: 0.001) , D_A: 0.025, G_A: 1.318, cycle_A: 0.345, idt_A: 0.494, D_B: 0.121, G_B: 0.452, cycle_B: 1.137, idt_B: 0.101, spec_A: 0.233, spec_B: 0.153, db_A: -0.346, db_B: 0.601, four_A: 0.594, lbp_A: 1.895, hara_A: 0.279
+
+[Rank 0] (epoch: 44, iters: 1100, time: 0.247, data: 0.002) , D_A: 0.009, G_A: 0.887, cycle_A: 0.316, idt_A: 0.410, D_B: 0.121, G_B: 0.628, cycle_B: 1.182, idt_B: 0.093, spec_A: 0.201, spec_B: 0.104, db_A: -0.365, db_B: -0.236, four_A: 0.481, lbp_A: 1.228, hara_A: 0.425
+
+[Rank 0] (epoch: 44, iters: 1200, time: 0.251, data: 0.002) , D_A: 0.009, G_A: 1.154, cycle_A: 0.295, idt_A: 0.445, D_B: 0.147, G_B: 0.322, cycle_B: 1.061, idt_B: 0.095, spec_A: 0.273, spec_B: 0.133, db_A: -1.713, db_B: -0.136, four_A: 0.632, lbp_A: 1.968, hara_A: 0.551
+
+[Rank 0] (epoch: 44, iters: 1300, time: 0.263, data: 0.001) , D_A: 0.009, G_A: 1.048, cycle_A: 0.310, idt_A: 0.401, D_B: 0.203, G_B: 0.716, cycle_B: 1.091, idt_B: 0.094, spec_A: 0.199, spec_B: 0.144, db_A: -0.511, db_B: 0.562, four_A: 0.637, lbp_A: 2.064, hara_A: 0.286
+
+[Rank 0] (epoch: 44, iters: 1400, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.900, cycle_A: 0.277, idt_A: 0.425, D_B: 0.148, G_B: 0.502, cycle_B: 1.052, idt_B: 0.089, spec_A: 0.197, spec_B: 0.153, db_A: -0.561, db_B: 0.396, four_A: 0.601, lbp_A: 1.073, hara_A: 0.378
+
+[Rank 0] (epoch: 44, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.028, G_A: 0.701, cycle_A: 0.256, idt_A: 0.418, D_B: 0.283, G_B: 0.985, cycle_B: 1.056, idt_B: 0.077, spec_A: 0.237, spec_B: 0.096, db_A: -0.427, db_B: 0.113, four_A: 0.445, lbp_A: 1.175, hara_A: 0.297
+
+[Rank 0] (epoch: 44, iters: 1600, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 0.987, cycle_A: 0.300, idt_A: 0.361, D_B: 0.150, G_B: 0.749, cycle_B: 1.181, idt_B: 0.087, spec_A: 0.179, spec_B: 0.126, db_A: -0.456, db_B: -0.659, four_A: 0.477, lbp_A: 1.131, hara_A: 0.292
+
+[Rank 0] (epoch: 44, iters: 1700, time: 0.248, data: 0.001) , D_A: 0.007, G_A: 1.046, cycle_A: 0.299, idt_A: 0.398, D_B: 0.078, G_B: 0.651, cycle_B: 1.257, idt_B: 0.080, spec_A: 0.190, spec_B: 0.187, db_A: -0.046, db_B: 1.140, four_A: 0.495, lbp_A: 2.658, hara_A: 0.309
+
+[Rank 0] (epoch: 44, iters: 1800, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.084, cycle_A: 0.338, idt_A: 0.430, D_B: 0.141, G_B: 0.832, cycle_B: 1.119, idt_B: 0.115, spec_A: 0.231, spec_B: 0.113, db_A: -0.901, db_B: -0.167, four_A: 0.536, lbp_A: 1.473, hara_A: 0.289
+
+learning rate 0.0001097 -> 0.0001032
+End of epoch 44 / 60 	 Time Taken: 280 sec
+[Rank 0] (epoch: 45, iters: 100, time: 0.247, data: 0.002) , D_A: 0.008, G_A: 0.964, cycle_A: 0.365, idt_A: 0.404, D_B: 0.126, G_B: 0.591, cycle_B: 1.208, idt_B: 0.137, spec_A: 0.224, spec_B: 0.221, db_A: -0.518, db_B: 1.718, four_A: 0.598, lbp_A: 1.732, hara_A: 0.291
+
+[Rank 0] (epoch: 45, iters: 200, time: 0.255, data: 0.001) , D_A: 0.003, G_A: 1.040, cycle_A: 0.285, idt_A: 0.502, D_B: 0.209, G_B: 0.415, cycle_B: 1.252, idt_B: 0.074, spec_A: 0.235, spec_B: 0.138, db_A: -0.860, db_B: 0.702, four_A: 0.766, lbp_A: 1.318, hara_A: 0.294
+
+[Rank 0] (epoch: 45, iters: 300, time: 0.249, data: 0.002) , D_A: 0.003, G_A: 1.011, cycle_A: 0.228, idt_A: 0.413, D_B: 0.121, G_B: 0.405, cycle_B: 1.107, idt_B: 0.072, spec_A: 0.227, spec_B: 0.112, db_A: -0.707, db_B: -0.062, four_A: 0.871, lbp_A: 1.217, hara_A: 0.329
+
+[Rank 0] (epoch: 45, iters: 400, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 0.978, cycle_A: 0.328, idt_A: 0.578, D_B: 0.199, G_B: 0.645, cycle_B: 1.268, idt_B: 0.090, spec_A: 0.228, spec_B: 0.159, db_A: -0.697, db_B: 0.235, four_A: 0.496, lbp_A: 1.551, hara_A: 0.421
+
+[Rank 0] (epoch: 45, iters: 500, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.083, cycle_A: 0.274, idt_A: 0.466, D_B: 0.132, G_B: 0.517, cycle_B: 1.254, idt_B: 0.095, spec_A: 0.228, spec_B: 0.093, db_A: -1.062, db_B: -0.279, four_A: 0.489, lbp_A: 2.389, hara_A: 0.406
+
+[Rank 0] (epoch: 45, iters: 600, time: 0.250, data: 0.001) , D_A: 0.011, G_A: 0.974, cycle_A: 0.381, idt_A: 0.412, D_B: 0.154, G_B: 0.565, cycle_B: 1.325, idt_B: 0.086, spec_A: 0.204, spec_B: 0.112, db_A: -0.493, db_B: 0.257, four_A: 0.804, lbp_A: 1.033, hara_A: 0.256
+
+[Rank 0] (epoch: 45, iters: 700, time: 0.247, data: 0.001) , D_A: 0.009, G_A: 1.131, cycle_A: 0.371, idt_A: 0.439, D_B: 0.146, G_B: 0.615, cycle_B: 1.148, idt_B: 0.105, spec_A: 0.241, spec_B: 0.133, db_A: -0.092, db_B: 0.511, four_A: 0.489, lbp_A: 1.650, hara_A: 0.390
+
+[Rank 0] (epoch: 45, iters: 800, time: 0.249, data: 0.001) , D_A: 0.005, G_A: 0.974, cycle_A: 0.307, idt_A: 0.382, D_B: 0.107, G_B: 0.796, cycle_B: 1.104, idt_B: 0.087, spec_A: 0.213, spec_B: 0.133, db_A: -0.863, db_B: 0.559, four_A: 0.466, lbp_A: 1.817, hara_A: 0.255
+
+saving the latest model (epoch 45, total_iters 80000)
+[Rank 0] (epoch: 45, iters: 900, time: 0.247, data: 0.000) , D_A: 0.006, G_A: 1.049, cycle_A: 0.278, idt_A: 0.451, D_B: 0.074, G_B: 0.645, cycle_B: 1.139, idt_B: 0.062, spec_A: 0.259, spec_B: 0.130, db_A: -0.961, db_B: 0.433, four_A: 0.356, lbp_A: 1.132, hara_A: 0.244
+
+[Rank 0] (epoch: 45, iters: 1000, time: 0.249, data: 0.001) , D_A: 0.008, G_A: 0.835, cycle_A: 0.279, idt_A: 0.352, D_B: 0.138, G_B: 0.365, cycle_B: 1.149, idt_B: 0.092, spec_A: 0.191, spec_B: 0.141, db_A: 0.014, db_B: 0.384, four_A: 0.453, lbp_A: 1.227, hara_A: 0.294
+
+[Rank 0] (epoch: 45, iters: 1100, time: 0.247, data: 0.001) , D_A: 0.012, G_A: 1.075, cycle_A: 0.445, idt_A: 0.501, D_B: 0.160, G_B: 0.325, cycle_B: 1.182, idt_B: 0.140, spec_A: 0.212, spec_B: 0.191, db_A: -0.947, db_B: 0.853, four_A: 0.705, lbp_A: 1.419, hara_A: 0.361
+
+[Rank 0] (epoch: 45, iters: 1200, time: 0.249, data: 0.001) , D_A: 0.039, G_A: 0.654, cycle_A: 0.382, idt_A: 0.410, D_B: 0.110, G_B: 0.405, cycle_B: 1.158, idt_B: 0.098, spec_A: 0.233, spec_B: 0.167, db_A: -0.630, db_B: -1.198, four_A: 0.422, lbp_A: 1.382, hara_A: 0.361
+
+[Rank 0] (epoch: 45, iters: 1300, time: 0.255, data: 0.001) , D_A: 0.004, G_A: 1.006, cycle_A: 0.285, idt_A: 0.422, D_B: 0.146, G_B: 0.811, cycle_B: 1.207, idt_B: 0.124, spec_A: 0.214, spec_B: 0.135, db_A: -0.983, db_B: 0.664, four_A: 0.391, lbp_A: 1.726, hara_A: 0.349
+
+[Rank 0] (epoch: 45, iters: 1400, time: 0.248, data: 0.000) , D_A: 0.005, G_A: 1.041, cycle_A: 0.314, idt_A: 0.404, D_B: 0.074, G_B: 0.553, cycle_B: 1.041, idt_B: 0.073, spec_A: 0.244, spec_B: 0.132, db_A: 0.164, db_B: -0.378, four_A: 0.430, lbp_A: 1.405, hara_A: 0.284
+
+[Rank 0] (epoch: 45, iters: 1500, time: 0.249, data: 0.002) , D_A: 0.006, G_A: 1.109, cycle_A: 0.304, idt_A: 0.412, D_B: 0.144, G_B: 0.342, cycle_B: 1.103, idt_B: 0.075, spec_A: 0.211, spec_B: 0.147, db_A: -0.497, db_B: -0.090, four_A: 0.619, lbp_A: 0.968, hara_A: 0.296
+
+[Rank 0] (epoch: 45, iters: 1600, time: 0.247, data: 0.001) , D_A: 0.008, G_A: 0.902, cycle_A: 0.362, idt_A: 0.470, D_B: 0.338, G_B: 0.624, cycle_B: 1.166, idt_B: 0.142, spec_A: 0.256, spec_B: 0.123, db_A: -1.015, db_B: 0.626, four_A: 0.699, lbp_A: 1.541, hara_A: 0.301
+
+[Rank 0] (epoch: 45, iters: 1700, time: 0.246, data: 0.001) , D_A: 0.008, G_A: 0.957, cycle_A: 0.351, idt_A: 0.412, D_B: 0.182, G_B: 0.698, cycle_B: 1.192, idt_B: 0.142, spec_A: 0.245, spec_B: 0.126, db_A: -0.786, db_B: -0.346, four_A: 0.633, lbp_A: 1.165, hara_A: 0.276
+
+[Rank 0] (epoch: 45, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 1.030, cycle_A: 0.316, idt_A: 0.395, D_B: 0.116, G_B: 0.614, cycle_B: 1.113, idt_B: 0.141, spec_A: 0.195, spec_B: 0.116, db_A: -0.235, db_B: 0.612, four_A: 0.749, lbp_A: 1.028, hara_A: 0.396
+
+learning rate 0.0001032 -> 0.0000968
+saving the model at the end of epoch 45, iters 81000
+End of epoch 45 / 60 	 Time Taken: 284 sec
+[Rank 0] (epoch: 46, iters: 100, time: 0.247, data: 0.002) , D_A: 0.006, G_A: 0.987, cycle_A: 0.245, idt_A: 0.457, D_B: 0.133, G_B: 0.520, cycle_B: 1.169, idt_B: 0.056, spec_A: 0.205, spec_B: 0.126, db_A: -0.385, db_B: -0.830, four_A: 0.682, lbp_A: 1.246, hara_A: 0.331
+
+[Rank 0] (epoch: 46, iters: 200, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.006, cycle_A: 0.420, idt_A: 0.451, D_B: 0.159, G_B: 0.496, cycle_B: 1.118, idt_B: 0.148, spec_A: 0.207, spec_B: 0.163, db_A: -0.004, db_B: 0.654, four_A: 0.639, lbp_A: 1.620, hara_A: 0.468
+
+[Rank 0] (epoch: 46, iters: 300, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 1.014, cycle_A: 0.316, idt_A: 0.371, D_B: 0.129, G_B: 0.445, cycle_B: 1.203, idt_B: 0.111, spec_A: 0.207, spec_B: 0.140, db_A: -0.541, db_B: 0.760, four_A: 0.558, lbp_A: 4.251, hara_A: 0.431
+
+[Rank 0] (epoch: 46, iters: 400, time: 0.248, data: 0.001) , D_A: 0.003, G_A: 0.989, cycle_A: 0.376, idt_A: 0.378, D_B: 0.136, G_B: 0.767, cycle_B: 1.148, idt_B: 0.103, spec_A: 0.255, spec_B: 0.158, db_A: -0.878, db_B: -0.803, four_A: 0.463, lbp_A: 1.758, hara_A: 0.313
+
+[Rank 0] (epoch: 46, iters: 500, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 0.951, cycle_A: 0.667, idt_A: 0.467, D_B: 0.247, G_B: 0.381, cycle_B: 1.193, idt_B: 0.223, spec_A: 0.202, spec_B: 0.111, db_A: -0.066, db_B: -0.158, four_A: 0.488, lbp_A: 1.026, hara_A: 0.335
+
+[Rank 0] (epoch: 46, iters: 600, time: 0.246, data: 0.001) , D_A: 0.012, G_A: 0.821, cycle_A: 0.265, idt_A: 0.406, D_B: 0.202, G_B: 0.479, cycle_B: 1.176, idt_B: 0.074, spec_A: 0.226, spec_B: 0.117, db_A: -0.441, db_B: 0.040, four_A: 0.509, lbp_A: 1.302, hara_A: 0.252
+
+[Rank 0] (epoch: 46, iters: 700, time: 0.248, data: 0.001) , D_A: 0.014, G_A: 1.197, cycle_A: 0.309, idt_A: 0.486, D_B: 0.142, G_B: 0.474, cycle_B: 1.203, idt_B: 0.096, spec_A: 0.213, spec_B: 0.158, db_A: -0.588, db_B: -0.880, four_A: 0.420, lbp_A: 1.344, hara_A: 0.372
+
+[Rank 0] (epoch: 46, iters: 800, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.044, cycle_A: 0.259, idt_A: 0.379, D_B: 0.080, G_B: 0.576, cycle_B: 1.070, idt_B: 0.086, spec_A: 0.202, spec_B: 0.152, db_A: -0.728, db_B: 0.205, four_A: 0.622, lbp_A: 1.317, hara_A: 0.274
+
+[Rank 0] (epoch: 46, iters: 900, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 1.059, cycle_A: 0.264, idt_A: 0.378, D_B: 0.187, G_B: 0.586, cycle_B: 1.233, idt_B: 0.086, spec_A: 0.211, spec_B: 0.118, db_A: -0.210, db_B: 0.201, four_A: 0.621, lbp_A: 1.181, hara_A: 0.345
+
+[Rank 0] (epoch: 46, iters: 1000, time: 0.249, data: 0.002) , D_A: 0.007, G_A: 0.940, cycle_A: 0.292, idt_A: 0.419, D_B: 0.196, G_B: 0.211, cycle_B: 1.068, idt_B: 0.093, spec_A: 0.262, spec_B: 0.156, db_A: -1.695, db_B: 0.744, four_A: 0.733, lbp_A: 1.219, hara_A: 0.273
+
+[Rank 0] (epoch: 46, iters: 1100, time: 0.249, data: 0.001) , D_A: 0.006, G_A: 0.942, cycle_A: 0.220, idt_A: 0.412, D_B: 0.131, G_B: 0.392, cycle_B: 1.122, idt_B: 0.065, spec_A: 0.210, spec_B: 0.158, db_A: -0.350, db_B: -0.707, four_A: 0.470, lbp_A: 1.082, hara_A: 0.346
+
+[Rank 0] (epoch: 46, iters: 1200, time: 0.247, data: 0.001) , D_A: 0.011, G_A: 1.079, cycle_A: 0.360, idt_A: 0.489, D_B: 0.077, G_B: 0.549, cycle_B: 1.166, idt_B: 0.108, spec_A: 0.276, spec_B: 0.120, db_A: -1.535, db_B: -0.465, four_A: 0.417, lbp_A: 1.641, hara_A: 0.383
+
+[Rank 0] (epoch: 46, iters: 1300, time: 0.247, data: 0.002) , D_A: 0.007, G_A: 1.030, cycle_A: 0.268, idt_A: 0.558, D_B: 0.102, G_B: 0.619, cycle_B: 1.189, idt_B: 0.109, spec_A: 0.244, spec_B: 0.114, db_A: -1.163, db_B: -0.344, four_A: 0.559, lbp_A: 1.164, hara_A: 0.315
+
+[Rank 0] (epoch: 46, iters: 1400, time: 0.249, data: 0.002) , D_A: 0.006, G_A: 0.944, cycle_A: 0.310, idt_A: 0.451, D_B: 0.214, G_B: 0.757, cycle_B: 1.170, idt_B: 0.068, spec_A: 0.207, spec_B: 0.129, db_A: -0.268, db_B: -0.588, four_A: 0.642, lbp_A: 1.722, hara_A: 0.277
+
+[Rank 0] (epoch: 46, iters: 1500, time: 0.249, data: 0.000) , D_A: 0.009, G_A: 0.806, cycle_A: 0.226, idt_A: 0.464, D_B: 0.177, G_B: 0.375, cycle_B: 1.218, idt_B: 0.074, spec_A: 0.194, spec_B: 0.160, db_A: 0.126, db_B: 1.148, four_A: 0.520, lbp_A: 1.563, hara_A: 0.298
+
+[Rank 0] (epoch: 46, iters: 1600, time: 0.248, data: 0.003) , D_A: 0.011, G_A: 0.891, cycle_A: 0.298, idt_A: 0.470, D_B: 0.122, G_B: 0.449, cycle_B: 1.137, idt_B: 0.088, spec_A: 0.249, spec_B: 0.160, db_A: -0.832, db_B: 1.073, four_A: 0.546, lbp_A: 1.676, hara_A: 0.322
+
+[Rank 0] (epoch: 46, iters: 1700, time: 0.248, data: 0.003) , D_A: 0.008, G_A: 0.948, cycle_A: 0.371, idt_A: 0.424, D_B: 0.102, G_B: 0.495, cycle_B: 1.176, idt_B: 0.081, spec_A: 0.202, spec_B: 0.144, db_A: -0.600, db_B: 0.613, four_A: 0.669, lbp_A: 0.976, hara_A: 0.215
+
+[Rank 0] (epoch: 46, iters: 1800, time: 0.247, data: 0.002) , D_A: 0.006, G_A: 0.972, cycle_A: 0.274, idt_A: 0.374, D_B: 0.260, G_B: 0.849, cycle_B: 1.114, idt_B: 0.071, spec_A: 0.208, spec_B: 0.115, db_A: -0.786, db_B: 0.310, four_A: 0.387, lbp_A: 0.800, hara_A: 0.262
+
+learning rate 0.0000968 -> 0.0000903
+End of epoch 46 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 47, iters: 100, time: 0.247, data: 0.001) , D_A: 0.011, G_A: 0.891, cycle_A: 0.320, idt_A: 0.370, D_B: 0.181, G_B: 0.585, cycle_B: 1.135, idt_B: 0.089, spec_A: 0.202, spec_B: 0.205, db_A: -0.759, db_B: 1.472, four_A: 0.441, lbp_A: 1.233, hara_A: 0.309
+
+[Rank 0] (epoch: 47, iters: 200, time: 0.247, data: 0.001) , D_A: 0.007, G_A: 1.046, cycle_A: 0.304, idt_A: 0.391, D_B: 0.129, G_B: 0.480, cycle_B: 1.041, idt_B: 0.102, spec_A: 0.208, spec_B: 0.125, db_A: -0.665, db_B: -0.693, four_A: 0.533, lbp_A: 2.059, hara_A: 0.302
+
+[Rank 0] (epoch: 47, iters: 300, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 0.938, cycle_A: 0.269, idt_A: 0.474, D_B: 0.163, G_B: 0.479, cycle_B: 1.204, idt_B: 0.085, spec_A: 0.225, spec_B: 0.216, db_A: -0.931, db_B: 1.660, four_A: 0.518, lbp_A: 1.404, hara_A: 0.311
+
+[Rank 0] (epoch: 47, iters: 400, time: 0.247, data: 0.001) , D_A: 0.483, G_A: 1.184, cycle_A: 0.271, idt_A: 0.404, D_B: 0.158, G_B: 0.534, cycle_B: 1.186, idt_B: 0.061, spec_A: 0.209, spec_B: 0.145, db_A: -0.160, db_B: -0.830, four_A: 0.394, lbp_A: 1.090, hara_A: 0.259
+
+[Rank 0] (epoch: 47, iters: 500, time: 0.247, data: 0.002) , D_A: 0.022, G_A: 0.803, cycle_A: 0.225, idt_A: 0.412, D_B: 0.115, G_B: 0.416, cycle_B: 1.215, idt_B: 0.077, spec_A: 0.199, spec_B: 0.121, db_A: -0.005, db_B: 0.332, four_A: 0.517, lbp_A: 1.454, hara_A: 0.315
+
+[Rank 0] (epoch: 47, iters: 600, time: 0.247, data: 0.001) , D_A: 0.019, G_A: 0.942, cycle_A: 0.255, idt_A: 0.407, D_B: 0.108, G_B: 0.387, cycle_B: 1.134, idt_B: 0.069, spec_A: 0.199, spec_B: 0.107, db_A: -0.504, db_B: -0.164, four_A: 0.573, lbp_A: 1.786, hara_A: 0.305
+
+[Rank 0] (epoch: 47, iters: 700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.989, cycle_A: 0.406, idt_A: 0.382, D_B: 0.132, G_B: 0.616, cycle_B: 1.090, idt_B: 0.114, spec_A: 0.188, spec_B: 0.139, db_A: 0.363, db_B: 0.933, four_A: 0.548, lbp_A: 1.516, hara_A: 0.367
+
+[Rank 0] (epoch: 47, iters: 800, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.921, cycle_A: 0.570, idt_A: 0.462, D_B: 0.071, G_B: 0.926, cycle_B: 1.192, idt_B: 0.118, spec_A: 0.241, spec_B: 0.145, db_A: 0.261, db_B: 0.603, four_A: 0.515, lbp_A: 1.159, hara_A: 0.287
+
+[Rank 0] (epoch: 47, iters: 900, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.025, cycle_A: 0.296, idt_A: 0.601, D_B: 0.104, G_B: 0.401, cycle_B: 1.323, idt_B: 0.093, spec_A: 0.205, spec_B: 0.130, db_A: -0.097, db_B: 0.124, four_A: 0.486, lbp_A: 1.581, hara_A: 0.267
+
+[Rank 0] (epoch: 47, iters: 1000, time: 0.247, data: 0.001) , D_A: 0.009, G_A: 1.028, cycle_A: 0.273, idt_A: 0.373, D_B: 0.137, G_B: 0.473, cycle_B: 1.073, idt_B: 0.067, spec_A: 0.205, spec_B: 0.158, db_A: -0.131, db_B: -0.310, four_A: 0.796, lbp_A: 1.285, hara_A: 0.256
+
+[Rank 0] (epoch: 47, iters: 1100, time: 0.245, data: 0.001) , D_A: 0.010, G_A: 1.037, cycle_A: 0.274, idt_A: 0.368, D_B: 0.112, G_B: 0.437, cycle_B: 1.071, idt_B: 0.084, spec_A: 0.219, spec_B: 0.151, db_A: 0.526, db_B: 0.541, four_A: 0.410, lbp_A: 0.735, hara_A: 0.278
+
+[Rank 0] (epoch: 47, iters: 1200, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 1.044, cycle_A: 0.292, idt_A: 0.459, D_B: 0.252, G_B: 0.882, cycle_B: 1.260, idt_B: 0.075, spec_A: 0.211, spec_B: 0.154, db_A: 0.255, db_B: 0.681, four_A: 0.363, lbp_A: 2.315, hara_A: 0.281
+
+[Rank 0] (epoch: 47, iters: 1300, time: 0.247, data: 0.000) , D_A: 0.004, G_A: 0.919, cycle_A: 0.331, idt_A: 0.440, D_B: 0.143, G_B: 0.681, cycle_B: 1.107, idt_B: 0.130, spec_A: 0.193, spec_B: 0.139, db_A: 0.380, db_B: 0.222, four_A: 0.514, lbp_A: 2.544, hara_A: 0.355
+
+[Rank 0] (epoch: 47, iters: 1400, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 0.862, cycle_A: 0.497, idt_A: 0.457, D_B: 0.103, G_B: 0.520, cycle_B: 1.135, idt_B: 0.125, spec_A: 0.213, spec_B: 0.132, db_A: 0.419, db_B: 0.578, four_A: 0.559, lbp_A: 0.927, hara_A: 0.275
+
+[Rank 0] (epoch: 47, iters: 1500, time: 0.247, data: 0.002) , D_A: 0.005, G_A: 0.976, cycle_A: 0.350, idt_A: 0.419, D_B: 0.182, G_B: 0.555, cycle_B: 1.102, idt_B: 0.107, spec_A: 0.192, spec_B: 0.146, db_A: 0.424, db_B: 0.266, four_A: 0.568, lbp_A: 0.877, hara_A: 0.283
+
+[Rank 0] (epoch: 47, iters: 1600, time: 0.250, data: 0.001) , D_A: 0.004, G_A: 0.990, cycle_A: 0.317, idt_A: 0.402, D_B: 0.132, G_B: 0.337, cycle_B: 1.149, idt_B: 0.091, spec_A: 0.179, spec_B: 0.124, db_A: -0.027, db_B: 0.348, four_A: 0.510, lbp_A: 3.317, hara_A: 0.358
+
+[Rank 0] (epoch: 47, iters: 1700, time: 0.249, data: 0.002) , D_A: 0.006, G_A: 1.091, cycle_A: 0.325, idt_A: 0.434, D_B: 0.114, G_B: 0.458, cycle_B: 1.111, idt_B: 0.117, spec_A: 0.202, spec_B: 0.146, db_A: -0.580, db_B: 0.382, four_A: 0.477, lbp_A: 1.671, hara_A: 0.299
+
+[Rank 0] (epoch: 47, iters: 1800, time: 0.248, data: 0.002) , D_A: 0.007, G_A: 1.045, cycle_A: 0.295, idt_A: 0.499, D_B: 0.115, G_B: 0.296, cycle_B: 1.140, idt_B: 0.109, spec_A: 0.260, spec_B: 0.151, db_A: -1.466, db_B: 0.572, four_A: 0.504, lbp_A: 3.662, hara_A: 0.359
+
+learning rate 0.0000903 -> 0.0000839
+End of epoch 47 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 48, iters: 100, time: 0.247, data: 0.002) , D_A: 0.004, G_A: 0.937, cycle_A: 0.282, idt_A: 0.497, D_B: 0.207, G_B: 0.454, cycle_B: 1.279, idt_B: 0.107, spec_A: 0.227, spec_B: 0.149, db_A: -0.054, db_B: -0.910, four_A: 0.506, lbp_A: 1.659, hara_A: 0.283
+
+[Rank 0] (epoch: 48, iters: 200, time: 0.247, data: 0.001) , D_A: 0.011, G_A: 0.986, cycle_A: 0.252, idt_A: 0.460, D_B: 0.069, G_B: 0.807, cycle_B: 1.010, idt_B: 0.062, spec_A: 0.194, spec_B: 0.094, db_A: -0.481, db_B: 0.271, four_A: 0.609, lbp_A: 0.973, hara_A: 0.182
+
+[Rank 0] (epoch: 48, iters: 300, time: 0.249, data: 0.001) , D_A: 0.007, G_A: 0.807, cycle_A: 0.318, idt_A: 0.453, D_B: 0.094, G_B: 0.511, cycle_B: 1.210, idt_B: 0.084, spec_A: 0.211, spec_B: 0.109, db_A: 0.521, db_B: -0.033, four_A: 0.434, lbp_A: 1.239, hara_A: 0.346
+
+[Rank 0] (epoch: 48, iters: 400, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 1.061, cycle_A: 0.309, idt_A: 0.420, D_B: 0.076, G_B: 0.574, cycle_B: 1.148, idt_B: 0.077, spec_A: 0.200, spec_B: 0.123, db_A: 0.135, db_B: 0.127, four_A: 0.486, lbp_A: 1.275, hara_A: 0.207
+
+saving the latest model (epoch 48, total_iters 85000)
+[Rank 0] (epoch: 48, iters: 500, time: 0.249, data: 0.000) , D_A: 0.004, G_A: 1.035, cycle_A: 0.476, idt_A: 0.471, D_B: 0.063, G_B: 0.688, cycle_B: 1.146, idt_B: 0.121, spec_A: 0.220, spec_B: 0.104, db_A: 0.975, db_B: -0.114, four_A: 0.688, lbp_A: 0.974, hara_A: 0.223
+
+[Rank 0] (epoch: 48, iters: 600, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 0.862, cycle_A: 0.344, idt_A: 0.431, D_B: 0.121, G_B: 0.350, cycle_B: 1.040, idt_B: 0.084, spec_A: 0.256, spec_B: 0.115, db_A: -1.206, db_B: -0.008, four_A: 0.561, lbp_A: 0.818, hara_A: 0.314
+
+[Rank 0] (epoch: 48, iters: 700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.887, cycle_A: 0.347, idt_A: 0.389, D_B: 0.165, G_B: 0.357, cycle_B: 1.171, idt_B: 0.099, spec_A: 0.188, spec_B: 0.149, db_A: -0.179, db_B: 0.229, four_A: 0.511, lbp_A: 1.055, hara_A: 0.217
+
+[Rank 0] (epoch: 48, iters: 800, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.910, cycle_A: 0.263, idt_A: 0.384, D_B: 0.165, G_B: 0.692, cycle_B: 1.038, idt_B: 0.088, spec_A: 0.233, spec_B: 0.126, db_A: -1.010, db_B: -0.088, four_A: 0.403, lbp_A: 1.320, hara_A: 0.223
+
+[Rank 0] (epoch: 48, iters: 900, time: 0.247, data: 0.001) , D_A: 0.011, G_A: 1.188, cycle_A: 0.313, idt_A: 0.362, D_B: 0.122, G_B: 0.550, cycle_B: 1.070, idt_B: 0.136, spec_A: 0.232, spec_B: 0.102, db_A: -0.993, db_B: 0.156, four_A: 0.541, lbp_A: 1.348, hara_A: 0.280
+
+[Rank 0] (epoch: 48, iters: 1000, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 1.048, cycle_A: 0.224, idt_A: 0.448, D_B: 0.073, G_B: 0.648, cycle_B: 1.162, idt_B: 0.068, spec_A: 0.205, spec_B: 0.132, db_A: -0.373, db_B: 0.591, four_A: 0.629, lbp_A: 2.044, hara_A: 0.321
+
+[Rank 0] (epoch: 48, iters: 1100, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 0.835, cycle_A: 0.318, idt_A: 0.409, D_B: 0.091, G_B: 0.515, cycle_B: 1.135, idt_B: 0.079, spec_A: 0.212, spec_B: 0.095, db_A: 0.435, db_B: 0.086, four_A: 0.473, lbp_A: 1.266, hara_A: 0.264
+
+[Rank 0] (epoch: 48, iters: 1200, time: 0.249, data: 0.000) , D_A: 0.011, G_A: 1.163, cycle_A: 0.340, idt_A: 0.471, D_B: 0.119, G_B: 0.515, cycle_B: 1.089, idt_B: 0.122, spec_A: 0.204, spec_B: 0.118, db_A: 0.091, db_B: 0.016, four_A: 0.506, lbp_A: 1.371, hara_A: 0.295
+
+[Rank 0] (epoch: 48, iters: 1300, time: 0.249, data: 0.001) , D_A: 0.005, G_A: 1.052, cycle_A: 0.263, idt_A: 0.395, D_B: 0.126, G_B: 0.573, cycle_B: 1.067, idt_B: 0.076, spec_A: 0.183, spec_B: 0.131, db_A: 0.486, db_B: -0.258, four_A: 0.673, lbp_A: 2.266, hara_A: 0.335
+
+[Rank 0] (epoch: 48, iters: 1400, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 1.035, cycle_A: 0.528, idt_A: 0.569, D_B: 0.151, G_B: 0.535, cycle_B: 1.408, idt_B: 0.106, spec_A: 0.205, spec_B: 0.194, db_A: 0.020, db_B: 1.076, four_A: 0.384, lbp_A: 0.984, hara_A: 0.301
+
+[Rank 0] (epoch: 48, iters: 1500, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 0.935, cycle_A: 0.380, idt_A: 0.452, D_B: 0.139, G_B: 0.304, cycle_B: 1.180, idt_B: 0.108, spec_A: 0.192, spec_B: 0.153, db_A: -0.504, db_B: -0.457, four_A: 0.412, lbp_A: 1.016, hara_A: 0.239
+
+[Rank 0] (epoch: 48, iters: 1600, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 0.958, cycle_A: 0.385, idt_A: 0.471, D_B: 0.230, G_B: 0.592, cycle_B: 1.260, idt_B: 0.164, spec_A: 0.199, spec_B: 0.135, db_A: -0.662, db_B: 0.110, four_A: 0.505, lbp_A: 1.518, hara_A: 0.278
+
+[Rank 0] (epoch: 48, iters: 1700, time: 0.249, data: 0.001) , D_A: 0.007, G_A: 1.111, cycle_A: 0.324, idt_A: 0.342, D_B: 0.105, G_B: 0.508, cycle_B: 1.086, idt_B: 0.108, spec_A: 0.176, spec_B: 0.191, db_A: -0.244, db_B: 1.244, four_A: 0.508, lbp_A: 1.376, hara_A: 0.327
+
+[Rank 0] (epoch: 48, iters: 1800, time: 0.248, data: 0.001) , D_A: 0.007, G_A: 0.990, cycle_A: 0.258, idt_A: 0.451, D_B: 0.095, G_B: 0.386, cycle_B: 1.120, idt_B: 0.083, spec_A: 0.203, spec_B: 0.111, db_A: -0.083, db_B: 0.171, four_A: 0.499, lbp_A: 0.884, hara_A: 0.254
+
+learning rate 0.0000839 -> 0.0000774
+End of epoch 48 / 60 	 Time Taken: 280 sec
+[Rank 0] (epoch: 49, iters: 100, time: 0.249, data: 0.001) , D_A: 0.005, G_A: 0.960, cycle_A: 0.287, idt_A: 0.369, D_B: 0.157, G_B: 0.626, cycle_B: 1.085, idt_B: 0.079, spec_A: 0.191, spec_B: 0.155, db_A: 0.618, db_B: 0.870, four_A: 0.508, lbp_A: 1.604, hara_A: 0.291
+
+[Rank 0] (epoch: 49, iters: 200, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.948, cycle_A: 0.283, idt_A: 0.387, D_B: 0.160, G_B: 0.445, cycle_B: 1.042, idt_B: 0.092, spec_A: 0.171, spec_B: 0.127, db_A: -0.241, db_B: -0.592, four_A: 0.572, lbp_A: 2.460, hara_A: 0.413
+
+[Rank 0] (epoch: 49, iters: 300, time: 0.246, data: 0.002) , D_A: 0.003, G_A: 0.976, cycle_A: 0.336, idt_A: 0.564, D_B: 0.159, G_B: 0.348, cycle_B: 1.229, idt_B: 0.116, spec_A: 0.200, spec_B: 0.136, db_A: -0.875, db_B: -0.138, four_A: 0.516, lbp_A: 0.843, hara_A: 0.273
+
+[Rank 0] (epoch: 49, iters: 400, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 1.085, cycle_A: 0.352, idt_A: 0.400, D_B: 0.099, G_B: 0.589, cycle_B: 1.085, idt_B: 0.107, spec_A: 0.177, spec_B: 0.143, db_A: -0.114, db_B: 0.421, four_A: 0.669, lbp_A: 2.684, hara_A: 0.341
+
+[Rank 0] (epoch: 49, iters: 500, time: 0.249, data: 0.001) , D_A: 0.006, G_A: 1.083, cycle_A: 0.302, idt_A: 0.472, D_B: 0.134, G_B: 0.610, cycle_B: 1.083, idt_B: 0.109, spec_A: 0.199, spec_B: 0.109, db_A: -0.524, db_B: 0.215, four_A: 0.450, lbp_A: 1.274, hara_A: 0.260
+
+[Rank 0] (epoch: 49, iters: 600, time: 0.248, data: 0.001) , D_A: 0.007, G_A: 0.995, cycle_A: 0.340, idt_A: 0.416, D_B: 0.190, G_B: 0.460, cycle_B: 1.050, idt_B: 0.112, spec_A: 0.207, spec_B: 0.116, db_A: -0.306, db_B: -0.675, four_A: 0.342, lbp_A: 1.217, hara_A: 0.240
+
+[Rank 0] (epoch: 49, iters: 700, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 0.969, cycle_A: 0.213, idt_A: 0.385, D_B: 0.150, G_B: 0.429, cycle_B: 1.124, idt_B: 0.068, spec_A: 0.181, spec_B: 0.169, db_A: -0.512, db_B: 0.510, four_A: 0.443, lbp_A: 1.038, hara_A: 0.316
+
+[Rank 0] (epoch: 49, iters: 800, time: 0.247, data: 0.001) , D_A: 0.002, G_A: 1.006, cycle_A: 0.308, idt_A: 0.408, D_B: 0.142, G_B: 0.493, cycle_B: 1.055, idt_B: 0.071, spec_A: 0.211, spec_B: 0.103, db_A: -1.010, db_B: 0.173, four_A: 0.398, lbp_A: 1.083, hara_A: 0.370
+
+[Rank 0] (epoch: 49, iters: 900, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.947, cycle_A: 0.247, idt_A: 0.386, D_B: 0.111, G_B: 0.428, cycle_B: 1.024, idt_B: 0.080, spec_A: 0.211, spec_B: 0.131, db_A: -0.226, db_B: -0.242, four_A: 0.416, lbp_A: 1.532, hara_A: 0.288
+
+[Rank 0] (epoch: 49, iters: 1000, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 1.036, cycle_A: 0.303, idt_A: 0.380, D_B: 0.142, G_B: 0.730, cycle_B: 1.026, idt_B: 0.104, spec_A: 0.173, spec_B: 0.116, db_A: -0.109, db_B: -0.315, four_A: 0.387, lbp_A: 1.641, hara_A: 0.282
+
+[Rank 0] (epoch: 49, iters: 1100, time: 0.250, data: 0.003) , D_A: 0.009, G_A: 1.036, cycle_A: 0.215, idt_A: 0.357, D_B: 0.066, G_B: 0.505, cycle_B: 1.008, idt_B: 0.069, spec_A: 0.219, spec_B: 0.112, db_A: -0.379, db_B: -0.315, four_A: 0.469, lbp_A: 1.149, hara_A: 0.238
+
+[Rank 0] (epoch: 49, iters: 1200, time: 0.249, data: 0.002) , D_A: 0.003, G_A: 1.055, cycle_A: 0.253, idt_A: 0.397, D_B: 0.084, G_B: 0.492, cycle_B: 1.106, idt_B: 0.068, spec_A: 0.215, spec_B: 0.160, db_A: -0.539, db_B: 0.720, four_A: 0.380, lbp_A: 1.902, hara_A: 0.267
+
+[Rank 0] (epoch: 49, iters: 1300, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.976, cycle_A: 0.364, idt_A: 0.428, D_B: 0.104, G_B: 0.539, cycle_B: 1.109, idt_B: 0.103, spec_A: 0.213, spec_B: 0.146, db_A: -0.658, db_B: 0.584, four_A: 0.462, lbp_A: 1.324, hara_A: 0.257
+
+[Rank 0] (epoch: 49, iters: 1400, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 1.010, cycle_A: 0.338, idt_A: 0.430, D_B: 0.095, G_B: 0.377, cycle_B: 1.288, idt_B: 0.105, spec_A: 0.178, spec_B: 0.159, db_A: -0.246, db_B: -1.041, four_A: 0.480, lbp_A: 0.999, hara_A: 0.252
+
+[Rank 0] (epoch: 49, iters: 1500, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.979, cycle_A: 0.372, idt_A: 0.380, D_B: 0.168, G_B: 0.439, cycle_B: 1.173, idt_B: 0.119, spec_A: 0.212, spec_B: 0.162, db_A: -0.391, db_B: 0.728, four_A: 0.474, lbp_A: 1.165, hara_A: 0.198
+
+[Rank 0] (epoch: 49, iters: 1600, time: 0.247, data: 0.001) , D_A: 0.009, G_A: 0.913, cycle_A: 0.291, idt_A: 0.337, D_B: 0.108, G_B: 0.527, cycle_B: 0.984, idt_B: 0.090, spec_A: 0.200, spec_B: 0.140, db_A: 0.120, db_B: 0.082, four_A: 0.502, lbp_A: 1.172, hara_A: 0.257
+
+[Rank 0] (epoch: 49, iters: 1700, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.949, cycle_A: 0.416, idt_A: 0.361, D_B: 0.275, G_B: 0.652, cycle_B: 0.992, idt_B: 0.137, spec_A: 0.194, spec_B: 0.169, db_A: 0.496, db_B: 1.117, four_A: 0.521, lbp_A: 2.000, hara_A: 0.291
+
+[Rank 0] (epoch: 49, iters: 1800, time: 0.248, data: 0.002) , D_A: 0.005, G_A: 0.960, cycle_A: 0.253, idt_A: 0.422, D_B: 0.211, G_B: 0.251, cycle_B: 1.154, idt_B: 0.066, spec_A: 0.175, spec_B: 0.139, db_A: -0.206, db_B: 0.500, four_A: 0.438, lbp_A: 1.507, hara_A: 0.239
+
+learning rate 0.0000774 -> 0.0000710
+End of epoch 49 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 50, iters: 100, time: 0.248, data: 0.002) , D_A: 0.004, G_A: 1.008, cycle_A: 0.243, idt_A: 0.399, D_B: 0.181, G_B: 0.525, cycle_B: 1.010, idt_B: 0.081, spec_A: 0.196, spec_B: 0.101, db_A: -0.585, db_B: -0.416, four_A: 0.425, lbp_A: 1.433, hara_A: 0.299
+
+[Rank 0] (epoch: 50, iters: 200, time: 0.246, data: 0.000) , D_A: 0.004, G_A: 0.978, cycle_A: 0.289, idt_A: 0.375, D_B: 0.204, G_B: 0.278, cycle_B: 1.027, idt_B: 0.105, spec_A: 0.204, spec_B: 0.158, db_A: -0.367, db_B: 0.614, four_A: 0.594, lbp_A: 0.948, hara_A: 0.257
+
+[Rank 0] (epoch: 50, iters: 300, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.081, cycle_A: 0.308, idt_A: 0.410, D_B: 0.112, G_B: 0.439, cycle_B: 1.047, idt_B: 0.112, spec_A: 0.189, spec_B: 0.139, db_A: -0.648, db_B: -0.026, four_A: 0.650, lbp_A: 1.812, hara_A: 0.418
+
+[Rank 0] (epoch: 50, iters: 400, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.034, cycle_A: 0.260, idt_A: 0.407, D_B: 0.138, G_B: 0.535, cycle_B: 1.176, idt_B: 0.094, spec_A: 0.178, spec_B: 0.129, db_A: -0.123, db_B: 0.626, four_A: 0.605, lbp_A: 1.052, hara_A: 0.301
+
+[Rank 0] (epoch: 50, iters: 500, time: 0.247, data: 0.002) , D_A: 0.003, G_A: 0.954, cycle_A: 0.299, idt_A: 0.423, D_B: 0.179, G_B: 0.360, cycle_B: 1.133, idt_B: 0.149, spec_A: 0.177, spec_B: 0.197, db_A: 0.173, db_B: 1.472, four_A: 0.580, lbp_A: 0.883, hara_A: 0.267
+
+[Rank 0] (epoch: 50, iters: 600, time: 0.246, data: 0.003) , D_A: 0.005, G_A: 0.943, cycle_A: 0.243, idt_A: 0.514, D_B: 0.105, G_B: 0.835, cycle_B: 1.119, idt_B: 0.070, spec_A: 0.217, spec_B: 0.190, db_A: 0.067, db_B: 1.005, four_A: 0.519, lbp_A: 1.777, hara_A: 0.234
+
+[Rank 0] (epoch: 50, iters: 700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.971, cycle_A: 0.298, idt_A: 0.413, D_B: 0.067, G_B: 0.761, cycle_B: 1.087, idt_B: 0.091, spec_A: 0.183, spec_B: 0.134, db_A: -0.485, db_B: 0.602, four_A: 0.397, lbp_A: 1.667, hara_A: 0.220
+
+[Rank 0] (epoch: 50, iters: 800, time: 0.248, data: 0.001) , D_A: 0.008, G_A: 0.862, cycle_A: 0.302, idt_A: 0.392, D_B: 0.107, G_B: 0.399, cycle_B: 1.024, idt_B: 0.091, spec_A: 0.196, spec_B: 0.143, db_A: -0.715, db_B: 0.879, four_A: 0.487, lbp_A: 0.917, hara_A: 0.213
+
+[Rank 0] (epoch: 50, iters: 900, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 0.919, cycle_A: 0.273, idt_A: 0.386, D_B: 0.152, G_B: 0.663, cycle_B: 1.132, idt_B: 0.108, spec_A: 0.227, spec_B: 0.100, db_A: -0.936, db_B: 0.134, four_A: 0.447, lbp_A: 0.977, hara_A: 0.190
+
+[Rank 0] (epoch: 50, iters: 1000, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.919, cycle_A: 0.310, idt_A: 0.384, D_B: 0.109, G_B: 0.634, cycle_B: 1.126, idt_B: 0.095, spec_A: 0.194, spec_B: 0.115, db_A: -0.005, db_B: 0.142, four_A: 0.488, lbp_A: 1.158, hara_A: 0.267
+
+[Rank 0] (epoch: 50, iters: 1100, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.903, cycle_A: 0.267, idt_A: 0.407, D_B: 0.160, G_B: 0.618, cycle_B: 1.072, idt_B: 0.080, spec_A: 0.195, spec_B: 0.131, db_A: 0.663, db_B: 0.499, four_A: 0.421, lbp_A: 1.053, hara_A: 0.269
+
+[Rank 0] (epoch: 50, iters: 1200, time: 0.247, data: 0.001) , D_A: 0.007, G_A: 0.924, cycle_A: 0.370, idt_A: 0.339, D_B: 0.084, G_B: 0.512, cycle_B: 1.088, idt_B: 0.097, spec_A: 0.198, spec_B: 0.112, db_A: 0.073, db_B: -0.353, four_A: 0.571, lbp_A: 1.988, hara_A: 0.273
+
+[Rank 0] (epoch: 50, iters: 1300, time: 0.247, data: 0.002) , D_A: 0.007, G_A: 1.007, cycle_A: 0.274, idt_A: 0.358, D_B: 0.255, G_B: 0.899, cycle_B: 1.058, idt_B: 0.072, spec_A: 0.170, spec_B: 0.109, db_A: 0.004, db_B: -0.260, four_A: 0.404, lbp_A: 1.173, hara_A: 0.202
+
+[Rank 0] (epoch: 50, iters: 1400, time: 0.249, data: 0.002) , D_A: 0.004, G_A: 0.888, cycle_A: 0.252, idt_A: 0.373, D_B: 0.171, G_B: 0.412, cycle_B: 1.067, idt_B: 0.068, spec_A: 0.197, spec_B: 0.129, db_A: 0.395, db_B: 0.683, four_A: 0.516, lbp_A: 1.649, hara_A: 0.220
+
+[Rank 0] (epoch: 50, iters: 1500, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 0.996, cycle_A: 0.236, idt_A: 0.400, D_B: 0.142, G_B: 0.585, cycle_B: 1.034, idt_B: 0.074, spec_A: 0.210, spec_B: 0.133, db_A: -0.539, db_B: -0.721, four_A: 0.457, lbp_A: 0.957, hara_A: 0.264
+
+[Rank 0] (epoch: 50, iters: 1600, time: 0.248, data: 0.001) , D_A: 0.011, G_A: 0.869, cycle_A: 0.394, idt_A: 0.454, D_B: 0.111, G_B: 0.457, cycle_B: 1.100, idt_B: 0.086, spec_A: 0.208, spec_B: 0.152, db_A: -0.521, db_B: 0.327, four_A: 0.369, lbp_A: 1.277, hara_A: 0.246
+
+[Rank 0] (epoch: 50, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.927, cycle_A: 0.244, idt_A: 0.437, D_B: 0.113, G_B: 0.556, cycle_B: 0.988, idt_B: 0.077, spec_A: 0.259, spec_B: 0.127, db_A: -1.312, db_B: 0.041, four_A: 0.626, lbp_A: 1.028, hara_A: 0.250
+
+[Rank 0] (epoch: 50, iters: 1800, time: 0.248, data: 0.001) , D_A: 0.003, G_A: 1.023, cycle_A: 0.319, idt_A: 0.496, D_B: 0.128, G_B: 0.778, cycle_B: 1.318, idt_B: 0.113, spec_A: 0.223, spec_B: 0.134, db_A: -1.198, db_B: 0.437, four_A: 0.364, lbp_A: 2.028, hara_A: 0.237
+
+saving the latest model (epoch 50, total_iters 90000)
+learning rate 0.0000710 -> 0.0000645
+saving the model at the end of epoch 50, iters 90000
+End of epoch 50 / 60 	 Time Taken: 282 sec
+[Rank 0] (epoch: 51, iters: 100, time: 0.245, data: 0.001) , D_A: 0.003, G_A: 0.932, cycle_A: 0.241, idt_A: 0.437, D_B: 0.092, G_B: 0.596, cycle_B: 1.086, idt_B: 0.075, spec_A: 0.266, spec_B: 0.124, db_A: -1.018, db_B: -0.144, four_A: 0.393, lbp_A: 1.017, hara_A: 0.248
+
+[Rank 0] (epoch: 51, iters: 200, time: 0.246, data: 0.002) , D_A: 0.005, G_A: 0.948, cycle_A: 0.268, idt_A: 0.402, D_B: 0.112, G_B: 0.532, cycle_B: 1.207, idt_B: 0.084, spec_A: 0.206, spec_B: 0.134, db_A: -0.304, db_B: -0.527, four_A: 0.442, lbp_A: 0.989, hara_A: 0.247
+
+[Rank 0] (epoch: 51, iters: 300, time: 0.245, data: 0.001) , D_A: 0.002, G_A: 0.949, cycle_A: 0.303, idt_A: 0.436, D_B: 0.125, G_B: 0.443, cycle_B: 1.048, idt_B: 0.070, spec_A: 0.192, spec_B: 0.167, db_A: -0.447, db_B: 0.673, four_A: 0.496, lbp_A: 1.896, hara_A: 0.287
+
+[Rank 0] (epoch: 51, iters: 400, time: 0.244, data: 0.001) , D_A: 0.021, G_A: 1.159, cycle_A: 0.253, idt_A: 0.404, D_B: 0.158, G_B: 0.488, cycle_B: 1.081, idt_B: 0.083, spec_A: 0.193, spec_B: 0.148, db_A: -0.385, db_B: 0.636, four_A: 0.403, lbp_A: 1.052, hara_A: 0.192
+
+[Rank 0] (epoch: 51, iters: 500, time: 0.247, data: 0.002) , D_A: 0.008, G_A: 0.905, cycle_A: 0.346, idt_A: 0.385, D_B: 0.158, G_B: 0.512, cycle_B: 1.097, idt_B: 0.102, spec_A: 0.194, spec_B: 0.135, db_A: -0.130, db_B: 0.612, four_A: 0.565, lbp_A: 1.181, hara_A: 0.289
+
+[Rank 0] (epoch: 51, iters: 600, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.006, cycle_A: 0.254, idt_A: 0.389, D_B: 0.176, G_B: 0.377, cycle_B: 1.015, idt_B: 0.076, spec_A: 0.216, spec_B: 0.155, db_A: -1.076, db_B: 0.270, four_A: 0.605, lbp_A: 1.153, hara_A: 0.284
+
+[Rank 0] (epoch: 51, iters: 700, time: 0.244, data: 0.002) , D_A: 0.004, G_A: 0.948, cycle_A: 0.277, idt_A: 0.367, D_B: 0.152, G_B: 0.672, cycle_B: 1.051, idt_B: 0.072, spec_A: 0.202, spec_B: 0.129, db_A: -0.849, db_B: -0.522, four_A: 0.493, lbp_A: 1.038, hara_A: 0.251
+
+[Rank 0] (epoch: 51, iters: 800, time: 0.245, data: 0.001) , D_A: 0.005, G_A: 0.975, cycle_A: 0.247, idt_A: 0.368, D_B: 0.132, G_B: 0.576, cycle_B: 1.013, idt_B: 0.079, spec_A: 0.213, spec_B: 0.111, db_A: -0.059, db_B: 0.031, four_A: 0.381, lbp_A: 1.633, hara_A: 0.281
+
+[Rank 0] (epoch: 51, iters: 900, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 0.996, cycle_A: 0.295, idt_A: 0.366, D_B: 0.222, G_B: 0.653, cycle_B: 1.141, idt_B: 0.089, spec_A: 0.190, spec_B: 0.117, db_A: 0.131, db_B: 0.201, four_A: 0.347, lbp_A: 1.955, hara_A: 0.247
+
+[Rank 0] (epoch: 51, iters: 1000, time: 0.246, data: 0.001) , D_A: 0.017, G_A: 0.995, cycle_A: 0.419, idt_A: 0.398, D_B: 0.127, G_B: 0.291, cycle_B: 1.060, idt_B: 0.085, spec_A: 0.208, spec_B: 0.123, db_A: 0.203, db_B: 0.045, four_A: 0.403, lbp_A: 1.039, hara_A: 0.285
+
+[Rank 0] (epoch: 51, iters: 1100, time: 0.245, data: 0.001) , D_A: 0.003, G_A: 0.973, cycle_A: 0.246, idt_A: 0.375, D_B: 0.091, G_B: 0.479, cycle_B: 1.017, idt_B: 0.082, spec_A: 0.175, spec_B: 0.138, db_A: -0.182, db_B: -0.522, four_A: 0.382, lbp_A: 0.872, hara_A: 0.345
+
+[Rank 0] (epoch: 51, iters: 1200, time: 0.245, data: 0.002) , D_A: 0.003, G_A: 1.020, cycle_A: 0.234, idt_A: 0.359, D_B: 0.099, G_B: 0.462, cycle_B: 0.984, idt_B: 0.073, spec_A: 0.211, spec_B: 0.148, db_A: -0.436, db_B: -0.053, four_A: 0.448, lbp_A: 1.136, hara_A: 0.223
+
+[Rank 0] (epoch: 51, iters: 1300, time: 0.245, data: 0.001) , D_A: 0.005, G_A: 1.076, cycle_A: 0.285, idt_A: 0.399, D_B: 0.245, G_B: 0.445, cycle_B: 1.101, idt_B: 0.083, spec_A: 0.192, spec_B: 0.135, db_A: 0.031, db_B: -0.215, four_A: 0.371, lbp_A: 1.395, hara_A: 0.269
+
+[Rank 0] (epoch: 51, iters: 1400, time: 0.246, data: 0.001) , D_A: 0.006, G_A: 1.053, cycle_A: 0.249, idt_A: 0.440, D_B: 0.134, G_B: 0.954, cycle_B: 1.070, idt_B: 0.068, spec_A: 0.186, spec_B: 0.163, db_A: 0.329, db_B: 0.915, four_A: 0.455, lbp_A: 1.089, hara_A: 0.190
+
+[Rank 0] (epoch: 51, iters: 1500, time: 0.244, data: 0.001) , D_A: 0.007, G_A: 0.954, cycle_A: 0.245, idt_A: 0.406, D_B: 0.110, G_B: 0.395, cycle_B: 1.217, idt_B: 0.101, spec_A: 0.174, spec_B: 0.154, db_A: 0.305, db_B: -0.036, four_A: 0.462, lbp_A: 1.190, hara_A: 0.282
+
+[Rank 0] (epoch: 51, iters: 1600, time: 0.245, data: 0.001) , D_A: 0.003, G_A: 0.967, cycle_A: 0.295, idt_A: 0.409, D_B: 0.098, G_B: 0.515, cycle_B: 1.104, idt_B: 0.085, spec_A: 0.182, spec_B: 0.156, db_A: -0.019, db_B: 0.692, four_A: 0.505, lbp_A: 1.233, hara_A: 0.276
+
+[Rank 0] (epoch: 51, iters: 1700, time: 0.244, data: 0.001) , D_A: 0.005, G_A: 0.860, cycle_A: 0.342, idt_A: 0.468, D_B: 0.161, G_B: 0.662, cycle_B: 1.121, idt_B: 0.088, spec_A: 0.214, spec_B: 0.151, db_A: -1.025, db_B: 0.404, four_A: 0.473, lbp_A: 1.237, hara_A: 0.262
+
+[Rank 0] (epoch: 51, iters: 1800, time: 0.244, data: 0.001) , D_A: 0.003, G_A: 0.981, cycle_A: 0.264, idt_A: 0.398, D_B: 0.149, G_B: 0.641, cycle_B: 1.070, idt_B: 0.073, spec_A: 0.175, spec_B: 0.127, db_A: 0.095, db_B: 0.070, four_A: 0.436, lbp_A: 1.341, hara_A: 0.290
+
+learning rate 0.0000645 -> 0.0000581
+End of epoch 51 / 60 	 Time Taken: 278 sec
+[Rank 0] (epoch: 52, iters: 100, time: 0.245, data: 0.002) , D_A: 0.004, G_A: 0.993, cycle_A: 0.246, idt_A: 0.405, D_B: 0.119, G_B: 0.445, cycle_B: 0.991, idt_B: 0.063, spec_A: 0.185, spec_B: 0.150, db_A: -0.464, db_B: 0.966, four_A: 0.394, lbp_A: 0.931, hara_A: 0.224
+
+[Rank 0] (epoch: 52, iters: 200, time: 0.245, data: 0.001) , D_A: 0.003, G_A: 0.954, cycle_A: 0.267, idt_A: 0.452, D_B: 0.181, G_B: 0.425, cycle_B: 0.959, idt_B: 0.090, spec_A: 0.200, spec_B: 0.130, db_A: -0.200, db_B: -0.395, four_A: 0.379, lbp_A: 1.429, hara_A: 0.253
+
+[Rank 0] (epoch: 52, iters: 300, time: 0.245, data: 0.002) , D_A: 0.003, G_A: 1.064, cycle_A: 0.251, idt_A: 0.385, D_B: 0.273, G_B: 0.598, cycle_B: 1.067, idt_B: 0.065, spec_A: 0.217, spec_B: 0.152, db_A: 0.194, db_B: 0.891, four_A: 0.497, lbp_A: 0.977, hara_A: 0.279
+
+[Rank 0] (epoch: 52, iters: 400, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 0.946, cycle_A: 0.258, idt_A: 0.388, D_B: 0.181, G_B: 0.454, cycle_B: 1.100, idt_B: 0.073, spec_A: 0.183, spec_B: 0.126, db_A: 0.097, db_B: 0.688, four_A: 0.531, lbp_A: 1.181, hara_A: 0.292
+
+[Rank 0] (epoch: 52, iters: 500, time: 0.244, data: 0.002) , D_A: 0.004, G_A: 1.040, cycle_A: 0.328, idt_A: 0.541, D_B: 0.103, G_B: 0.564, cycle_B: 1.109, idt_B: 0.087, spec_A: 0.196, spec_B: 0.134, db_A: 0.566, db_B: 0.271, four_A: 0.558, lbp_A: 0.950, hara_A: 0.248
+
+[Rank 0] (epoch: 52, iters: 600, time: 0.243, data: 0.001) , D_A: 0.004, G_A: 0.902, cycle_A: 0.249, idt_A: 0.459, D_B: 0.080, G_B: 0.450, cycle_B: 1.033, idt_B: 0.080, spec_A: 0.201, spec_B: 0.149, db_A: -0.498, db_B: 0.855, four_A: 0.445, lbp_A: 0.810, hara_A: 0.234
+
+[Rank 0] (epoch: 52, iters: 700, time: 0.245, data: 0.001) , D_A: 0.004, G_A: 1.003, cycle_A: 0.400, idt_A: 0.385, D_B: 0.122, G_B: 0.526, cycle_B: 1.150, idt_B: 0.124, spec_A: 0.187, spec_B: 0.147, db_A: -0.412, db_B: 0.723, four_A: 0.359, lbp_A: 1.364, hara_A: 0.311
+
+[Rank 0] (epoch: 52, iters: 800, time: 0.245, data: 0.001) , D_A: 0.006, G_A: 0.896, cycle_A: 0.280, idt_A: 0.351, D_B: 0.187, G_B: 0.327, cycle_B: 1.020, idt_B: 0.089, spec_A: 0.178, spec_B: 0.160, db_A: -0.345, db_B: 0.827, four_A: 0.477, lbp_A: 1.792, hara_A: 0.305
+
+[Rank 0] (epoch: 52, iters: 900, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 0.959, cycle_A: 0.236, idt_A: 0.454, D_B: 0.195, G_B: 0.617, cycle_B: 1.181, idt_B: 0.076, spec_A: 0.173, spec_B: 0.128, db_A: 0.061, db_B: 0.243, four_A: 0.307, lbp_A: 1.694, hara_A: 0.259
+
+[Rank 0] (epoch: 52, iters: 1000, time: 0.245, data: 0.000) , D_A: 0.004, G_A: 1.082, cycle_A: 0.276, idt_A: 0.473, D_B: 0.146, G_B: 0.609, cycle_B: 1.169, idt_B: 0.081, spec_A: 0.200, spec_B: 0.121, db_A: -0.428, db_B: -0.056, four_A: 0.398, lbp_A: 1.072, hara_A: 0.206
+
+[Rank 0] (epoch: 52, iters: 1100, time: 0.245, data: 0.001) , D_A: 0.009, G_A: 1.144, cycle_A: 0.291, idt_A: 0.556, D_B: 0.171, G_B: 0.643, cycle_B: 1.193, idt_B: 0.080, spec_A: 0.204, spec_B: 0.142, db_A: -0.276, db_B: 0.164, four_A: 0.515, lbp_A: 0.842, hara_A: 0.248
+
+[Rank 0] (epoch: 52, iters: 1200, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 1.045, cycle_A: 0.253, idt_A: 0.357, D_B: 0.158, G_B: 0.673, cycle_B: 1.043, idt_B: 0.083, spec_A: 0.204, spec_B: 0.136, db_A: -0.189, db_B: 0.157, four_A: 0.307, lbp_A: 1.425, hara_A: 0.294
+
+[Rank 0] (epoch: 52, iters: 1300, time: 0.245, data: 0.001) , D_A: 0.007, G_A: 0.983, cycle_A: 0.271, idt_A: 0.384, D_B: 0.258, G_B: 0.720, cycle_B: 1.150, idt_B: 0.111, spec_A: 0.197, spec_B: 0.125, db_A: -0.083, db_B: -0.153, four_A: 0.470, lbp_A: 0.842, hara_A: 0.205
+
+[Rank 0] (epoch: 52, iters: 1400, time: 0.246, data: 0.002) , D_A: 0.003, G_A: 0.911, cycle_A: 0.339, idt_A: 0.391, D_B: 0.174, G_B: 0.668, cycle_B: 1.029, idt_B: 0.081, spec_A: 0.206, spec_B: 0.143, db_A: 0.112, db_B: -0.594, four_A: 0.361, lbp_A: 1.282, hara_A: 0.224
+
+[Rank 0] (epoch: 52, iters: 1500, time: 0.245, data: 0.001) , D_A: 0.010, G_A: 1.146, cycle_A: 0.299, idt_A: 0.366, D_B: 0.170, G_B: 0.303, cycle_B: 1.097, idt_B: 0.077, spec_A: 0.167, spec_B: 0.139, db_A: 0.251, db_B: 0.249, four_A: 0.492, lbp_A: 1.149, hara_A: 0.200
+
+[Rank 0] (epoch: 52, iters: 1600, time: 0.246, data: 0.000) , D_A: 0.003, G_A: 0.973, cycle_A: 0.411, idt_A: 0.457, D_B: 0.062, G_B: 0.632, cycle_B: 1.080, idt_B: 0.118, spec_A: 0.206, spec_B: 0.129, db_A: -0.271, db_B: 0.450, four_A: 0.424, lbp_A: 1.205, hara_A: 0.275
+
+[Rank 0] (epoch: 52, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.116, cycle_A: 0.261, idt_A: 0.315, D_B: 0.080, G_B: 0.625, cycle_B: 1.059, idt_B: 0.084, spec_A: 0.188, spec_B: 0.124, db_A: -0.325, db_B: -0.076, four_A: 0.337, lbp_A: 1.913, hara_A: 0.259
+
+[Rank 0] (epoch: 52, iters: 1800, time: 0.245, data: 0.001) , D_A: 0.008, G_A: 0.858, cycle_A: 0.252, idt_A: 0.456, D_B: 0.197, G_B: 0.531, cycle_B: 1.172, idt_B: 0.061, spec_A: 0.172, spec_B: 0.144, db_A: 0.488, db_B: 0.667, four_A: 0.501, lbp_A: 0.840, hara_A: 0.232
+
+learning rate 0.0000581 -> 0.0000516
+End of epoch 52 / 60 	 Time Taken: 277 sec
+[Rank 0] (epoch: 53, iters: 100, time: 0.245, data: 0.001) , D_A: 0.007, G_A: 0.780, cycle_A: 0.232, idt_A: 0.420, D_B: 0.197, G_B: 0.514, cycle_B: 1.155, idt_B: 0.075, spec_A: 0.173, spec_B: 0.121, db_A: -0.028, db_B: -0.053, four_A: 0.380, lbp_A: 1.191, hara_A: 0.259
+
+[Rank 0] (epoch: 53, iters: 200, time: 0.245, data: 0.001) , D_A: 0.008, G_A: 1.056, cycle_A: 0.250, idt_A: 0.613, D_B: 0.083, G_B: 0.566, cycle_B: 1.246, idt_B: 0.074, spec_A: 0.207, spec_B: 0.119, db_A: 0.388, db_B: -0.057, four_A: 0.470, lbp_A: 1.767, hara_A: 0.281
+
+[Rank 0] (epoch: 53, iters: 300, time: 0.246, data: 0.002) , D_A: 0.003, G_A: 1.003, cycle_A: 0.288, idt_A: 0.358, D_B: 0.107, G_B: 0.521, cycle_B: 1.090, idt_B: 0.082, spec_A: 0.205, spec_B: 0.163, db_A: 0.548, db_B: 0.616, four_A: 0.465, lbp_A: 0.925, hara_A: 0.243
+
+[Rank 0] (epoch: 53, iters: 400, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.058, cycle_A: 0.278, idt_A: 0.390, D_B: 0.144, G_B: 0.509, cycle_B: 1.094, idt_B: 0.098, spec_A: 0.200, spec_B: 0.114, db_A: 0.473, db_B: 0.165, four_A: 0.347, lbp_A: 0.723, hara_A: 0.243
+
+[Rank 0] (epoch: 53, iters: 500, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 0.883, cycle_A: 0.226, idt_A: 0.414, D_B: 0.167, G_B: 0.444, cycle_B: 1.033, idt_B: 0.060, spec_A: 0.190, spec_B: 0.146, db_A: 0.303, db_B: 0.178, four_A: 0.367, lbp_A: 1.443, hara_A: 0.307
+
+[Rank 0] (epoch: 53, iters: 600, time: 0.246, data: 0.002) , D_A: 0.005, G_A: 0.964, cycle_A: 0.260, idt_A: 0.329, D_B: 0.240, G_B: 0.634, cycle_B: 0.925, idt_B: 0.077, spec_A: 0.263, spec_B: 0.154, db_A: -1.477, db_B: 0.558, four_A: 0.484, lbp_A: 0.803, hara_A: 0.189
+
+[Rank 0] (epoch: 53, iters: 700, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 1.018, cycle_A: 0.239, idt_A: 0.331, D_B: 0.164, G_B: 0.643, cycle_B: 1.075, idt_B: 0.063, spec_A: 0.202, spec_B: 0.101, db_A: -0.439, db_B: -0.283, four_A: 0.324, lbp_A: 1.001, hara_A: 0.188
+
+[Rank 0] (epoch: 53, iters: 800, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.883, cycle_A: 0.291, idt_A: 0.354, D_B: 0.237, G_B: 0.248, cycle_B: 1.053, idt_B: 0.067, spec_A: 0.215, spec_B: 0.161, db_A: -1.013, db_B: 0.420, four_A: 0.371, lbp_A: 0.959, hara_A: 0.263
+
+[Rank 0] (epoch: 53, iters: 900, time: 0.246, data: 0.002) , D_A: 0.008, G_A: 0.885, cycle_A: 0.284, idt_A: 0.336, D_B: 0.150, G_B: 0.614, cycle_B: 0.926, idt_B: 0.075, spec_A: 0.180, spec_B: 0.110, db_A: -0.308, db_B: -0.270, four_A: 0.493, lbp_A: 1.112, hara_A: 0.250
+
+[Rank 0] (epoch: 53, iters: 1000, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 0.919, cycle_A: 0.334, idt_A: 0.342, D_B: 0.135, G_B: 0.368, cycle_B: 1.019, idt_B: 0.110, spec_A: 0.197, spec_B: 0.161, db_A: 0.430, db_B: 1.087, four_A: 0.703, lbp_A: 1.297, hara_A: 0.353
+
+[Rank 0] (epoch: 53, iters: 1100, time: 0.246, data: 0.001) , D_A: 0.006, G_A: 1.078, cycle_A: 0.274, idt_A: 0.348, D_B: 0.109, G_B: 0.560, cycle_B: 1.216, idt_B: 0.101, spec_A: 0.208, spec_B: 0.137, db_A: -0.087, db_B: 0.807, four_A: 0.475, lbp_A: 1.193, hara_A: 0.261
+
+[Rank 0] (epoch: 53, iters: 1200, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 0.887, cycle_A: 0.351, idt_A: 0.356, D_B: 0.159, G_B: 0.764, cycle_B: 1.001, idt_B: 0.100, spec_A: 0.194, spec_B: 0.093, db_A: -0.026, db_B: 0.095, four_A: 0.459, lbp_A: 0.947, hara_A: 0.261
+
+[Rank 0] (epoch: 53, iters: 1300, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 1.013, cycle_A: 0.310, idt_A: 0.429, D_B: 0.144, G_B: 0.425, cycle_B: 1.028, idt_B: 0.100, spec_A: 0.208, spec_B: 0.117, db_A: 0.361, db_B: -0.164, four_A: 0.445, lbp_A: 1.060, hara_A: 0.286
+
+[Rank 0] (epoch: 53, iters: 1400, time: 0.246, data: 0.001) , D_A: 0.007, G_A: 1.029, cycle_A: 0.222, idt_A: 0.394, D_B: 0.095, G_B: 0.462, cycle_B: 1.083, idt_B: 0.061, spec_A: 0.214, spec_B: 0.132, db_A: -0.396, db_B: 0.210, four_A: 0.543, lbp_A: 1.229, hara_A: 0.239
+
+saving the latest model (epoch 53, total_iters 95000)
+[Rank 0] (epoch: 53, iters: 1500, time: 0.244, data: 0.001) , D_A: 0.005, G_A: 0.901, cycle_A: 0.230, idt_A: 0.383, D_B: 0.113, G_B: 0.394, cycle_B: 1.110, idt_B: 0.070, spec_A: 0.186, spec_B: 0.118, db_A: -0.371, db_B: 0.497, four_A: 0.547, lbp_A: 0.898, hara_A: 0.211
+
+[Rank 0] (epoch: 53, iters: 1600, time: 0.245, data: 0.002) , D_A: 0.005, G_A: 1.115, cycle_A: 0.278, idt_A: 0.468, D_B: 0.071, G_B: 0.513, cycle_B: 1.073, idt_B: 0.078, spec_A: 0.161, spec_B: 0.176, db_A: 0.078, db_B: 0.541, four_A: 0.459, lbp_A: 1.311, hara_A: 0.281
+
+[Rank 0] (epoch: 53, iters: 1700, time: 0.244, data: 0.001) , D_A: 0.005, G_A: 0.981, cycle_A: 0.267, idt_A: 0.429, D_B: 0.116, G_B: 0.452, cycle_B: 1.091, idt_B: 0.077, spec_A: 0.213, spec_B: 0.152, db_A: 0.277, db_B: 0.557, four_A: 0.636, lbp_A: 1.300, hara_A: 0.458
+
+[Rank 0] (epoch: 53, iters: 1800, time: 0.251, data: 0.001) , D_A: 0.005, G_A: 1.106, cycle_A: 0.281, idt_A: 0.357, D_B: 0.099, G_B: 0.441, cycle_B: 1.065, idt_B: 0.105, spec_A: 0.185, spec_B: 0.140, db_A: 0.132, db_B: 0.171, four_A: 0.516, lbp_A: 1.603, hara_A: 0.362
+
+learning rate 0.0000516 -> 0.0000452
+End of epoch 53 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 54, iters: 100, time: 0.247, data: 0.002) , D_A: 0.004, G_A: 1.051, cycle_A: 0.219, idt_A: 0.435, D_B: 0.156, G_B: 0.618, cycle_B: 0.981, idt_B: 0.073, spec_A: 0.179, spec_B: 0.119, db_A: 0.037, db_B: 0.283, four_A: 0.370, lbp_A: 1.352, hara_A: 0.205
+
+[Rank 0] (epoch: 54, iters: 200, time: 0.245, data: 0.002) , D_A: 0.003, G_A: 0.955, cycle_A: 0.460, idt_A: 0.370, D_B: 0.191, G_B: 0.759, cycle_B: 0.976, idt_B: 0.166, spec_A: 0.196, spec_B: 0.131, db_A: -0.085, db_B: -0.567, four_A: 0.435, lbp_A: 1.254, hara_A: 0.276
+
+[Rank 0] (epoch: 54, iters: 300, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 0.911, cycle_A: 0.256, idt_A: 0.443, D_B: 0.097, G_B: 0.632, cycle_B: 1.073, idt_B: 0.076, spec_A: 0.219, spec_B: 0.150, db_A: 0.311, db_B: 0.565, four_A: 0.502, lbp_A: 1.729, hara_A: 0.284
+
+[Rank 0] (epoch: 54, iters: 400, time: 0.247, data: 0.002) , D_A: 0.002, G_A: 1.003, cycle_A: 0.337, idt_A: 0.396, D_B: 0.179, G_B: 0.750, cycle_B: 1.039, idt_B: 0.085, spec_A: 0.212, spec_B: 0.124, db_A: 0.353, db_B: 0.211, four_A: 0.522, lbp_A: 0.940, hara_A: 0.218
+
+[Rank 0] (epoch: 54, iters: 500, time: 0.247, data: 0.003) , D_A: 0.003, G_A: 1.025, cycle_A: 0.279, idt_A: 0.324, D_B: 0.139, G_B: 0.518, cycle_B: 1.032, idt_B: 0.078, spec_A: 0.174, spec_B: 0.155, db_A: -0.247, db_B: 0.543, four_A: 0.501, lbp_A: 1.147, hara_A: 0.243
+
+[Rank 0] (epoch: 54, iters: 600, time: 0.247, data: 0.001) , D_A: 0.009, G_A: 0.865, cycle_A: 0.325, idt_A: 0.384, D_B: 0.191, G_B: 0.716, cycle_B: 1.081, idt_B: 0.090, spec_A: 0.173, spec_B: 0.149, db_A: 0.582, db_B: 0.310, four_A: 0.317, lbp_A: 1.257, hara_A: 0.293
+
+[Rank 0] (epoch: 54, iters: 700, time: 0.246, data: 0.001) , D_A: 0.008, G_A: 0.919, cycle_A: 0.299, idt_A: 0.341, D_B: 0.143, G_B: 0.461, cycle_B: 1.002, idt_B: 0.096, spec_A: 0.214, spec_B: 0.146, db_A: -0.184, db_B: 0.867, four_A: 0.522, lbp_A: 0.700, hara_A: 0.238
+
+[Rank 0] (epoch: 54, iters: 800, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.026, cycle_A: 0.205, idt_A: 0.406, D_B: 0.158, G_B: 0.406, cycle_B: 0.932, idt_B: 0.065, spec_A: 0.211, spec_B: 0.099, db_A: -0.114, db_B: -0.207, four_A: 0.375, lbp_A: 0.882, hara_A: 0.238
+
+[Rank 0] (epoch: 54, iters: 900, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 1.033, cycle_A: 0.284, idt_A: 0.432, D_B: 0.098, G_B: 0.454, cycle_B: 1.078, idt_B: 0.071, spec_A: 0.173, spec_B: 0.158, db_A: -0.026, db_B: 0.784, four_A: 0.425, lbp_A: 0.875, hara_A: 0.180
+
+[Rank 0] (epoch: 54, iters: 1000, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 1.022, cycle_A: 0.269, idt_A: 0.376, D_B: 0.176, G_B: 0.295, cycle_B: 1.033, idt_B: 0.099, spec_A: 0.173, spec_B: 0.135, db_A: -0.234, db_B: 0.100, four_A: 0.459, lbp_A: 1.137, hara_A: 0.186
+
+[Rank 0] (epoch: 54, iters: 1100, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.038, cycle_A: 0.215, idt_A: 0.392, D_B: 0.167, G_B: 0.362, cycle_B: 0.923, idt_B: 0.067, spec_A: 0.187, spec_B: 0.176, db_A: -0.583, db_B: 0.453, four_A: 0.364, lbp_A: 1.466, hara_A: 0.255
+
+[Rank 0] (epoch: 54, iters: 1200, time: 0.247, data: 0.002) , D_A: 0.006, G_A: 0.864, cycle_A: 0.419, idt_A: 0.377, D_B: 0.133, G_B: 0.385, cycle_B: 1.151, idt_B: 0.164, spec_A: 0.181, spec_B: 0.148, db_A: -0.220, db_B: -0.010, four_A: 0.300, lbp_A: 1.147, hara_A: 0.279
+
+[Rank 0] (epoch: 54, iters: 1300, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 0.966, cycle_A: 0.268, idt_A: 0.400, D_B: 0.168, G_B: 0.598, cycle_B: 1.082, idt_B: 0.097, spec_A: 0.198, spec_B: 0.129, db_A: -0.391, db_B: 0.112, four_A: 0.457, lbp_A: 0.966, hara_A: 0.198
+
+[Rank 0] (epoch: 54, iters: 1400, time: 0.247, data: 0.001) , D_A: 0.002, G_A: 0.960, cycle_A: 0.260, idt_A: 0.520, D_B: 0.233, G_B: 0.449, cycle_B: 1.017, idt_B: 0.077, spec_A: 0.192, spec_B: 0.170, db_A: -0.132, db_B: 0.689, four_A: 0.492, lbp_A: 1.599, hara_A: 0.207
+
+[Rank 0] (epoch: 54, iters: 1500, time: 0.247, data: 0.000) , D_A: 0.004, G_A: 1.067, cycle_A: 0.227, idt_A: 0.409, D_B: 0.096, G_B: 0.508, cycle_B: 1.069, idt_B: 0.074, spec_A: 0.228, spec_B: 0.115, db_A: -1.104, db_B: 0.217, four_A: 0.351, lbp_A: 0.778, hara_A: 0.204
+
+[Rank 0] (epoch: 54, iters: 1600, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 0.889, cycle_A: 0.228, idt_A: 0.422, D_B: 0.089, G_B: 0.540, cycle_B: 1.093, idt_B: 0.074, spec_A: 0.192, spec_B: 0.127, db_A: -0.086, db_B: -0.158, four_A: 0.357, lbp_A: 0.806, hara_A: 0.198
+
+[Rank 0] (epoch: 54, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.004, cycle_A: 0.263, idt_A: 0.385, D_B: 0.119, G_B: 0.493, cycle_B: 1.002, idt_B: 0.082, spec_A: 0.206, spec_B: 0.101, db_A: -0.026, db_B: 0.319, four_A: 0.592, lbp_A: 1.202, hara_A: 0.314
+
+[Rank 0] (epoch: 54, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 1.025, cycle_A: 0.273, idt_A: 0.330, D_B: 0.187, G_B: 0.435, cycle_B: 1.044, idt_B: 0.071, spec_A: 0.193, spec_B: 0.118, db_A: -0.390, db_B: 0.530, four_A: 0.740, lbp_A: 1.276, hara_A: 0.219
+
+learning rate 0.0000452 -> 0.0000387
+End of epoch 54 / 60 	 Time Taken: 279 sec
+[Rank 0] (epoch: 55, iters: 100, time: 0.247, data: 0.002) , D_A: 0.003, G_A: 1.010, cycle_A: 0.185, idt_A: 0.340, D_B: 0.081, G_B: 0.831, cycle_B: 1.015, idt_B: 0.057, spec_A: 0.218, spec_B: 0.101, db_A: 0.452, db_B: -0.094, four_A: 0.572, lbp_A: 1.420, hara_A: 0.267
+
+[Rank 0] (epoch: 55, iters: 200, time: 0.248, data: 0.001) , D_A: 0.002, G_A: 1.069, cycle_A: 0.297, idt_A: 0.361, D_B: 0.127, G_B: 0.723, cycle_B: 0.981, idt_B: 0.088, spec_A: 0.195, spec_B: 0.124, db_A: 0.035, db_B: 0.098, four_A: 0.425, lbp_A: 1.025, hara_A: 0.294
+
+[Rank 0] (epoch: 55, iters: 300, time: 0.247, data: 0.001) , D_A: 0.004, G_A: 1.142, cycle_A: 0.206, idt_A: 0.418, D_B: 0.243, G_B: 0.692, cycle_B: 0.991, idt_B: 0.062, spec_A: 0.176, spec_B: 0.129, db_A: 0.755, db_B: 0.306, four_A: 0.419, lbp_A: 0.884, hara_A: 0.304
+
+[Rank 0] (epoch: 55, iters: 400, time: 0.247, data: 0.001) , D_A: 0.002, G_A: 1.066, cycle_A: 0.296, idt_A: 0.419, D_B: 0.139, G_B: 0.501, cycle_B: 0.974, idt_B: 0.078, spec_A: 0.184, spec_B: 0.121, db_A: 0.417, db_B: 0.558, four_A: 0.452, lbp_A: 0.961, hara_A: 0.229
+
+[Rank 0] (epoch: 55, iters: 500, time: 0.247, data: 0.002) , D_A: 0.005, G_A: 0.973, cycle_A: 0.207, idt_A: 0.376, D_B: 0.105, G_B: 0.476, cycle_B: 1.040, idt_B: 0.055, spec_A: 0.201, spec_B: 0.140, db_A: -0.592, db_B: 0.399, four_A: 0.603, lbp_A: 1.141, hara_A: 0.267
+
+[Rank 0] (epoch: 55, iters: 600, time: 0.248, data: 0.001) , D_A: 0.002, G_A: 0.994, cycle_A: 0.207, idt_A: 0.405, D_B: 0.111, G_B: 0.524, cycle_B: 1.182, idt_B: 0.076, spec_A: 0.179, spec_B: 0.120, db_A: 0.462, db_B: 0.189, four_A: 0.592, lbp_A: 0.854, hara_A: 0.266
+
+[Rank 0] (epoch: 55, iters: 700, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 1.101, cycle_A: 0.249, idt_A: 0.387, D_B: 0.091, G_B: 0.365, cycle_B: 0.956, idt_B: 0.082, spec_A: 0.229, spec_B: 0.106, db_A: -0.719, db_B: 0.269, four_A: 0.332, lbp_A: 1.279, hara_A: 0.191
+
+[Rank 0] (epoch: 55, iters: 800, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.082, cycle_A: 0.238, idt_A: 0.363, D_B: 0.153, G_B: 0.408, cycle_B: 1.040, idt_B: 0.072, spec_A: 0.184, spec_B: 0.144, db_A: 0.406, db_B: 0.679, four_A: 0.331, lbp_A: 1.395, hara_A: 0.316
+
+[Rank 0] (epoch: 55, iters: 900, time: 0.245, data: 0.002) , D_A: 0.003, G_A: 1.031, cycle_A: 0.258, idt_A: 0.353, D_B: 0.143, G_B: 0.460, cycle_B: 1.101, idt_B: 0.073, spec_A: 0.204, spec_B: 0.110, db_A: -0.322, db_B: -0.069, four_A: 0.346, lbp_A: 1.188, hara_A: 0.248
+
+[Rank 0] (epoch: 55, iters: 1000, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 0.947, cycle_A: 0.280, idt_A: 0.433, D_B: 0.145, G_B: 0.478, cycle_B: 1.101, idt_B: 0.095, spec_A: 0.167, spec_B: 0.140, db_A: -0.412, db_B: 0.244, four_A: 0.350, lbp_A: 0.738, hara_A: 0.242
+
+[Rank 0] (epoch: 55, iters: 1100, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 1.036, cycle_A: 0.258, idt_A: 0.361, D_B: 0.174, G_B: 0.548, cycle_B: 1.060, idt_B: 0.075, spec_A: 0.212, spec_B: 0.130, db_A: -0.425, db_B: 0.305, four_A: 0.417, lbp_A: 0.940, hara_A: 0.261
+
+[Rank 0] (epoch: 55, iters: 1200, time: 0.247, data: 0.002) , D_A: 0.004, G_A: 1.035, cycle_A: 0.257, idt_A: 0.398, D_B: 0.122, G_B: 0.633, cycle_B: 1.007, idt_B: 0.075, spec_A: 0.181, spec_B: 0.116, db_A: 0.051, db_B: 0.001, four_A: 0.374, lbp_A: 0.750, hara_A: 0.213
+
+[Rank 0] (epoch: 55, iters: 1300, time: 0.248, data: 0.001) , D_A: 0.006, G_A: 0.843, cycle_A: 0.323, idt_A: 0.461, D_B: 0.122, G_B: 0.497, cycle_B: 0.953, idt_B: 0.105, spec_A: 0.204, spec_B: 0.127, db_A: -0.639, db_B: 0.087, four_A: 0.381, lbp_A: 1.309, hara_A: 0.262
+
+[Rank 0] (epoch: 55, iters: 1400, time: 0.247, data: 0.002) , D_A: 0.005, G_A: 1.002, cycle_A: 0.251, idt_A: 0.373, D_B: 0.164, G_B: 0.536, cycle_B: 1.011, idt_B: 0.065, spec_A: 0.227, spec_B: 0.155, db_A: -0.607, db_B: 0.988, four_A: 0.479, lbp_A: 1.511, hara_A: 0.193
+
+[Rank 0] (epoch: 55, iters: 1500, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.924, cycle_A: 0.279, idt_A: 0.361, D_B: 0.203, G_B: 0.544, cycle_B: 0.989, idt_B: 0.103, spec_A: 0.204, spec_B: 0.127, db_A: -0.242, db_B: -0.116, four_A: 0.437, lbp_A: 1.487, hara_A: 0.276
+
+[Rank 0] (epoch: 55, iters: 1600, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.957, cycle_A: 0.229, idt_A: 0.353, D_B: 0.137, G_B: 0.485, cycle_B: 1.000, idt_B: 0.065, spec_A: 0.208, spec_B: 0.131, db_A: -0.382, db_B: -0.153, four_A: 0.317, lbp_A: 1.276, hara_A: 0.229
+
+[Rank 0] (epoch: 55, iters: 1700, time: 0.249, data: 0.001) , D_A: 0.003, G_A: 1.006, cycle_A: 0.243, idt_A: 0.349, D_B: 0.177, G_B: 0.500, cycle_B: 1.068, idt_B: 0.065, spec_A: 0.182, spec_B: 0.202, db_A: -0.392, db_B: 1.007, four_A: 0.313, lbp_A: 0.778, hara_A: 0.206
+
+[Rank 0] (epoch: 55, iters: 1800, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.846, cycle_A: 0.279, idt_A: 0.380, D_B: 0.220, G_B: 0.676, cycle_B: 1.032, idt_B: 0.075, spec_A: 0.209, spec_B: 0.143, db_A: -0.498, db_B: 0.406, four_A: 0.479, lbp_A: 1.285, hara_A: 0.301
+
+learning rate 0.0000387 -> 0.0000323
+saving the model at the end of epoch 55, iters 99000
+End of epoch 55 / 60 	 Time Taken: 281 sec
+[Rank 0] (epoch: 56, iters: 100, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.892, cycle_A: 0.291, idt_A: 0.374, D_B: 0.306, G_B: 0.699, cycle_B: 1.005, idt_B: 0.127, spec_A: 0.209, spec_B: 0.138, db_A: -0.278, db_B: -0.535, four_A: 0.299, lbp_A: 0.790, hara_A: 0.190
+
+[Rank 0] (epoch: 56, iters: 200, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.940, cycle_A: 0.216, idt_A: 0.379, D_B: 0.137, G_B: 0.493, cycle_B: 1.060, idt_B: 0.073, spec_A: 0.193, spec_B: 0.137, db_A: 0.228, db_B: 0.137, four_A: 0.326, lbp_A: 1.131, hara_A: 0.231
+
+[Rank 0] (epoch: 56, iters: 300, time: 0.249, data: 0.001) , D_A: 0.003, G_A: 0.970, cycle_A: 0.215, idt_A: 0.393, D_B: 0.150, G_B: 0.656, cycle_B: 0.960, idt_B: 0.072, spec_A: 0.195, spec_B: 0.120, db_A: -0.093, db_B: -0.075, four_A: 0.447, lbp_A: 1.002, hara_A: 0.161
+
+[Rank 0] (epoch: 56, iters: 400, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 1.047, cycle_A: 0.210, idt_A: 0.374, D_B: 0.085, G_B: 0.518, cycle_B: 1.023, idt_B: 0.051, spec_A: 0.193, spec_B: 0.125, db_A: -0.263, db_B: 0.022, four_A: 0.345, lbp_A: 0.953, hara_A: 0.226
+
+[Rank 0] (epoch: 56, iters: 500, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 0.964, cycle_A: 0.376, idt_A: 0.333, D_B: 0.152, G_B: 0.404, cycle_B: 0.935, idt_B: 0.116, spec_A: 0.174, spec_B: 0.131, db_A: 0.201, db_B: -0.081, four_A: 0.490, lbp_A: 0.830, hara_A: 0.219
+
+[Rank 0] (epoch: 56, iters: 600, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 0.908, cycle_A: 0.301, idt_A: 0.367, D_B: 0.110, G_B: 0.337, cycle_B: 0.964, idt_B: 0.085, spec_A: 0.147, spec_B: 0.185, db_A: 0.323, db_B: 1.034, four_A: 0.639, lbp_A: 0.725, hara_A: 0.248
+
+[Rank 0] (epoch: 56, iters: 700, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.026, cycle_A: 0.351, idt_A: 0.354, D_B: 0.357, G_B: 0.660, cycle_B: 0.997, idt_B: 0.103, spec_A: 0.201, spec_B: 0.149, db_A: -0.680, db_B: 0.360, four_A: 0.388, lbp_A: 1.107, hara_A: 0.161
+
+[Rank 0] (epoch: 56, iters: 800, time: 0.246, data: 0.002) , D_A: 0.004, G_A: 1.056, cycle_A: 0.240, idt_A: 0.353, D_B: 0.146, G_B: 0.526, cycle_B: 1.039, idt_B: 0.116, spec_A: 0.177, spec_B: 0.111, db_A: 0.025, db_B: -0.207, four_A: 0.368, lbp_A: 0.936, hara_A: 0.263
+
+[Rank 0] (epoch: 56, iters: 900, time: 0.246, data: 0.002) , D_A: 0.005, G_A: 0.939, cycle_A: 0.267, idt_A: 0.327, D_B: 0.277, G_B: 0.361, cycle_B: 0.972, idt_B: 0.071, spec_A: 0.181, spec_B: 0.149, db_A: -0.173, db_B: 0.190, four_A: 0.426, lbp_A: 1.050, hara_A: 0.307
+
+[Rank 0] (epoch: 56, iters: 1000, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.978, cycle_A: 0.253, idt_A: 0.467, D_B: 0.097, G_B: 0.439, cycle_B: 0.942, idt_B: 0.079, spec_A: 0.170, spec_B: 0.140, db_A: 0.263, db_B: 0.344, four_A: 0.470, lbp_A: 1.595, hara_A: 0.257
+
+saving the latest model (epoch 56, total_iters 100000)
+[Rank 0] (epoch: 56, iters: 1100, time: 0.249, data: 0.002) , D_A: 0.003, G_A: 0.940, cycle_A: 0.285, idt_A: 0.355, D_B: 0.183, G_B: 0.609, cycle_B: 0.989, idt_B: 0.076, spec_A: 0.194, spec_B: 0.118, db_A: -0.170, db_B: 0.607, four_A: 0.384, lbp_A: 1.804, hara_A: 0.279
+
+[Rank 0] (epoch: 56, iters: 1200, time: 0.248, data: 0.002) , D_A: 0.002, G_A: 0.961, cycle_A: 0.233, idt_A: 0.377, D_B: 0.120, G_B: 0.704, cycle_B: 1.141, idt_B: 0.072, spec_A: 0.208, spec_B: 0.125, db_A: -0.719, db_B: -0.178, four_A: 0.468, lbp_A: 2.850, hara_A: 0.360
+
+[Rank 0] (epoch: 56, iters: 1300, time: 0.249, data: 0.002) , D_A: 0.003, G_A: 0.929, cycle_A: 0.293, idt_A: 0.367, D_B: 0.169, G_B: 0.537, cycle_B: 1.011, idt_B: 0.074, spec_A: 0.215, spec_B: 0.123, db_A: -0.820, db_B: 0.853, four_A: 0.281, lbp_A: 1.035, hara_A: 0.224
+
+[Rank 0] (epoch: 56, iters: 1400, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 1.035, cycle_A: 0.235, idt_A: 0.359, D_B: 0.107, G_B: 0.457, cycle_B: 0.987, idt_B: 0.058, spec_A: 0.199, spec_B: 0.119, db_A: -0.134, db_B: 0.171, four_A: 0.499, lbp_A: 0.960, hara_A: 0.175
+
+[Rank 0] (epoch: 56, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 1.015, cycle_A: 0.258, idt_A: 0.409, D_B: 0.122, G_B: 0.593, cycle_B: 1.135, idt_B: 0.070, spec_A: 0.192, spec_B: 0.140, db_A: 0.168, db_B: -0.775, four_A: 0.404, lbp_A: 0.946, hara_A: 0.190
+
+[Rank 0] (epoch: 56, iters: 1600, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 0.875, cycle_A: 0.236, idt_A: 0.363, D_B: 0.187, G_B: 0.654, cycle_B: 1.061, idt_B: 0.066, spec_A: 0.195, spec_B: 0.144, db_A: -0.132, db_B: 0.984, four_A: 0.327, lbp_A: 0.728, hara_A: 0.282
+
+[Rank 0] (epoch: 56, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.007, G_A: 0.875, cycle_A: 0.227, idt_A: 0.459, D_B: 0.146, G_B: 0.428, cycle_B: 1.091, idt_B: 0.068, spec_A: 0.183, spec_B: 0.151, db_A: -0.045, db_B: 0.352, four_A: 0.641, lbp_A: 0.770, hara_A: 0.202
+
+[Rank 0] (epoch: 56, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.983, cycle_A: 0.307, idt_A: 0.425, D_B: 0.150, G_B: 0.482, cycle_B: 1.043, idt_B: 0.114, spec_A: 0.194, spec_B: 0.128, db_A: -0.399, db_B: 0.080, four_A: 0.373, lbp_A: 0.781, hara_A: 0.229
+
+learning rate 0.0000323 -> 0.0000258
+End of epoch 56 / 60 	 Time Taken: 280 sec
+[Rank 0] (epoch: 57, iters: 100, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 0.982, cycle_A: 0.277, idt_A: 0.372, D_B: 0.122, G_B: 0.306, cycle_B: 0.987, idt_B: 0.075, spec_A: 0.178, spec_B: 0.142, db_A: -0.013, db_B: -0.041, four_A: 0.377, lbp_A: 0.762, hara_A: 0.170
+
+[Rank 0] (epoch: 57, iters: 200, time: 0.248, data: 0.001) , D_A: 0.002, G_A: 1.004, cycle_A: 0.213, idt_A: 0.355, D_B: 0.114, G_B: 0.365, cycle_B: 1.031, idt_B: 0.064, spec_A: 0.187, spec_B: 0.159, db_A: 0.468, db_B: 0.920, four_A: 0.331, lbp_A: 1.173, hara_A: 0.249
+
+[Rank 0] (epoch: 57, iters: 300, time: 0.248, data: 0.001) , D_A: 0.004, G_A: 0.928, cycle_A: 0.268, idt_A: 0.351, D_B: 0.188, G_B: 0.560, cycle_B: 1.006, idt_B: 0.086, spec_A: 0.192, spec_B: 0.151, db_A: 0.413, db_B: 0.145, four_A: 0.634, lbp_A: 1.139, hara_A: 0.316
+
+[Rank 0] (epoch: 57, iters: 400, time: 0.249, data: 0.001) , D_A: 0.003, G_A: 1.001, cycle_A: 0.338, idt_A: 0.337, D_B: 0.139, G_B: 0.494, cycle_B: 0.996, idt_B: 0.110, spec_A: 0.181, spec_B: 0.173, db_A: -0.055, db_B: 1.188, four_A: 0.327, lbp_A: 2.725, hara_A: 0.372
+
+[Rank 0] (epoch: 57, iters: 500, time: 0.247, data: 0.001) , D_A: 0.002, G_A: 1.026, cycle_A: 0.236, idt_A: 0.365, D_B: 0.116, G_B: 0.484, cycle_B: 0.918, idt_B: 0.076, spec_A: 0.185, spec_B: 0.122, db_A: -0.298, db_B: 0.267, four_A: 0.320, lbp_A: 0.824, hara_A: 0.243
+
+[Rank 0] (epoch: 57, iters: 600, time: 0.247, data: 0.001) , D_A: 0.006, G_A: 0.872, cycle_A: 0.232, idt_A: 0.368, D_B: 0.134, G_B: 0.567, cycle_B: 1.080, idt_B: 0.056, spec_A: 0.180, spec_B: 0.094, db_A: 0.300, db_B: -0.205, four_A: 0.353, lbp_A: 1.221, hara_A: 0.218
+
+[Rank 0] (epoch: 57, iters: 700, time: 0.244, data: 0.001) , D_A: 0.004, G_A: 0.966, cycle_A: 0.319, idt_A: 0.413, D_B: 0.115, G_B: 0.419, cycle_B: 1.021, idt_B: 0.119, spec_A: 0.213, spec_B: 0.123, db_A: -0.735, db_B: -0.133, four_A: 0.361, lbp_A: 1.092, hara_A: 0.240
+
+[Rank 0] (epoch: 57, iters: 800, time: 0.243, data: 0.001) , D_A: 0.002, G_A: 1.004, cycle_A: 0.245, idt_A: 0.345, D_B: 0.167, G_B: 0.580, cycle_B: 0.989, idt_B: 0.076, spec_A: 0.184, spec_B: 0.125, db_A: -0.298, db_B: 0.324, four_A: 0.480, lbp_A: 0.851, hara_A: 0.220
+
+[Rank 0] (epoch: 57, iters: 900, time: 0.244, data: 0.001) , D_A: 0.003, G_A: 0.984, cycle_A: 0.278, idt_A: 0.384, D_B: 0.341, G_B: 0.429, cycle_B: 1.058, idt_B: 0.082, spec_A: 0.161, spec_B: 0.146, db_A: -0.002, db_B: 0.578, four_A: 0.410, lbp_A: 0.626, hara_A: 0.209
+
+[Rank 0] (epoch: 57, iters: 1000, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.992, cycle_A: 0.239, idt_A: 0.351, D_B: 0.190, G_B: 0.570, cycle_B: 0.915, idt_B: 0.064, spec_A: 0.157, spec_B: 0.121, db_A: -0.076, db_B: 0.431, four_A: 0.331, lbp_A: 1.565, hara_A: 0.222
+
+[Rank 0] (epoch: 57, iters: 1100, time: 0.246, data: 0.000) , D_A: 0.003, G_A: 1.010, cycle_A: 0.235, idt_A: 0.470, D_B: 0.236, G_B: 0.451, cycle_B: 1.190, idt_B: 0.058, spec_A: 0.165, spec_B: 0.106, db_A: 0.566, db_B: -0.344, four_A: 0.434, lbp_A: 1.308, hara_A: 0.228
+
+[Rank 0] (epoch: 57, iters: 1200, time: 0.246, data: 0.002) , D_A: 0.002, G_A: 1.017, cycle_A: 0.228, idt_A: 0.396, D_B: 0.183, G_B: 0.593, cycle_B: 1.076, idt_B: 0.063, spec_A: 0.173, spec_B: 0.116, db_A: 0.189, db_B: 0.165, four_A: 0.545, lbp_A: 1.067, hara_A: 0.253
+
+[Rank 0] (epoch: 57, iters: 1300, time: 0.245, data: 0.001) , D_A: 0.004, G_A: 0.972, cycle_A: 0.270, idt_A: 0.316, D_B: 0.179, G_B: 0.458, cycle_B: 0.961, idt_B: 0.069, spec_A: 0.180, spec_B: 0.144, db_A: -0.214, db_B: 0.308, four_A: 0.330, lbp_A: 0.929, hara_A: 0.211
+
+[Rank 0] (epoch: 57, iters: 1400, time: 0.245, data: 0.001) , D_A: 0.003, G_A: 1.067, cycle_A: 0.233, idt_A: 0.548, D_B: 0.143, G_B: 0.681, cycle_B: 1.061, idt_B: 0.099, spec_A: 0.169, spec_B: 0.129, db_A: -0.478, db_B: 0.368, four_A: 0.287, lbp_A: 0.826, hara_A: 0.213
+
+[Rank 0] (epoch: 57, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 0.971, cycle_A: 0.240, idt_A: 0.460, D_B: 0.165, G_B: 0.615, cycle_B: 0.954, idt_B: 0.069, spec_A: 0.185, spec_B: 0.103, db_A: -0.383, db_B: 0.471, four_A: 0.310, lbp_A: 1.497, hara_A: 0.212
+
+[Rank 0] (epoch: 57, iters: 1600, time: 0.247, data: 0.002) , D_A: 0.003, G_A: 1.025, cycle_A: 0.245, idt_A: 0.370, D_B: 0.189, G_B: 0.539, cycle_B: 0.962, idt_B: 0.092, spec_A: 0.186, spec_B: 0.096, db_A: 0.063, db_B: 0.089, four_A: 0.433, lbp_A: 0.892, hara_A: 0.192
+
+[Rank 0] (epoch: 57, iters: 1700, time: 0.247, data: 0.001) , D_A: 0.002, G_A: 0.990, cycle_A: 0.272, idt_A: 0.396, D_B: 0.078, G_B: 0.621, cycle_B: 0.945, idt_B: 0.081, spec_A: 0.179, spec_B: 0.116, db_A: 0.795, db_B: 0.396, four_A: 0.361, lbp_A: 0.736, hara_A: 0.195
+
+[Rank 0] (epoch: 57, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.006, cycle_A: 0.287, idt_A: 0.324, D_B: 0.170, G_B: 0.536, cycle_B: 0.998, idt_B: 0.105, spec_A: 0.170, spec_B: 0.147, db_A: 0.263, db_B: 0.684, four_A: 0.360, lbp_A: 1.023, hara_A: 0.202
+
+learning rate 0.0000258 -> 0.0000194
+End of epoch 57 / 60 	 Time Taken: 278 sec
+[Rank 0] (epoch: 58, iters: 100, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 0.974, cycle_A: 0.216, idt_A: 0.294, D_B: 0.087, G_B: 0.594, cycle_B: 0.942, idt_B: 0.059, spec_A: 0.197, spec_B: 0.087, db_A: -0.175, db_B: 0.290, four_A: 0.357, lbp_A: 0.891, hara_A: 0.219
+
+[Rank 0] (epoch: 58, iters: 200, time: 0.246, data: 0.001) , D_A: 0.003, G_A: 0.998, cycle_A: 0.313, idt_A: 0.341, D_B: 0.092, G_B: 0.421, cycle_B: 0.979, idt_B: 0.090, spec_A: 0.181, spec_B: 0.103, db_A: -0.224, db_B: 0.104, four_A: 0.421, lbp_A: 0.647, hara_A: 0.221
+
+[Rank 0] (epoch: 58, iters: 300, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 0.983, cycle_A: 0.232, idt_A: 0.362, D_B: 0.090, G_B: 0.480, cycle_B: 0.900, idt_B: 0.063, spec_A: 0.168, spec_B: 0.131, db_A: 0.433, db_B: 0.766, four_A: 0.276, lbp_A: 0.917, hara_A: 0.213
+
+[Rank 0] (epoch: 58, iters: 400, time: 0.245, data: 0.001) , D_A: 0.007, G_A: 0.879, cycle_A: 0.209, idt_A: 0.376, D_B: 0.147, G_B: 0.494, cycle_B: 0.999, idt_B: 0.071, spec_A: 0.186, spec_B: 0.109, db_A: -0.235, db_B: 0.665, four_A: 0.379, lbp_A: 1.448, hara_A: 0.250
+
+[Rank 0] (epoch: 58, iters: 500, time: 0.247, data: 0.001) , D_A: 0.005, G_A: 0.940, cycle_A: 0.222, idt_A: 0.364, D_B: 0.206, G_B: 0.452, cycle_B: 1.001, idt_B: 0.061, spec_A: 0.218, spec_B: 0.135, db_A: -0.717, db_B: 0.471, four_A: 0.467, lbp_A: 0.859, hara_A: 0.279
+
+[Rank 0] (epoch: 58, iters: 600, time: 0.247, data: 0.002) , D_A: 0.003, G_A: 1.081, cycle_A: 0.249, idt_A: 0.351, D_B: 0.145, G_B: 0.431, cycle_B: 1.023, idt_B: 0.077, spec_A: 0.227, spec_B: 0.110, db_A: -0.943, db_B: 0.126, four_A: 0.400, lbp_A: 0.969, hara_A: 0.284
+
+[Rank 0] (epoch: 58, iters: 700, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.011, cycle_A: 0.225, idt_A: 0.389, D_B: 0.095, G_B: 0.470, cycle_B: 1.062, idt_B: 0.066, spec_A: 0.182, spec_B: 0.120, db_A: -0.164, db_B: 0.536, four_A: 0.360, lbp_A: 0.787, hara_A: 0.201
+
+[Rank 0] (epoch: 58, iters: 800, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.044, cycle_A: 0.208, idt_A: 0.388, D_B: 0.156, G_B: 0.535, cycle_B: 0.946, idt_B: 0.065, spec_A: 0.177, spec_B: 0.125, db_A: 0.168, db_B: -0.471, four_A: 0.433, lbp_A: 1.032, hara_A: 0.203
+
+[Rank 0] (epoch: 58, iters: 900, time: 0.246, data: 0.002) , D_A: 0.002, G_A: 0.960, cycle_A: 0.289, idt_A: 0.378, D_B: 0.174, G_B: 0.384, cycle_B: 1.002, idt_B: 0.084, spec_A: 0.167, spec_B: 0.189, db_A: 0.497, db_B: 1.009, four_A: 0.305, lbp_A: 0.662, hara_A: 0.177
+
+[Rank 0] (epoch: 58, iters: 1000, time: 0.246, data: 0.001) , D_A: 0.005, G_A: 1.005, cycle_A: 0.258, idt_A: 0.311, D_B: 0.149, G_B: 0.637, cycle_B: 0.929, idt_B: 0.102, spec_A: 0.200, spec_B: 0.160, db_A: -0.217, db_B: 0.700, four_A: 0.353, lbp_A: 0.715, hara_A: 0.144
+
+[Rank 0] (epoch: 58, iters: 1100, time: 0.247, data: 0.001) , D_A: 0.003, G_A: 1.014, cycle_A: 0.271, idt_A: 0.391, D_B: 0.119, G_B: 0.478, cycle_B: 0.967, idt_B: 0.071, spec_A: 0.201, spec_B: 0.156, db_A: -0.658, db_B: 0.780, four_A: 0.391, lbp_A: 0.904, hara_A: 0.244
+
+[Rank 0] (epoch: 58, iters: 1200, time: 0.246, data: 0.002) , D_A: 0.004, G_A: 0.970, cycle_A: 0.284, idt_A: 0.324, D_B: 0.092, G_B: 0.545, cycle_B: 1.033, idt_B: 0.081, spec_A: 0.174, spec_B: 0.149, db_A: 0.423, db_B: 0.604, four_A: 0.336, lbp_A: 0.961, hara_A: 0.222
+
+[Rank 0] (epoch: 58, iters: 1300, time: 0.246, data: 0.001) , D_A: 0.002, G_A: 1.058, cycle_A: 0.201, idt_A: 0.306, D_B: 0.161, G_B: 0.605, cycle_B: 0.986, idt_B: 0.068, spec_A: 0.211, spec_B: 0.110, db_A: -0.866, db_B: 0.153, four_A: 0.389, lbp_A: 0.885, hara_A: 0.237
+
+[Rank 0] (epoch: 58, iters: 1400, time: 0.248, data: 0.001) , D_A: 0.003, G_A: 1.026, cycle_A: 0.225, idt_A: 0.332, D_B: 0.193, G_B: 0.642, cycle_B: 0.980, idt_B: 0.084, spec_A: 0.176, spec_B: 0.162, db_A: -0.012, db_B: 0.103, four_A: 0.330, lbp_A: 0.869, hara_A: 0.230
+
+[Rank 0] (epoch: 58, iters: 1500, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 0.975, cycle_A: 0.246, idt_A: 0.382, D_B: 0.089, G_B: 0.411, cycle_B: 0.994, idt_B: 0.078, spec_A: 0.174, spec_B: 0.115, db_A: -0.008, db_B: 0.237, four_A: 0.321, lbp_A: 1.112, hara_A: 0.202
+
+[Rank 0] (epoch: 58, iters: 1600, time: 0.246, data: 0.002) , D_A: 0.003, G_A: 0.976, cycle_A: 0.239, idt_A: 0.352, D_B: 0.097, G_B: 0.480, cycle_B: 0.976, idt_B: 0.077, spec_A: 0.174, spec_B: 0.146, db_A: -0.131, db_B: 1.022, four_A: 0.335, lbp_A: 0.903, hara_A: 0.231
+
+[Rank 0] (epoch: 58, iters: 1700, time: 0.246, data: 0.002) , D_A: 0.004, G_A: 1.032, cycle_A: 0.220, idt_A: 0.365, D_B: 0.103, G_B: 0.452, cycle_B: 0.974, idt_B: 0.094, spec_A: 0.201, spec_B: 0.153, db_A: -0.332, db_B: 0.878, four_A: 0.493, lbp_A: 1.225, hara_A: 0.263
+
+[Rank 0] (epoch: 58, iters: 1800, time: 0.246, data: 0.001) , D_A: 0.004, G_A: 1.016, cycle_A: 0.247, idt_A: 0.327, D_B: 0.101, G_B: 0.482, cycle_B: 0.934, idt_B: 0.083, spec_A: 0.198, spec_B: 0.118, db_A: -0.439, db_B: 0.070, four_A: 0.342, lbp_A: 0.894, hara_A: 0.240
+
+learning rate 0.0000194 -> 0.0000129
+End of epoch 58 / 60 	 Time Taken: 277 sec
+[Rank 0] (epoch: 59, iters: 100, time: 0.246, data: 0.002) , D_A: 0.003, G_A: 0.926, cycle_A: 0.326, idt_A: 0.460, D_B: 0.137, G_B: 0.494, cycle_B: 1.109, idt_B: 0.076, spec_A: 0.204, spec_B: 0.102, db_A: -0.179, db_B: -0.009, four_A: 0.451, lbp_A: 0.705, hara_A: 0.213
+
+[Rank 0] (epoch: 59, iters: 200, time: 0.245, data: 0.001) , D_A: 0.002, G_A: 0.989, cycle_A: 0.235, idt_A: 0.366, D_B: 0.069, G_B: 0.510, cycle_B: 0.967, idt_B: 0.107, spec_A: 0.177, spec_B: 0.128, db_A: 0.167, db_B: -0.724, four_A: 0.304, lbp_A: 0.701, hara_A: 0.197
+
+[Rank 0] (epoch: 59, iters: 300, time: 0.245, data: 0.001) , D_A: 0.004, G_A: 0.910, cycle_A: 0.202, idt_A: 0.360, D_B: 0.262, G_B: 0.715, cycle_B: 0.947, idt_B: 0.066, spec_A: 0.180, spec_B: 0.113, db_A: 0.474, db_B: -0.142, four_A: 0.460, lbp_A: 0.953, hara_A: 0.306
+
+[Rank 0] (epoch: 59, iters: 400, time: 0.247, data: 0.002) , D_A: 0.005, G_A: 0.949, cycle_A: 0.222, idt_A: 0.328, D_B: 0.108, G_B: 0.550, cycle_B: 0.880, idt_B: 0.059, spec_A: 0.177, spec_B: 0.116, db_A: 0.410, db_B: -0.584, four_A: 0.310, lbp_A: 0.767, hara_A: 0.249
+
+[Rank 0] (epoch: 59, iters: 500, time: 0.250, data: 0.001) , D_A: 0.005, G_A: 0.915, cycle_A: 0.209, idt_A: 0.398, D_B: 0.154, G_B: 0.389, cycle_B: 1.023, idt_B: 0.068, spec_A: 0.184, spec_B: 0.194, db_A: 0.061, db_B: 0.852, four_A: 0.456, lbp_A: 0.809, hara_A: 0.230
+
+[Rank 0] (epoch: 59, iters: 600, time: 0.251, data: 0.002) , D_A: 0.005, G_A: 0.959, cycle_A: 0.240, idt_A: 0.322, D_B: 0.162, G_B: 0.470, cycle_B: 0.946, idt_B: 0.071, spec_A: 0.188, spec_B: 0.132, db_A: -0.079, db_B: -0.816, four_A: 0.368, lbp_A: 0.889, hara_A: 0.179
+
+saving the latest model (epoch 59, total_iters 105000)
+[Rank 0] (epoch: 59, iters: 700, time: 0.250, data: 0.000) , D_A: 0.002, G_A: 1.037, cycle_A: 0.259, idt_A: 0.380, D_B: 0.306, G_B: 0.433, cycle_B: 1.124, idt_B: 0.072, spec_A: 0.208, spec_B: 0.136, db_A: -0.894, db_B: 0.343, four_A: 0.287, lbp_A: 0.853, hara_A: 0.217
+
+[Rank 0] (epoch: 59, iters: 800, time: 0.249, data: 0.001) , D_A: 0.004, G_A: 1.000, cycle_A: 0.257, idt_A: 0.414, D_B: 0.111, G_B: 0.570, cycle_B: 1.049, idt_B: 0.072, spec_A: 0.167, spec_B: 0.090, db_A: 0.086, db_B: 0.214, four_A: 0.464, lbp_A: 1.023, hara_A: 0.193
+
+[Rank 0] (epoch: 59, iters: 900, time: 0.251, data: 0.000) , D_A: 0.003, G_A: 0.971, cycle_A: 0.212, idt_A: 0.396, D_B: 0.217, G_B: 0.507, cycle_B: 0.984, idt_B: 0.060, spec_A: 0.193, spec_B: 0.182, db_A: -0.098, db_B: 1.181, four_A: 0.430, lbp_A: 0.853, hara_A: 0.265
+
+[Rank 0] (epoch: 59, iters: 1000, time: 0.252, data: 0.002) , D_A: 0.006, G_A: 0.880, cycle_A: 0.232, idt_A: 0.375, D_B: 0.155, G_B: 0.455, cycle_B: 1.066, idt_B: 0.077, spec_A: 0.184, spec_B: 0.087, db_A: 0.002, db_B: 0.266, four_A: 0.307, lbp_A: 1.378, hara_A: 0.270
+
+[Rank 0] (epoch: 59, iters: 1100, time: 0.254, data: 0.000) , D_A: 0.002, G_A: 1.027, cycle_A: 0.314, idt_A: 0.429, D_B: 0.195, G_B: 0.426, cycle_B: 0.975, idt_B: 0.086, spec_A: 0.195, spec_B: 0.152, db_A: -0.075, db_B: 0.952, four_A: 0.417, lbp_A: 0.841, hara_A: 0.234
+
+[Rank 0] (epoch: 59, iters: 1200, time: 0.251, data: 0.002) , D_A: 0.003, G_A: 1.062, cycle_A: 0.237, idt_A: 0.442, D_B: 0.212, G_B: 0.540, cycle_B: 1.076, idt_B: 0.072, spec_A: 0.188, spec_B: 0.089, db_A: -0.009, db_B: -0.131, four_A: 0.335, lbp_A: 0.999, hara_A: 0.194
+
+[Rank 0] (epoch: 59, iters: 1300, time: 0.250, data: 0.001) , D_A: 0.002, G_A: 1.004, cycle_A: 0.204, idt_A: 0.334, D_B: 0.140, G_B: 0.593, cycle_B: 1.034, idt_B: 0.062, spec_A: 0.211, spec_B: 0.099, db_A: -0.475, db_B: 0.509, four_A: 0.316, lbp_A: 1.054, hara_A: 0.240
+
+[Rank 0] (epoch: 59, iters: 1400, time: 0.249, data: 0.001) , D_A: 0.002, G_A: 0.957, cycle_A: 0.250, idt_A: 0.321, D_B: 0.099, G_B: 0.499, cycle_B: 0.873, idt_B: 0.065, spec_A: 0.213, spec_B: 0.157, db_A: 0.948, db_B: -0.128, four_A: 0.378, lbp_A: 1.538, hara_A: 0.356
+
+[Rank 0] (epoch: 59, iters: 1500, time: 0.251, data: 0.001) , D_A: 0.003, G_A: 1.085, cycle_A: 0.240, idt_A: 0.364, D_B: 0.140, G_B: 0.451, cycle_B: 1.047, idt_B: 0.077, spec_A: 0.210, spec_B: 0.129, db_A: -0.999, db_B: 0.134, four_A: 0.374, lbp_A: 1.378, hara_A: 0.157
+
+[Rank 0] (epoch: 59, iters: 1600, time: 0.252, data: 0.001) , D_A: 0.004, G_A: 1.059, cycle_A: 0.212, idt_A: 0.462, D_B: 0.161, G_B: 0.441, cycle_B: 1.054, idt_B: 0.056, spec_A: 0.198, spec_B: 0.104, db_A: -0.378, db_B: -0.045, four_A: 0.313, lbp_A: 1.027, hara_A: 0.172
+
+[Rank 0] (epoch: 59, iters: 1700, time: 0.253, data: 0.001) , D_A: 0.003, G_A: 1.034, cycle_A: 0.245, idt_A: 0.422, D_B: 0.218, G_B: 0.415, cycle_B: 1.070, idt_B: 0.072, spec_A: 0.200, spec_B: 0.130, db_A: -0.724, db_B: 0.497, four_A: 0.397, lbp_A: 1.552, hara_A: 0.294
+
+[Rank 0] (epoch: 59, iters: 1800, time: 0.250, data: 0.001) , D_A: 0.002, G_A: 0.952, cycle_A: 0.228, idt_A: 0.325, D_B: 0.123, G_B: 0.498, cycle_B: 1.006, idt_B: 0.066, spec_A: 0.207, spec_B: 0.178, db_A: -0.420, db_B: 1.028, four_A: 0.428, lbp_A: 1.147, hara_A: 0.178
+
+learning rate 0.0000129 -> 0.0000065
+End of epoch 59 / 60 	 Time Taken: 284 sec
+[Rank 0] (epoch: 60, iters: 100, time: 0.248, data: 0.001) , D_A: 0.005, G_A: 1.054, cycle_A: 0.228, idt_A: 0.388, D_B: 0.170, G_B: 0.551, cycle_B: 1.020, idt_B: 0.084, spec_A: 0.174, spec_B: 0.134, db_A: 0.518, db_B: 0.857, four_A: 0.340, lbp_A: 0.921, hara_A: 0.237
+
+[Rank 0] (epoch: 60, iters: 200, time: 0.251, data: 0.000) , D_A: 0.006, G_A: 1.027, cycle_A: 0.258, idt_A: 0.427, D_B: 0.207, G_B: 0.421, cycle_B: 0.958, idt_B: 0.095, spec_A: 0.186, spec_B: 0.168, db_A: 0.261, db_B: 1.196, four_A: 0.559, lbp_A: 1.176, hara_A: 0.266
+
+[Rank 0] (epoch: 60, iters: 300, time: 0.250, data: 0.001) , D_A: 0.004, G_A: 0.929, cycle_A: 0.243, idt_A: 0.399, D_B: 0.191, G_B: 0.512, cycle_B: 0.996, idt_B: 0.060, spec_A: 0.186, spec_B: 0.112, db_A: -0.283, db_B: -0.447, four_A: 0.412, lbp_A: 1.225, hara_A: 0.218
+
+[Rank 0] (epoch: 60, iters: 400, time: 0.252, data: 0.002) , D_A: 0.003, G_A: 0.983, cycle_A: 0.236, idt_A: 0.353, D_B: 0.144, G_B: 0.471, cycle_B: 0.995, idt_B: 0.084, spec_A: 0.180, spec_B: 0.143, db_A: -0.142, db_B: 0.502, four_A: 0.391, lbp_A: 0.837, hara_A: 0.184
+
+[Rank 0] (epoch: 60, iters: 500, time: 0.254, data: 0.002) , D_A: 0.005, G_A: 1.019, cycle_A: 0.293, idt_A: 0.335, D_B: 0.171, G_B: 0.648, cycle_B: 0.913, idt_B: 0.088, spec_A: 0.184, spec_B: 0.115, db_A: 0.517, db_B: 0.205, four_A: 0.343, lbp_A: 0.906, hara_A: 0.210
+
+[Rank 0] (epoch: 60, iters: 600, time: 0.251, data: 0.002) , D_A: 0.003, G_A: 0.962, cycle_A: 0.197, idt_A: 0.416, D_B: 0.115, G_B: 0.418, cycle_B: 1.029, idt_B: 0.068, spec_A: 0.190, spec_B: 0.114, db_A: -0.615, db_B: 0.371, four_A: 0.423, lbp_A: 1.063, hara_A: 0.270
+
+[Rank 0] (epoch: 60, iters: 700, time: 0.250, data: 0.001) , D_A: 0.002, G_A: 0.997, cycle_A: 0.258, idt_A: 0.391, D_B: 0.119, G_B: 0.469, cycle_B: 1.076, idt_B: 0.061, spec_A: 0.212, spec_B: 0.166, db_A: -0.135, db_B: 0.257, four_A: 0.518, lbp_A: 1.388, hara_A: 0.319
+
+[Rank 0] (epoch: 60, iters: 800, time: 0.249, data: 0.002) , D_A: 0.002, G_A: 0.970, cycle_A: 0.211, idt_A: 0.352, D_B: 0.104, G_B: 0.534, cycle_B: 0.954, idt_B: 0.065, spec_A: 0.213, spec_B: 0.091, db_A: -0.123, db_B: 0.394, four_A: 0.273, lbp_A: 0.786, hara_A: 0.228
+
+[Rank 0] (epoch: 60, iters: 900, time: 0.251, data: 0.001) , D_A: 0.002, G_A: 1.044, cycle_A: 0.270, idt_A: 0.352, D_B: 0.123, G_B: 0.510, cycle_B: 0.953, idt_B: 0.092, spec_A: 0.195, spec_B: 0.138, db_A: -0.182, db_B: 0.654, four_A: 0.476, lbp_A: 0.841, hara_A: 0.152
+
+[Rank 0] (epoch: 60, iters: 1000, time: 0.252, data: 0.001) , D_A: 0.002, G_A: 0.990, cycle_A: 0.227, idt_A: 0.317, D_B: 0.178, G_B: 0.477, cycle_B: 0.921, idt_B: 0.072, spec_A: 0.204, spec_B: 0.134, db_A: -0.245, db_B: 0.573, four_A: 0.352, lbp_A: 0.995, hara_A: 0.184
+
+[Rank 0] (epoch: 60, iters: 1100, time: 0.254, data: 0.001) , D_A: 0.003, G_A: 1.042, cycle_A: 0.256, idt_A: 0.379, D_B: 0.068, G_B: 0.529, cycle_B: 0.980, idt_B: 0.082, spec_A: 0.175, spec_B: 0.127, db_A: 0.278, db_B: 0.217, four_A: 0.305, lbp_A: 0.857, hara_A: 0.193
+
+[Rank 0] (epoch: 60, iters: 1200, time: 0.249, data: 0.001) , D_A: 0.003, G_A: 0.982, cycle_A: 0.205, idt_A: 0.346, D_B: 0.125, G_B: 0.467, cycle_B: 0.941, idt_B: 0.051, spec_A: 0.161, spec_B: 0.137, db_A: 0.247, db_B: -0.270, four_A: 0.376, lbp_A: 0.727, hara_A: 0.212
+
+[Rank 0] (epoch: 60, iters: 1300, time: 0.248, data: 0.002) , D_A: 0.004, G_A: 0.994, cycle_A: 0.252, idt_A: 0.355, D_B: 0.124, G_B: 0.459, cycle_B: 1.007, idt_B: 0.073, spec_A: 0.203, spec_B: 0.110, db_A: -0.586, db_B: -0.327, four_A: 0.368, lbp_A: 0.744, hara_A: 0.267
+
+[Rank 0] (epoch: 60, iters: 1400, time: 0.247, data: 0.000) , D_A: 0.002, G_A: 1.004, cycle_A: 0.275, idt_A: 0.339, D_B: 0.094, G_B: 0.409, cycle_B: 0.947, idt_B: 0.089, spec_A: 0.192, spec_B: 0.155, db_A: 0.261, db_B: 0.832, four_A: 0.355, lbp_A: 0.736, hara_A: 0.300
+
+[Rank 0] (epoch: 60, iters: 1500, time: 0.250, data: 0.001) , D_A: 0.001, G_A: 0.937, cycle_A: 0.220, idt_A: 0.382, D_B: 0.122, G_B: 0.465, cycle_B: 0.982, idt_B: 0.063, spec_A: 0.177, spec_B: 0.113, db_A: -0.373, db_B: 0.510, four_A: 0.381, lbp_A: 0.805, hara_A: 0.228
+
+[Rank 0] (epoch: 60, iters: 1600, time: 0.253, data: 0.001) , D_A: 0.003, G_A: 0.951, cycle_A: 0.246, idt_A: 0.340, D_B: 0.113, G_B: 0.672, cycle_B: 0.947, idt_B: 0.062, spec_A: 0.183, spec_B: 0.083, db_A: 0.383, db_B: -0.034, four_A: 0.421, lbp_A: 1.409, hara_A: 0.308
+
+[Rank 0] (epoch: 60, iters: 1700, time: 0.254, data: 0.001) , D_A: 0.003, G_A: 0.984, cycle_A: 0.230, idt_A: 0.349, D_B: 0.057, G_B: 0.493, cycle_B: 0.919, idt_B: 0.057, spec_A: 0.187, spec_B: 0.105, db_A: -0.442, db_B: -0.502, four_A: 0.370, lbp_A: 1.061, hara_A: 0.205
+
+[Rank 0] (epoch: 60, iters: 1800, time: 0.249, data: 0.001) , D_A: 0.003, G_A: 0.927, cycle_A: 0.241, idt_A: 0.340, D_B: 0.054, G_B: 0.442, cycle_B: 0.958, idt_B: 0.080, spec_A: 0.185, spec_B: 0.175, db_A: 0.149, db_B: 0.860, four_A: 0.299, lbp_A: 0.820, hara_A: 0.157
+
+learning rate 0.0000065 -> 0.0000000
+saving the model at the end of epoch 60, iters 108000
+End of epoch 60 / 60 	 Time Taken: 285 sec

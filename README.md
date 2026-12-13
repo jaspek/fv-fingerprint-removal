@@ -347,8 +347,17 @@ no post-processing):
 | dataset | source | epochs | Fourier | LBP | Haralick | result CSV |
 |---|---|---|---|---|---|---|
 | IDIAP | `CycleGAN-fsc-feat3-IDIAP` | 60 | 0.0 / 0.4 | 56.7 / 0.4 | 4.2 / 0.4 | `results/results_pad_train_v210_IDIAP_cyclegan_feat3.csv` |
-| PLUS | `CycleGAN-fsc-feat3-PLUS` | 60 | pending | pending | pending | `results/results_pad_train_v210_PLUS_cyclegan_feat3.csv` |
-| SCUT | `CycleGAN-fsc-feat3-SCUT` | 30 | pending | pending | pending | `results/results_pad_train_v210_SCUT_cyclegan_feat3.csv` |
+| PLUS | `CycleGAN-fsc-feat3-PLUS` | 60 | 21.2 / 7.0 | 0.0 / 0.0 | 0.0 / 0.0 | `results/results_pad_train_v210_PLUS_cyclegan_feat3.csv` |
+| SCUT | `CycleGAN-fsc-feat3-SCUT` | 30 | 12.6 / 0.2 | 72.8 / 0.6 | 0.7 / 0.0 | `results/results_pad_train_v210_SCUT_cyclegan_feat3.csv` |
+
+With zero post-processing, PLUS closes LBP and Haralick (0.0 / 0.0 %) and cuts Fourier APCER to
+21.2 % (below both the `SpectralProfileLoss`-only run at 24.7 % and the post-processed course
+CycleGAN at 52.4 %), while IDIAP closes Fourier (0.0 %) and brings Haralick to 4.2 % (LBP 56.7 %).
+On SCUT, where no post-processing operator moved Haralick below 24.5 % or LBP below 99.7 %, the
+joint feature-loss generator matches post-hoc Fourier (12.6 %), crushes Haralick to 0.7 %, and
+breaks the LBP wall down to 72.8 %. Like the course GAN and diffusion baselines, CycleGAN was
+trained once on all subjects (`retrain/prepare_cyclegan_data.py --exclude-subjects` is available
+for per-fold leak-free verification).
 
 ## References
 

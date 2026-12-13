@@ -1,0 +1,8 @@
+﻿dataset extractor  protocol            train_attack    APCER    BPCER     ACER
+   SCUT   fourier  baseline                   spoof 0.046111 0.003333 0.024722
+   SCUT   fourier synthetic CycleGAN-fsc-feat3-SCUT 0.126389 0.001667 0.064028
+   SCUT  haralick  baseline                   spoof 0.000556 0.000278 0.000417
+   SCUT  haralick synthetic CycleGAN-fsc-feat3-SCUT 0.007222 0.000000 0.003611
+   SCUT       lbp  baseline                   spoof 0.013611 0.020833 0.017222
+   SCUT       lbp synthetic CycleGAN-fsc-feat3-SCUT 0.728056 0.005833 0.366944
+-> F:\FH_Salzburg\Media_Security\Proseminar\fv-fingerprint-removal\results\results_pad_train_v210_SCUT_cyclegan_feat3.csv

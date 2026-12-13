@@ -32,6 +32,7 @@ not be mixed in one table.
 | `results_pad_train_v210_PLUS_cyclegan100.csv` | the retrained CycleGAN sets, stock and fixed smooth layer, after 40 more epochs (61 to 100, learning rate restarted), untouched |
 | `results_pad_train_v210_PLUS_cyclegan_spec1.csv`, `..._spec1_full.csv`, `..._spec1_scratch.csv` | the fixed-layer CycleGAN trained with the spectral profile loss (`--lambda_spec 1`): on 192 px crops, fine-tuned for 10 epochs on full-width images, trained from scratch on full-width images; untouched |
 | `results_pad_train_v210_PLUS_cyclegan_fsc_scratch.csv` | the control of the from-scratch run: the same training without the loss, untouched |
+| `results_pad_train_v210_IDIAP_cyclegan_feat3.csv`, `..._PLUS_cyclegan_feat3.csv`, `..._SCUT_cyclegan_feat3.csv` | fixed-layer CycleGAN + learnable noise head (`--netG resnet_9blocks_fsc_noise`, `--preprocess pad4`) retrained jointly with `--lambda_spec 0.5 --lambda_fourier 1.0 --lambda_lbp 2.5 --lambda_haralick 0.5 --lbp_tau 0.35`, no post-processing |
 | `results_pad_train_v210_leakfree_PLUS_cyclegan_fsc_scratch.csv` (+ `_per_fold`) | the chain (notch, then leak-free matching, rmin 0.05) on that control set |
 | `results_pad_train_v210_IDIAP_notch.csv` | notch only on IDIAP (harmful on all three extractors) |
 | `results_pad_train_v210_SCUT_dither.csv` | dither probe on SCUT, LBP only: flat 3x3 neighbourhoods flipped by one grey level with probability 0.4 and 1.0 |
