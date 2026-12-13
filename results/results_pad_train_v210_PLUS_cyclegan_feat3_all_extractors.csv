@@ -1,0 +1,15 @@
+dataset,extractor,protocol,train_attack,APCER,BPCER,ACER
+PLUS,fourier,baseline,spoof,0.048084291187739464,0.0907088122605364,0.06939655172413792
+PLUS,fourier,synthetic,CycleGAN-fsc-feat3-PLUS,0.21160919540229886,0.06975095785440613,0.1406800766283525
+PLUS,fourier_best,baseline,spoof,0.06498084291187739,0.0795977011494253,0.07228927203065134
+PLUS,fourier_best,synthetic,CycleGAN-fsc-feat3-PLUS,0.17701149425287357,0.07371647509578544,0.1253639846743295
+PLUS,fourier_worst,baseline,spoof,0.14486590038314176,0.13465517241379313,0.13976053639846744
+PLUS,fourier_worst,synthetic,CycleGAN-fsc-feat3-PLUS,0.18549808429118775,0.1595593869731801,0.1725287356321839
+PLUS,haralick,baseline,spoof,0.0,0.0,0.0
+PLUS,haralick,synthetic,CycleGAN-fsc-feat3-PLUS,0.0,0.0,0.0
+PLUS,haralick_best,baseline,spoof,0.0,0.0,0.0
+PLUS,haralick_best,synthetic,CycleGAN-fsc-feat3-PLUS,0.0,0.0,0.0
+PLUS,haralick_worst,baseline,spoof,0.0,0.0022222222222222222,0.0011111111111111111
+PLUS,haralick_worst,synthetic,CycleGAN-fsc-feat3-PLUS,0.0,0.0022222222222222222,0.0011111111111111111
+PLUS,lbp,baseline,spoof,0.0,0.0,0.0
+PLUS,lbp,synthetic,CycleGAN-fsc-feat3-PLUS,0.0,0.0,0.0

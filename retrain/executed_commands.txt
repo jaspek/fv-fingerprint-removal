@@ -62,3 +62,10 @@
 [2026-12-13 21:29:15] [SCUT_export] exit=0 (9s)
 [2026-12-13 21:29:15] [SCUT_eval] [CWD=F:\FH_Salzburg\Media_Security\Proseminar\fv-fingerprint-removal\tools] F:\FH_Salzburg\Media_Security\Proseminar\.venv\Scripts\python.exe run_pad_train_cleaned.py --data-root F:\FH_Salzburg\Media_Security\Proseminar\data --source CycleGAN-fsc-feat3-SCUT --datasets SCUT --workers 32 --out F:\FH_Salzburg\Media_Security\Proseminar\fv-fingerprint-removal\results\results_pad_train_v210_SCUT_cyclegan_feat3.csv
 [2026-12-13 21:32:34] [SCUT_eval] exit=0 (199s)
+
+[2026-12-13 21:42:31] [IDIAP_eval_all7] [CWD=f:\FH_Salzburg\Media_Security\Proseminar] .venv\Scripts\python.exe fv-fingerprint-removal\tools\run_pad_train_cleaned.py --data-root data --source CycleGAN-fsc-feat3-IDIAP --datasets IDIAP --extractors fourier fourier_best fourier_worst haralick haralick_best haralick_worst lbp --workers 32 --out fv-fingerprint-removal\results\results_pad_train_v210_IDIAP_cyclegan_feat3_all_extractors.csv
+[2026-12-13 21:43:34] [IDIAP_eval_all7] exit=0 (63s)
+[2026-12-13 21:42:42] [PLUS_eval_all7] [CWD=f:\FH_Salzburg\Media_Security\Proseminar] .venv\Scripts\python.exe fv-fingerprint-removal\tools\run_pad_train_cleaned.py --data-root data --source CycleGAN-fsc-feat3-PLUS --datasets PLUS --extractors fourier fourier_best fourier_worst haralick haralick_best haralick_worst lbp --workers 32 --out fv-fingerprint-removal\results\results_pad_train_v210_PLUS_cyclegan_feat3_all_extractors.csv
+[2026-12-13 21:44:40] [PLUS_eval_all7] exit=0 (118s)
+[2026-12-13 21:42:53] [SCUT_eval_all7] [CWD=f:\FH_Salzburg\Media_Security\Proseminar] .venv\Scripts\python.exe fv-fingerprint-removal\tools\run_pad_train_cleaned.py --data-root data --source CycleGAN-fsc-feat3-SCUT --datasets SCUT --extractors fourier fourier_best fourier_worst haralick haralick_best haralick_worst lbp --workers 32 --out fv-fingerprint-removal\results\results_pad_train_v210_SCUT_cyclegan_feat3_all_extractors.csv
+[2026-12-13 21:48:35] [SCUT_eval_all7] exit=0 (342s)
