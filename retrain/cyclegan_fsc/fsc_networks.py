@@ -17,6 +17,7 @@ Selected from the command line with  --netG resnet_9blocks_fsc  and  --netD basi
 import functools
 import os
 
+import torch
 import torch.nn as nn
 
 from models.fsc_layer import DownSampling2d, UpSampling2d
@@ -25,11 +26,30 @@ from models.networks import ResnetBlock, get_norm_layer
 FSC_ORDER = int(os.environ.get("FSC_ORDER", "0"))
 
 
+class LearnedNoiseHead(nn.Module):
+    """Learnable white + spatially-shaped stochastic noise injected before Tanh."""
+
+    def __init__(self, channels=1, hidden=16, init_scale=0.015):
+        super().__init__()
+        self.white_scale = nn.Parameter(torch.full((1, channels, 1, 1), float(init_scale)))
+        self.color_scale = nn.Parameter(torch.full((1, channels, 1, 1), float(init_scale)))
+        self.shape_net = nn.Sequential(
+            nn.Conv2d(channels, hidden, kernel_size=3, padding=1),
+            nn.LeakyReLU(0.2, inplace=True),
+            nn.Conv2d(hidden, channels, kernel_size=1),
+        )
+
+    def forward(self, x):
+        z_white = torch.randn_like(x)
+        z_color = torch.randn_like(x)
+        return x + self.white_scale * z_white + self.color_scale * self.shape_net(z_color)
+
+
 class ResnetGeneratorFSC(nn.Module):
     """ResNet generator of networks.py with fixed smooth convolutional layers at every resampling step."""
 
     def __init__(self, input_nc, output_nc, ngf=64, norm_layer=nn.BatchNorm2d, use_dropout=False, n_blocks=9,
-                 padding_type="reflect", order=FSC_ORDER):
+                 padding_type="reflect", order=FSC_ORDER, use_noise=False):
         assert n_blocks >= 0
         super().__init__()
         if type(norm_layer) == functools.partial:
@@ -55,7 +75,10 @@ class ResnetGeneratorFSC(nn.Module):
             model += [UpSampling2d(ngf * mult, int(ngf * mult / 2), kernel_size=4, stride=2, padding=1, bias=use_bias,
                                    order=order, hold_mode="hold_last", bias_mode="bias_first"),
                       norm_layer(int(ngf * mult / 2)), nn.ReLU(True)]
-        model += [nn.ReflectionPad2d(3), nn.Conv2d(ngf, output_nc, kernel_size=7, padding=0), nn.Tanh()]
+        model += [nn.ReflectionPad2d(3), nn.Conv2d(ngf, output_nc, kernel_size=7, padding=0)]
+        if use_noise:
+            model += [LearnedNoiseHead(output_nc)]
+        model += [nn.Tanh()]
         self.model = nn.Sequential(*model)
 
     def forward(self, input):
@@ -94,7 +117,11 @@ class NLayerDiscriminatorFSC(nn.Module):
 def build_G(netG, input_nc, output_nc, ngf, norm, use_dropout):
     norm_layer = get_norm_layer(norm_type=norm)
     n_blocks = 9 if netG.startswith("resnet_9blocks") else 6
-    return ResnetGeneratorFSC(input_nc, output_nc, ngf, norm_layer=norm_layer, use_dropout=use_dropout, n_blocks=n_blocks)
+    use_noise = netG.endswith("_noise")
+    return ResnetGeneratorFSC(
+        input_nc, output_nc, ngf, norm_layer=norm_layer, use_dropout=use_dropout,
+        n_blocks=n_blocks, use_noise=use_noise,
+    )
 
 
 def build_D(input_nc, ndf, n_layers_D, norm):

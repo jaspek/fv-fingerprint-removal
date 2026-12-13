@@ -18,10 +18,12 @@ if (-not (Test-Path "pytorch-CycleGAN-and-pix2pix")) {
 }
 Set-Location "pytorch-CycleGAN-and-pix2pix"
 git checkout -q 2a7afba2895d52556dd5dfe07e8555ef657ced6f
+git checkout -- .
 git apply --check (Join-Path $here "pytorch_cyclegan.patch")
 git apply (Join-Path $here "pytorch_cyclegan.patch")
 Copy-Item (Join-Path $here "fsc_networks.py") "models\fsc_networks.py" -Force
 Copy-Item (Join-Path $here "spectral_loss.py") "models\spectral_loss.py" -Force
+Copy-Item (Join-Path $here "feature_losses.py") "models\feature_losses.py" -Force
 Invoke-WebRequest "https://raw.githubusercontent.com/popura/fixed-smooth-conv/f914a0ccc86946ca064f5376556bb3b88bb81caa/src/layer.py" -OutFile "models\fsc_layer.py"
 pip install dominate
-Write-Host "CycleGAN with --netG resnet_9blocks_fsc, --netD basic_fsc and --lambda_spec is ready in $(Get-Location)"
+Write-Host "CycleGAN with --netG resnet_9blocks_fsc, --netD basic_fsc, --lambda_spec, --lambda_fourier, --lambda_lbp, --lambda_haralick and --amp is ready in $(Get-Location)"

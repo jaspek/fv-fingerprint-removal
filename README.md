@@ -41,6 +41,15 @@ orientation sectors is compared with a running mean of the real attack images (L
 above 0.05 cycles per pixel). It follows the spectral regularisation of Durall et al. (CVPR 2020),
 with ring times sector cells in place of the radial profile.
 
+To optimize the CycleGAN generator directly for all three `pad-train` detectors without any
+post-processing, **differentiable PAD-feature distribution losses**
+(`retrain/cyclegan_fsc/feature_losses.py`, options `--lambda_fourier`, `--lambda_lbp`,
+`--lambda_haralick`) mirror the `pad-train` Fourier (30 radial bands), uniform LBP (`(8, 1)` and
+`(16, 2)`), and 256-level mahotas Haralick (13 GLCM statistics) extractors in PyTorch.
+`DistributionFeatureLoss` matches standardized feature distributions against FIFO queues of real
+(`256`) and detached fake (`32`) samples via `moments` (mean, standard deviation, and covariance
+L1), multi-scale RBF `mmd`, or `ema_l1` (`--feat_match`).
+
 ## Results
 
 pad-train 2.1.0 (Python 3.12, scikit-learn 1.9.1) with its defaults: `fourier` with all 30 bands,
@@ -173,7 +182,7 @@ because the fold partition depends on the scikit-learn version, see
 | folder | content |
 |---|---|
 | `tools/` | removal operators (`apply_removal.py`), quality metrics, sweep scripts, runners for the harness, the batch driver `run_all_experiments.ps1`, the Haralick distance diagnostic `haralick_gap.py` |
-| `retrain/` | CycleGAN data preparation and export, the fixed-smooth-convolution networks, the spectral profile loss, the patch for the official CycleGAN code |
+| `retrain/` | CycleGAN data preparation and export, the fixed-smooth-convolution networks, the spectral profile loss, differentiable PAD-feature losses (`feature_losses.py`), the patch for the official CycleGAN code, the batch driver `run_feature_loss_experiments.ps1`, and the command log `executed_commands.txt` |
 | `results/` | every result table as CSV, with an index |
 
 ## Data
@@ -296,6 +305,50 @@ The post hoc chain on the control set, leak-free, from the repository root:
 python tools/apply_removal.py --in <root>/CycleGAN-fsc-scratch/PLUS_matched/spoof/samples --out <root>/CycleGAN-fsc-scratch-notch/PLUS_matched/spoof/samples --op peaks:t=1.0,size=7,rmin=0.1
 python tools/run_pad_train_leakfree.py --data-root <root> --dataset PLUS --notched CycleGAN-fsc-scratch-notch --out-prefix CycleGAN-fsc-scratch-leakfree-v210 --out results/results_pad_train_v210_leakfree_PLUS_cyclegan_fsc_scratch.csv
 ```
+
+### Multi-extractor feature-loss retraining (no post-processing)
+
+On the `cyclegan-feature-losses` branch, `retrain/run_feature_loss_experiments.ps1` trains the
+full-width fixed-layer CycleGAN with a learnable stochastic noise head (`--netG resnet_9blocks_fsc_noise`)
+jointly against the spectral profile loss and all three differentiable PAD extractors
+(`--lambda_spec 0.5 --lambda_fourier 1.0 --lambda_lbp 2.5 --lambda_haralick 0.5 --lbp_tau 0.35 --feat_match moments --feat_direction AtoB`)
+using lossless reflection padding (`--preprocess pad4`, avoiding bicubic smoothing on `665 x 250`
+IDIAP images, cropped back to native size on export via `--ref-dir`), straight-through exact
+`uint8` forward / smooth backward LBP & Haralick histograms, `bfloat16` mixed precision
+(`--amp`, with feature losses kept in `float32`), multi-threaded in-RAM dataset preloading
+(`--preload_ram`), and 32-thread export/evaluation (`--workers 32`) under `pad-train 2.1.0`.
+Every executed PowerShell command is appended verbatim to `retrain/executed_commands.txt` and
+per-step logs are written to `results/logs/`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File retrain\run_feature_loss_experiments.ps1
+```
+
+Single-dataset run example (IDIAP):
+
+```powershell
+cd retrain\pytorch-CycleGAN-and-pix2pix
+..\..\..\..\.venv\Scripts\python.exe train.py --dataroot ../datasets/idiap_fv --name idiap_fsc_feat3 --model cycle_gan --netG resnet_9blocks_fsc_noise --netD basic_fsc --input_nc 1 --output_nc 1 --preprocess pad4 --no_flip --preload_ram --batch_size 4 --num_threads 0 --amp --no_html --n_epochs 30 --n_epochs_decay 30 --save_epoch_freq 5 --lambda_spec 0.5 --lambda_fourier 1.0 --lambda_lbp 2.5 --lambda_haralick 0.5 --lbp_tau 0.35 --feat_match moments --feat_direction AtoB
+..\..\..\..\.venv\Scripts\python.exe test.py --dataroot ../datasets/idiap_fv/testA --name idiap_fsc_feat3 --model test --model_suffix _A --netG resnet_9blocks_fsc_noise --input_nc 1 --output_nc 1 --preprocess pad4 --no_dropout --num_test 2048 --no_flip
+..\..\..\..\.venv\Scripts\python.exe ../export_synthetic.py --results results/idiap_fsc_feat3/test_latest/images --data-root ../../../data --name CycleGAN-fsc-feat3-IDIAP --dataset IDIAP --ref-dir ../datasets/idiap_fv/testA --workers 32
+..\..\..\..\.venv\Scripts\python.exe ../../tools/run_pad_train_cleaned.py --data-root ../../../data --source CycleGAN-fsc-feat3-IDIAP --datasets IDIAP --workers 32 --out ../../results/results_pad_train_v210_IDIAP_cyclegan_feat3.csv
+```
+
+Note that `idiap_fv` images (`665 x 250`) are reflection-padded to `668 x 252` during training/testing
+and cropped back to `665 x 250` on export (for `PLUS` `736 x 192` and `SCUT` `288 x 640`, `--preprocess pad4`
+is a no-op). An earlier deterministic run on IDIAP (`resnet_9blocks_fsc`, `tau=0.03` with
+`use_ste=True` and queue-diluted gradients) stalled at 99.6 / 100.0 / 96.7 % APCER, and an initial
+`resnet_9blocks_fsc_noise` run with `--preprocess none` (bicubic `665x250 -> 664x248` smoothing)
+reached 2.1 % Fourier APCER but left Haralick / LBP at 71.3 / 90.4 % due to the smoothed target.
+
+`pad-train 2.1.0` results for the joint three-extractor retraining (APCER / BPCER in percent,
+no post-processing):
+
+| dataset | source | epochs | Fourier | LBP | Haralick | result CSV |
+|---|---|---|---|---|---|---|
+| IDIAP | `CycleGAN-fsc-feat3-IDIAP` | 60 | 0.0 / 0.4 | 56.7 / 0.4 | 4.2 / 0.4 | `results/results_pad_train_v210_IDIAP_cyclegan_feat3.csv` |
+| PLUS | `CycleGAN-fsc-feat3-PLUS` | 60 | pending | pending | pending | `results/results_pad_train_v210_PLUS_cyclegan_feat3.csv` |
+| SCUT | `CycleGAN-fsc-feat3-SCUT` | 30 | pending | pending | pending | `results/results_pad_train_v210_SCUT_cyclegan_feat3.csv` |
 
 ## References
 

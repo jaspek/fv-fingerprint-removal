@@ -1,0 +1,513 @@
+﻿----------------- Options ---------------
+                      amp: True                          	[default: False]
+               batch_size: 4                             	[default: 1]
+                    beta1: 0.5                           
+          checkpoints_dir: ./checkpoints                 
+           continue_train: False                         
+                crop_size: 256                           
+                 dataroot: ../datasets/idiap_fv          	[default: None]
+             dataset_mode: unaligned                     
+                direction: AtoB                          
+             display_freq: 400                           
+          display_winsize: 256                           
+                    epoch: latest                        
+              epoch_count: 1                             
+           feat_direction: AtoB                          
+          feat_fake_queue: 32                            
+               feat_match: moments                       
+               feat_queue: 256                           
+                 gan_mode: lsgan                         
+          haralick_levels: 256                           
+                init_gain: 0.02                          
+                init_type: normal                        
+                 input_nc: 1                             	[default: 3]
+                  isTrain: True                          	[default: None]
+                 lambda_A: 10.0                          
+                 lambda_B: 10.0                          
+           lambda_fourier: 1.0                           	[default: 0.0]
+          lambda_haralick: 0.5                           	[default: 0.0]
+          lambda_identity: 0.5                           
+               lambda_lbp: 2.5                           	[default: 0.0]
+              lambda_spec: 0.5                           	[default: 0.0]
+                  lbp_tau: 0.35                          
+                load_iter: 0                             	[default: 0]
+                load_size: 286                           
+                       lr: 0.0002                        
+           lr_decay_iters: 50                            
+                lr_policy: linear                        
+         max_dataset_size: inf                           
+                    model: cycle_gan                     
+                 n_epochs: 30                            	[default: 100]
+           n_epochs_decay: 30                            	[default: 100]
+               n_layers_D: 3                             
+                     name: idiap_fsc_feat3               	[default: experiment_name]
+                      ndf: 64                            
+                     netD: basic_fsc                     	[default: basic]
+                     netG: resnet_9blocks_fsc_noise      	[default: resnet_9blocks]
+                      ngf: 64                            
+               no_dropout: True                          
+                  no_flip: True                          	[default: False]
+                  no_html: True                          	[default: False]
+                     norm: instance                      
+              num_threads: 0                             	[default: 4]
+                output_nc: 1                             	[default: 3]
+                    phase: train                         
+                pool_size: 50                            
+              preload_ram: True                          	[default: False]
+               preprocess: pad4                          	[default: resize_and_crop]
+               print_freq: 100                           
+             save_by_iter: False                         
+          save_epoch_freq: 5                             
+         save_latest_freq: 5000                          
+           serial_batches: False                         
+                 spec_ema: 0.99                          
+               spec_rings: 32                            
+                spec_rmin: 0.05                          
+             spec_sectors: 8                             
+                   suffix:                               
+         update_html_freq: 1000                          
+                use_wandb: False                         
+                  verbose: False                         
+       wandb_project_name: CycleGAN-and-pix2pix          
+----------------- End -------------------
+Initialized with device cuda:0
+Preloaded 240 A + 240 B images into RAM using 32 threads (tensors=True)
+dataset [UnalignedDataset] was created
+The number of training images = 240
+model [CycleGANModel] was created
+Initialized with device cuda:0
+initialize network with normal
+Initialized with device cuda:0
+initialize network with normal
+Initialized with device cuda:0
+initialize network with normal
+Initialized with device cuda:0
+initialize network with normal
+---------- Networks initialized -------------
+[Network G_A] Total number of parameters : 11.654 M
+[Network G_B] Total number of parameters : 11.654 M
+[Network D_A] Total number of parameters : 2.763 M
+[Network D_B] Total number of parameters : 2.763 M
+-----------------------------------------------
+[Rank 0] (epoch: 1, iters: 100, time: 0.287, data: 0.011) , D_A: 0.161, G_A: 0.582, cycle_A: 2.377, idt_A: 1.110, D_B: 0.248, G_B: 0.400, cycle_B: 2.017, idt_B: 1.029, spec_A: 0.521, spec_B: 0.163, db_A: 4.195, db_B: -0.437, four_A: 3.930, lbp_A: 12.287, hara_A: 2.269
+
+[Rank 0] (epoch: 1, iters: 200, time: 0.288, data: 0.001) , D_A: 0.094, G_A: 0.564, cycle_A: 1.454, idt_A: 0.704, D_B: 0.195, G_B: 0.465, cycle_B: 1.248, idt_B: 0.547, spec_A: 0.511, spec_B: 0.126, db_A: 4.119, db_B: -0.185, four_A: 3.134, lbp_A: 7.565, hara_A: 1.270
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 1 / 60 	 Time Taken: 48 sec
+[Rank 0] (epoch: 2, iters: 60, time: 0.287, data: 0.002) , D_A: 0.091, G_A: 0.770, cycle_A: 1.940, idt_A: 0.656, D_B: 0.158, G_B: 0.528, cycle_B: 1.203, idt_B: 0.850, spec_A: 0.539, spec_B: 0.148, db_A: 4.374, db_B: -0.561, four_A: 3.284, lbp_A: 10.338, hara_A: 1.339
+
+[Rank 0] (epoch: 2, iters: 160, time: 0.285, data: 0.001) , D_A: 0.160, G_A: 0.762, cycle_A: 1.972, idt_A: 0.610, D_B: 0.377, G_B: 0.627, cycle_B: 1.249, idt_B: 0.886, spec_A: 0.409, spec_B: 0.151, db_A: 3.088, db_B: -0.082, four_A: 2.220, lbp_A: 5.800, hara_A: 1.010
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 2 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 3, iters: 20, time: 0.287, data: 0.001) , D_A: 0.130, G_A: 0.750, cycle_A: 1.973, idt_A: 0.532, D_B: 0.145, G_B: 0.416, cycle_B: 0.963, idt_B: 0.830, spec_A: 0.414, spec_B: 0.126, db_A: 3.180, db_B: -0.114, four_A: 2.040, lbp_A: 4.437, hara_A: 0.867
+
+[Rank 0] (epoch: 3, iters: 120, time: 0.284, data: 0.002) , D_A: 0.081, G_A: 0.706, cycle_A: 2.093, idt_A: 0.752, D_B: 0.473, G_B: 0.896, cycle_B: 1.514, idt_B: 0.945, spec_A: 0.408, spec_B: 0.136, db_A: 3.139, db_B: -0.635, four_A: 2.041, lbp_A: 7.056, hara_A: 1.334
+
+[Rank 0] (epoch: 3, iters: 220, time: 0.287, data: 0.002) , D_A: 0.224, G_A: 0.451, cycle_A: 1.649, idt_A: 0.808, D_B: 0.324, G_B: 0.797, cycle_B: 1.513, idt_B: 0.764, spec_A: 0.334, spec_B: 0.181, db_A: 2.358, db_B: -1.154, four_A: 1.914, lbp_A: 4.233, hara_A: 0.746
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 3 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 4, iters: 80, time: 0.286, data: 0.001) , D_A: 0.068, G_A: 0.839, cycle_A: 1.767, idt_A: 0.578, D_B: 0.129, G_B: 0.475, cycle_B: 0.908, idt_B: 0.886, spec_A: 0.354, spec_B: 0.122, db_A: 2.589, db_B: -0.048, four_A: 1.422, lbp_A: 3.898, hara_A: 0.766
+
+[Rank 0] (epoch: 4, iters: 180, time: 0.287, data: 0.002) , D_A: 0.098, G_A: 0.571, cycle_A: 1.999, idt_A: 0.676, D_B: 0.167, G_B: 0.455, cycle_B: 1.148, idt_B: 0.957, spec_A: 0.360, spec_B: 0.125, db_A: 2.690, db_B: -0.641, four_A: 1.398, lbp_A: 6.105, hara_A: 0.828
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 4 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 5, iters: 40, time: 0.288, data: 0.001) , D_A: 0.062, G_A: 0.673, cycle_A: 1.676, idt_A: 0.627, D_B: 0.181, G_B: 0.462, cycle_B: 1.067, idt_B: 0.687, spec_A: 0.368, spec_B: 0.105, db_A: 2.717, db_B: -0.004, four_A: 1.421, lbp_A: 4.056, hara_A: 0.727
+
+[Rank 0] (epoch: 5, iters: 140, time: 0.287, data: 0.001) , D_A: 0.245, G_A: 0.518, cycle_A: 1.957, idt_A: 0.549, D_B: 0.179, G_B: 0.589, cycle_B: 1.219, idt_B: 0.870, spec_A: 0.318, spec_B: 0.133, db_A: 2.109, db_B: 0.499, four_A: 1.306, lbp_A: 3.553, hara_A: 0.687
+
+[Rank 0] (epoch: 5, iters: 240, time: 0.290, data: 0.003) , D_A: 0.135, G_A: 0.475, cycle_A: 1.953, idt_A: 0.812, D_B: 0.150, G_B: 0.396, cycle_B: 1.691, idt_B: 0.902, spec_A: 0.367, spec_B: 0.100, db_A: 2.438, db_B: -0.161, four_A: 1.385, lbp_A: 3.977, hara_A: 0.682
+
+learning rate 0.0002000 -> 0.0002000
+saving the model at the end of epoch 5, iters 1200
+End of epoch 5 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 6, iters: 100, time: 0.288, data: 0.001) , D_A: 0.094, G_A: 0.585, cycle_A: 1.724, idt_A: 0.647, D_B: 0.339, G_B: 0.887, cycle_B: 1.021, idt_B: 0.784, spec_A: 0.322, spec_B: 0.104, db_A: 2.146, db_B: -0.147, four_A: 1.252, lbp_A: 4.422, hara_A: 0.743
+
+[Rank 0] (epoch: 6, iters: 200, time: 0.289, data: 0.002) , D_A: 0.094, G_A: 0.733, cycle_A: 2.365, idt_A: 0.555, D_B: 0.172, G_B: 0.401, cycle_B: 0.912, idt_B: 1.051, spec_A: 0.391, spec_B: 0.115, db_A: 2.945, db_B: -0.357, four_A: 1.404, lbp_A: 4.375, hara_A: 0.866
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 6 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 7, iters: 60, time: 0.286, data: 0.001) , D_A: 0.131, G_A: 0.384, cycle_A: 2.090, idt_A: 0.600, D_B: 0.233, G_B: 0.703, cycle_B: 1.094, idt_B: 0.941, spec_A: 0.294, spec_B: 0.115, db_A: 1.453, db_B: 0.163, four_A: 1.342, lbp_A: 3.351, hara_A: 0.594
+
+[Rank 0] (epoch: 7, iters: 160, time: 0.288, data: 0.002) , D_A: 0.096, G_A: 0.586, cycle_A: 1.328, idt_A: 0.674, D_B: 0.247, G_B: 0.455, cycle_B: 1.159, idt_B: 0.582, spec_A: 0.329, spec_B: 0.123, db_A: 2.081, db_B: 0.410, four_A: 1.129, lbp_A: 3.924, hara_A: 0.690
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 7 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 8, iters: 20, time: 0.288, data: 0.002) , D_A: 0.161, G_A: 0.594, cycle_A: 1.752, idt_A: 0.788, D_B: 0.145, G_B: 0.594, cycle_B: 1.161, idt_B: 0.632, spec_A: 0.361, spec_B: 0.111, db_A: 2.590, db_B: -0.276, four_A: 1.175, lbp_A: 3.732, hara_A: 0.869
+
+[Rank 0] (epoch: 8, iters: 120, time: 0.286, data: 0.002) , D_A: 0.059, G_A: 0.635, cycle_A: 2.984, idt_A: 0.675, D_B: 0.087, G_B: 0.525, cycle_B: 1.321, idt_B: 1.162, spec_A: 0.307, spec_B: 0.100, db_A: 1.938, db_B: 0.128, four_A: 1.214, lbp_A: 3.125, hara_A: 0.679
+
+[Rank 0] (epoch: 8, iters: 220, time: 0.292, data: 0.001) , D_A: 0.143, G_A: 1.062, cycle_A: 1.264, idt_A: 0.576, D_B: 0.126, G_B: 0.625, cycle_B: 0.969, idt_B: 0.494, spec_A: 0.329, spec_B: 0.124, db_A: 2.376, db_B: -0.324, four_A: 1.150, lbp_A: 3.317, hara_A: 0.536
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 8 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 9, iters: 80, time: 0.288, data: 0.001) , D_A: 0.152, G_A: 0.688, cycle_A: 1.668, idt_A: 0.639, D_B: 0.207, G_B: 0.401, cycle_B: 1.632, idt_B: 0.756, spec_A: 0.326, spec_B: 0.160, db_A: 1.590, db_B: -0.300, four_A: 1.125, lbp_A: 3.034, hara_A: 0.514
+
+[Rank 0] (epoch: 9, iters: 180, time: 0.288, data: 0.001) , D_A: 0.124, G_A: 0.489, cycle_A: 1.502, idt_A: 0.629, D_B: 0.181, G_B: 0.748, cycle_B: 1.125, idt_B: 0.536, spec_A: 0.335, spec_B: 0.129, db_A: 2.307, db_B: -0.361, four_A: 1.098, lbp_A: 2.979, hara_A: 0.490
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 9 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 10, iters: 40, time: 0.287, data: 0.002) , D_A: 0.123, G_A: 0.720, cycle_A: 2.683, idt_A: 0.610, D_B: 0.240, G_B: 0.382, cycle_B: 1.050, idt_B: 1.137, spec_A: 0.312, spec_B: 0.119, db_A: 2.182, db_B: -0.520, four_A: 1.126, lbp_A: 4.534, hara_A: 0.723
+
+[Rank 0] (epoch: 10, iters: 140, time: 0.286, data: 0.003) , D_A: 0.114, G_A: 0.410, cycle_A: 1.886, idt_A: 0.693, D_B: 0.207, G_B: 0.543, cycle_B: 0.943, idt_B: 0.617, spec_A: 0.310, spec_B: 0.115, db_A: 2.039, db_B: 0.108, four_A: 1.174, lbp_A: 4.073, hara_A: 0.647
+
+[Rank 0] (epoch: 10, iters: 240, time: 0.289, data: 0.001) , D_A: 0.076, G_A: 0.556, cycle_A: 1.470, idt_A: 0.678, D_B: 0.165, G_B: 0.445, cycle_B: 1.130, idt_B: 0.542, spec_A: 0.342, spec_B: 0.105, db_A: 2.525, db_B: -0.127, four_A: 1.331, lbp_A: 4.044, hara_A: 0.754
+
+learning rate 0.0002000 -> 0.0002000
+saving the model at the end of epoch 10, iters 2400
+End of epoch 10 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 11, iters: 100, time: 0.287, data: 0.001) , D_A: 0.136, G_A: 0.736, cycle_A: 2.374, idt_A: 0.916, D_B: 0.319, G_B: 0.658, cycle_B: 1.449, idt_B: 0.736, spec_A: 0.290, spec_B: 0.125, db_A: 1.783, db_B: -0.310, four_A: 1.295, lbp_A: 6.933, hara_A: 1.059
+
+[Rank 0] (epoch: 11, iters: 200, time: 0.287, data: 0.001) , D_A: 0.106, G_A: 0.523, cycle_A: 1.266, idt_A: 0.550, D_B: 0.159, G_B: 0.434, cycle_B: 0.915, idt_B: 0.370, spec_A: 0.334, spec_B: 0.130, db_A: 2.035, db_B: 0.106, four_A: 0.973, lbp_A: 4.734, hara_A: 0.857
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 11 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 12, iters: 60, time: 0.287, data: 0.001) , D_A: 0.052, G_A: 0.679, cycle_A: 1.450, idt_A: 0.657, D_B: 0.228, G_B: 0.650, cycle_B: 0.989, idt_B: 0.512, spec_A: 0.360, spec_B: 0.121, db_A: 2.660, db_B: -0.489, four_A: 1.355, lbp_A: 5.217, hara_A: 0.943
+
+[Rank 0] (epoch: 12, iters: 160, time: 0.288, data: 0.002) , D_A: 0.354, G_A: 0.775, cycle_A: 2.252, idt_A: 0.554, D_B: 0.137, G_B: 0.331, cycle_B: 1.114, idt_B: 0.817, spec_A: 0.260, spec_B: 0.117, db_A: 1.641, db_B: -0.096, four_A: 0.917, lbp_A: 4.294, hara_A: 0.820
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 12 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 13, iters: 20, time: 0.287, data: 0.002) , D_A: 0.124, G_A: 0.594, cycle_A: 2.315, idt_A: 0.657, D_B: 0.156, G_B: 0.471, cycle_B: 1.180, idt_B: 0.713, spec_A: 0.305, spec_B: 0.097, db_A: 1.227, db_B: 0.017, four_A: 1.124, lbp_A: 3.073, hara_A: 0.757
+
+[Rank 0] (epoch: 13, iters: 120, time: 0.287, data: 0.002) , D_A: 0.352, G_A: 0.746, cycle_A: 2.077, idt_A: 0.871, D_B: 0.154, G_B: 0.339, cycle_B: 1.705, idt_B: 0.467, spec_A: 0.337, spec_B: 0.145, db_A: 2.380, db_B: -0.435, four_A: 1.251, lbp_A: 7.711, hara_A: 1.332
+
+[Rank 0] (epoch: 13, iters: 220, time: 0.288, data: 0.001) , D_A: 0.071, G_A: 0.879, cycle_A: 1.555, idt_A: 0.583, D_B: 0.186, G_B: 0.788, cycle_B: 1.165, idt_B: 0.826, spec_A: 0.351, spec_B: 0.124, db_A: 2.414, db_B: -0.101, four_A: 1.159, lbp_A: 3.397, hara_A: 0.522
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 13 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 14, iters: 80, time: 0.287, data: 0.002) , D_A: 0.157, G_A: 0.405, cycle_A: 1.343, idt_A: 0.778, D_B: 0.306, G_B: 0.657, cycle_B: 1.238, idt_B: 0.348, spec_A: 0.297, spec_B: 0.097, db_A: 1.883, db_B: -0.091, four_A: 0.936, lbp_A: 3.688, hara_A: 0.642
+
+[Rank 0] (epoch: 14, iters: 180, time: 0.288, data: 0.001) , D_A: 0.077, G_A: 0.990, cycle_A: 2.208, idt_A: 0.915, D_B: 0.103, G_B: 0.623, cycle_B: 1.238, idt_B: 0.384, spec_A: 0.377, spec_B: 0.148, db_A: 2.650, db_B: -0.950, four_A: 1.100, lbp_A: 3.945, hara_A: 0.889
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 14 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 15, iters: 40, time: 0.289, data: 0.002) , D_A: 0.042, G_A: 0.821, cycle_A: 1.752, idt_A: 1.163, D_B: 0.293, G_B: 1.153, cycle_B: 0.918, idt_B: 0.714, spec_A: 0.374, spec_B: 0.108, db_A: 2.507, db_B: -0.151, four_A: 1.108, lbp_A: 7.394, hara_A: 1.204
+
+[Rank 0] (epoch: 15, iters: 140, time: 0.288, data: 0.002) , D_A: 0.133, G_A: 0.919, cycle_A: 1.603, idt_A: 0.607, D_B: 0.122, G_B: 0.641, cycle_B: 1.006, idt_B: 0.481, spec_A: 0.351, spec_B: 0.115, db_A: 2.144, db_B: -0.114, four_A: 1.075, lbp_A: 3.675, hara_A: 0.536
+
+[Rank 0] (epoch: 15, iters: 240, time: 0.287, data: 0.001) , D_A: 0.114, G_A: 0.739, cycle_A: 1.158, idt_A: 0.796, D_B: 0.129, G_B: 0.402, cycle_B: 1.319, idt_B: 0.427, spec_A: 0.333, spec_B: 0.097, db_A: 1.788, db_B: -0.239, four_A: 1.023, lbp_A: 4.510, hara_A: 0.795
+
+learning rate 0.0002000 -> 0.0002000
+saving the model at the end of epoch 15, iters 3600
+End of epoch 15 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 16, iters: 100, time: 0.289, data: 0.001) , D_A: 0.121, G_A: 0.380, cycle_A: 0.931, idt_A: 0.724, D_B: 0.211, G_B: 0.451, cycle_B: 1.031, idt_B: 0.294, spec_A: 0.293, spec_B: 0.101, db_A: 1.543, db_B: -0.215, four_A: 1.132, lbp_A: 4.418, hara_A: 0.660
+
+[Rank 0] (epoch: 16, iters: 200, time: 0.288, data: 0.001) , D_A: 0.109, G_A: 0.548, cycle_A: 1.850, idt_A: 0.667, D_B: 0.196, G_B: 0.384, cycle_B: 1.136, idt_B: 0.422, spec_A: 0.304, spec_B: 0.146, db_A: 2.025, db_B: -0.705, four_A: 0.886, lbp_A: 3.337, hara_A: 0.732
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 16 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 17, iters: 60, time: 0.289, data: 0.001) , D_A: 0.094, G_A: 0.492, cycle_A: 1.823, idt_A: 0.435, D_B: 0.184, G_B: 0.632, cycle_B: 1.043, idt_B: 0.479, spec_A: 0.342, spec_B: 0.099, db_A: 2.449, db_B: -0.030, four_A: 0.962, lbp_A: 5.708, hara_A: 0.951
+
+[Rank 0] (epoch: 17, iters: 160, time: 0.285, data: 0.002) , D_A: 0.113, G_A: 0.719, cycle_A: 2.367, idt_A: 0.595, D_B: 0.450, G_B: 0.638, cycle_B: 1.384, idt_B: 0.465, spec_A: 0.305, spec_B: 0.108, db_A: 2.163, db_B: -0.263, four_A: 0.986, lbp_A: 3.288, hara_A: 0.713
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 17 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 18, iters: 20, time: 0.287, data: 0.001) , D_A: 0.109, G_A: 0.579, cycle_A: 1.339, idt_A: 0.596, D_B: 0.154, G_B: 0.304, cycle_B: 1.157, idt_B: 0.339, spec_A: 0.304, spec_B: 0.090, db_A: 2.073, db_B: -0.057, four_A: 0.958, lbp_A: 3.295, hara_A: 0.605
+
+[Rank 0] (epoch: 18, iters: 120, time: 0.287, data: 0.002) , D_A: 0.085, G_A: 0.834, cycle_A: 1.040, idt_A: 0.546, D_B: 0.151, G_B: 0.414, cycle_B: 0.909, idt_B: 0.283, spec_A: 0.332, spec_B: 0.090, db_A: 2.480, db_B: 0.107, four_A: 0.976, lbp_A: 3.213, hara_A: 0.619
+
+[Rank 0] (epoch: 18, iters: 220, time: 0.286, data: 0.002) , D_A: 0.111, G_A: 0.659, cycle_A: 1.433, idt_A: 0.657, D_B: 0.272, G_B: 0.762, cycle_B: 1.123, idt_B: 0.459, spec_A: 0.265, spec_B: 0.094, db_A: 1.028, db_B: 0.185, four_A: 0.925, lbp_A: 2.804, hara_A: 0.593
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 18 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 19, iters: 80, time: 0.289, data: 0.002) , D_A: 0.154, G_A: 0.904, cycle_A: 1.351, idt_A: 0.669, D_B: 0.217, G_B: 0.311, cycle_B: 1.400, idt_B: 0.732, spec_A: 0.306, spec_B: 0.093, db_A: 1.541, db_B: -0.389, four_A: 0.763, lbp_A: 3.427, hara_A: 0.545
+
+[Rank 0] (epoch: 19, iters: 180, time: 0.288, data: 0.000) , D_A: 0.099, G_A: 0.758, cycle_A: 1.753, idt_A: 0.711, D_B: 0.108, G_B: 0.357, cycle_B: 0.996, idt_B: 0.829, spec_A: 0.342, spec_B: 0.127, db_A: 2.043, db_B: -0.494, four_A: 1.105, lbp_A: 4.857, hara_A: 1.011
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 19 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 20, iters: 40, time: 0.288, data: 0.001) , D_A: 0.159, G_A: 1.037, cycle_A: 1.221, idt_A: 0.655, D_B: 0.146, G_B: 0.357, cycle_B: 1.084, idt_B: 0.282, spec_A: 0.320, spec_B: 0.088, db_A: 1.964, db_B: -0.240, four_A: 0.929, lbp_A: 3.601, hara_A: 0.730
+
+[Rank 0] (epoch: 20, iters: 140, time: 0.287, data: 0.001) , D_A: 0.078, G_A: 0.954, cycle_A: 1.555, idt_A: 0.629, D_B: 0.214, G_B: 0.690, cycle_B: 1.189, idt_B: 0.406, spec_A: 0.276, spec_B: 0.093, db_A: 1.775, db_B: 0.123, four_A: 0.886, lbp_A: 3.646, hara_A: 0.712
+
+[Rank 0] (epoch: 20, iters: 240, time: 0.288, data: 0.001) , D_A: 0.084, G_A: 0.664, cycle_A: 1.109, idt_A: 0.678, D_B: 0.201, G_B: 0.344, cycle_B: 1.154, idt_B: 0.277, spec_A: 0.330, spec_B: 0.107, db_A: 1.870, db_B: 0.379, four_A: 0.947, lbp_A: 4.444, hara_A: 0.697
+
+learning rate 0.0002000 -> 0.0002000
+saving the model at the end of epoch 20, iters 4800
+End of epoch 20 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 21, iters: 100, time: 0.286, data: 0.002) , D_A: 0.073, G_A: 0.702, cycle_A: 2.008, idt_A: 0.531, D_B: 0.168, G_B: 0.600, cycle_B: 0.990, idt_B: 0.376, spec_A: 0.311, spec_B: 0.113, db_A: 1.819, db_B: 0.220, four_A: 0.921, lbp_A: 5.186, hara_A: 0.870
+
+[Rank 0] (epoch: 21, iters: 200, time: 0.286, data: 0.003) , D_A: 0.190, G_A: 0.877, cycle_A: 1.250, idt_A: 0.482, D_B: 0.158, G_B: 0.611, cycle_B: 0.919, idt_B: 0.224, spec_A: 0.298, spec_B: 0.088, db_A: 1.795, db_B: -0.310, four_A: 0.899, lbp_A: 3.208, hara_A: 0.647
+
+saving the latest model (epoch 21, total_iters 5000)
+learning rate 0.0002000 -> 0.0002000
+End of epoch 21 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 22, iters: 60, time: 0.287, data: 0.001) , D_A: 0.107, G_A: 0.915, cycle_A: 1.424, idt_A: 0.561, D_B: 0.264, G_B: 0.610, cycle_B: 0.826, idt_B: 0.347, spec_A: 0.310, spec_B: 0.094, db_A: 1.713, db_B: -0.052, four_A: 0.907, lbp_A: 4.941, hara_A: 0.629
+
+[Rank 0] (epoch: 22, iters: 160, time: 0.287, data: 0.002) , D_A: 0.073, G_A: 0.520, cycle_A: 1.060, idt_A: 0.635, D_B: 0.339, G_B: 0.527, cycle_B: 0.936, idt_B: 0.246, spec_A: 0.281, spec_B: 0.115, db_A: 1.655, db_B: -0.405, four_A: 0.897, lbp_A: 4.410, hara_A: 0.689
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 22 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 23, iters: 20, time: 0.287, data: 0.001) , D_A: 0.474, G_A: 0.971, cycle_A: 1.298, idt_A: 0.556, D_B: 0.158, G_B: 0.583, cycle_B: 1.183, idt_B: 0.362, spec_A: 0.324, spec_B: 0.097, db_A: 1.754, db_B: 0.020, four_A: 0.917, lbp_A: 4.325, hara_A: 0.827
+
+[Rank 0] (epoch: 23, iters: 120, time: 0.285, data: 0.001) , D_A: 0.052, G_A: 0.733, cycle_A: 1.369, idt_A: 0.559, D_B: 0.172, G_B: 0.485, cycle_B: 1.108, idt_B: 0.311, spec_A: 0.294, spec_B: 0.100, db_A: 1.745, db_B: -0.598, four_A: 0.884, lbp_A: 3.688, hara_A: 0.715
+
+[Rank 0] (epoch: 23, iters: 220, time: 0.290, data: 0.001) , D_A: 0.100, G_A: 0.649, cycle_A: 0.956, idt_A: 0.686, D_B: 0.153, G_B: 0.451, cycle_B: 1.144, idt_B: 0.379, spec_A: 0.323, spec_B: 0.097, db_A: 1.975, db_B: 0.046, four_A: 0.818, lbp_A: 3.334, hara_A: 0.683
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 23 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 24, iters: 80, time: 0.286, data: 0.002) , D_A: 0.049, G_A: 0.695, cycle_A: 1.011, idt_A: 0.667, D_B: 0.153, G_B: 0.550, cycle_B: 1.037, idt_B: 0.223, spec_A: 0.308, spec_B: 0.083, db_A: 1.808, db_B: -0.002, four_A: 0.853, lbp_A: 5.094, hara_A: 0.882
+
+[Rank 0] (epoch: 24, iters: 180, time: 0.288, data: 0.001) , D_A: 0.110, G_A: 0.549, cycle_A: 1.472, idt_A: 0.562, D_B: 0.177, G_B: 0.639, cycle_B: 0.925, idt_B: 0.380, spec_A: 0.291, spec_B: 0.095, db_A: 1.998, db_B: 0.084, four_A: 0.846, lbp_A: 3.472, hara_A: 0.666
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 24 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 25, iters: 40, time: 0.287, data: 0.001) , D_A: 0.079, G_A: 0.527, cycle_A: 1.180, idt_A: 0.695, D_B: 0.386, G_B: 0.318, cycle_B: 1.205, idt_B: 0.321, spec_A: 0.250, spec_B: 0.094, db_A: 1.214, db_B: 0.013, four_A: 1.024, lbp_A: 3.726, hara_A: 0.820
+
+[Rank 0] (epoch: 25, iters: 140, time: 0.286, data: 0.001) , D_A: 0.058, G_A: 0.390, cycle_A: 1.219, idt_A: 0.598, D_B: 0.196, G_B: 0.698, cycle_B: 0.896, idt_B: 0.416, spec_A: 0.254, spec_B: 0.091, db_A: 1.413, db_B: -0.032, four_A: 0.854, lbp_A: 4.831, hara_A: 1.117
+
+[Rank 0] (epoch: 25, iters: 240, time: 0.288, data: 0.002) , D_A: 0.123, G_A: 0.514, cycle_A: 0.901, idt_A: 0.497, D_B: 0.225, G_B: 0.362, cycle_B: 0.917, idt_B: 0.311, spec_A: 0.308, spec_B: 0.101, db_A: 1.834, db_B: -0.373, four_A: 0.828, lbp_A: 3.430, hara_A: 0.672
+
+learning rate 0.0002000 -> 0.0002000
+saving the model at the end of epoch 25, iters 6000
+End of epoch 25 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 26, iters: 100, time: 0.287, data: 0.002) , D_A: 0.112, G_A: 0.645, cycle_A: 1.207, idt_A: 0.469, D_B: 0.193, G_B: 0.663, cycle_B: 0.779, idt_B: 0.296, spec_A: 0.301, spec_B: 0.088, db_A: 1.693, db_B: -0.189, four_A: 1.173, lbp_A: 4.133, hara_A: 0.710
+
+[Rank 0] (epoch: 26, iters: 200, time: 0.288, data: 0.002) , D_A: 0.081, G_A: 0.669, cycle_A: 0.845, idt_A: 0.394, D_B: 0.142, G_B: 0.566, cycle_B: 0.753, idt_B: 0.280, spec_A: 0.312, spec_B: 0.088, db_A: 1.913, db_B: 0.005, four_A: 1.110, lbp_A: 4.351, hara_A: 0.773
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 26 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 27, iters: 60, time: 0.287, data: 0.001) , D_A: 0.096, G_A: 0.951, cycle_A: 1.268, idt_A: 0.752, D_B: 0.122, G_B: 0.500, cycle_B: 1.518, idt_B: 0.422, spec_A: 0.314, spec_B: 0.113, db_A: 2.084, db_B: -0.459, four_A: 0.819, lbp_A: 3.287, hara_A: 0.672
+
+[Rank 0] (epoch: 27, iters: 160, time: 0.287, data: 0.001) , D_A: 0.073, G_A: 0.886, cycle_A: 1.356, idt_A: 0.475, D_B: 0.403, G_B: 0.669, cycle_B: 0.846, idt_B: 0.210, spec_A: 0.298, spec_B: 0.086, db_A: 1.404, db_B: -0.098, four_A: 0.948, lbp_A: 3.982, hara_A: 0.739
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 27 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 28, iters: 20, time: 0.288, data: 0.001) , D_A: 0.103, G_A: 1.128, cycle_A: 0.982, idt_A: 0.576, D_B: 0.144, G_B: 0.601, cycle_B: 0.952, idt_B: 0.254, spec_A: 0.355, spec_B: 0.097, db_A: 2.566, db_B: -0.014, four_A: 1.130, lbp_A: 5.179, hara_A: 0.801
+
+[Rank 0] (epoch: 28, iters: 120, time: 0.286, data: 0.001) , D_A: 0.123, G_A: 1.068, cycle_A: 1.644, idt_A: 0.514, D_B: 0.174, G_B: 0.541, cycle_B: 0.952, idt_B: 0.414, spec_A: 0.243, spec_B: 0.087, db_A: 1.355, db_B: -0.195, four_A: 0.913, lbp_A: 3.772, hara_A: 0.544
+
+[Rank 0] (epoch: 28, iters: 220, time: 0.301, data: 0.002) , D_A: 0.143, G_A: 1.250, cycle_A: 0.991, idt_A: 0.517, D_B: 0.130, G_B: 0.473, cycle_B: 0.989, idt_B: 0.185, spec_A: 0.306, spec_B: 0.087, db_A: 1.796, db_B: -0.164, four_A: 0.922, lbp_A: 3.592, hara_A: 0.705
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 28 / 60 	 Time Taken: 46 sec
+[Rank 0] (epoch: 29, iters: 80, time: 0.293, data: 0.001) , D_A: 0.123, G_A: 0.457, cycle_A: 1.329, idt_A: 0.643, D_B: 0.243, G_B: 0.402, cycle_B: 1.264, idt_B: 0.235, spec_A: 0.258, spec_B: 0.085, db_A: 1.530, db_B: -0.022, four_A: 1.016, lbp_A: 4.003, hara_A: 0.651
+
+[Rank 0] (epoch: 29, iters: 180, time: 0.292, data: 0.001) , D_A: 0.199, G_A: 0.425, cycle_A: 0.988, idt_A: 0.550, D_B: 0.370, G_B: 0.549, cycle_B: 1.087, idt_B: 0.210, spec_A: 0.263, spec_B: 0.097, db_A: 1.105, db_B: -0.194, four_A: 0.742, lbp_A: 4.078, hara_A: 0.684
+
+learning rate 0.0002000 -> 0.0002000
+End of epoch 29 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 30, iters: 40, time: 0.294, data: 0.002) , D_A: 0.071, G_A: 0.742, cycle_A: 1.183, idt_A: 0.571, D_B: 0.210, G_B: 0.418, cycle_B: 0.989, idt_B: 0.188, spec_A: 0.261, spec_B: 0.084, db_A: 1.214, db_B: -0.088, four_A: 0.772, lbp_A: 3.342, hara_A: 0.620
+
+[Rank 0] (epoch: 30, iters: 140, time: 0.294, data: 0.001) , D_A: 0.082, G_A: 0.536, cycle_A: 1.391, idt_A: 0.528, D_B: 0.179, G_B: 0.612, cycle_B: 0.969, idt_B: 0.257, spec_A: 0.300, spec_B: 0.085, db_A: 1.630, db_B: -0.104, four_A: 0.895, lbp_A: 3.576, hara_A: 0.675
+
+[Rank 0] (epoch: 30, iters: 240, time: 0.294, data: 0.001) , D_A: 0.074, G_A: 0.529, cycle_A: 0.942, idt_A: 0.434, D_B: 0.191, G_B: 0.571, cycle_B: 0.883, idt_B: 0.288, spec_A: 0.263, spec_B: 0.087, db_A: 1.410, db_B: -0.114, four_A: 0.764, lbp_A: 3.487, hara_A: 0.730
+
+learning rate 0.0002000 -> 0.0001935
+saving the model at the end of epoch 30, iters 7200
+End of epoch 30 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 31, iters: 100, time: 0.292, data: 0.001) , D_A: 0.064, G_A: 0.762, cycle_A: 1.051, idt_A: 0.505, D_B: 0.263, G_B: 0.455, cycle_B: 0.845, idt_B: 0.227, spec_A: 0.263, spec_B: 0.081, db_A: 1.612, db_B: 0.191, four_A: 0.744, lbp_A: 3.137, hara_A: 0.574
+
+[Rank 0] (epoch: 31, iters: 200, time: 0.292, data: 0.001) , D_A: 0.045, G_A: 0.656, cycle_A: 1.239, idt_A: 0.682, D_B: 0.213, G_B: 0.342, cycle_B: 1.068, idt_B: 0.224, spec_A: 0.280, spec_B: 0.096, db_A: 1.497, db_B: 0.009, four_A: 0.853, lbp_A: 4.317, hara_A: 0.716
+
+learning rate 0.0001935 -> 0.0001871
+End of epoch 31 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 32, iters: 60, time: 0.291, data: 0.002) , D_A: 0.089, G_A: 0.716, cycle_A: 1.377, idt_A: 0.604, D_B: 0.188, G_B: 0.487, cycle_B: 1.035, idt_B: 0.303, spec_A: 0.280, spec_B: 0.093, db_A: 1.617, db_B: -0.028, four_A: 0.850, lbp_A: 3.908, hara_A: 0.633
+
+[Rank 0] (epoch: 32, iters: 160, time: 0.296, data: 0.001) , D_A: 0.067, G_A: 0.980, cycle_A: 0.967, idt_A: 0.594, D_B: 0.232, G_B: 0.346, cycle_B: 1.240, idt_B: 0.244, spec_A: 0.306, spec_B: 0.086, db_A: 1.897, db_B: -0.154, four_A: 0.715, lbp_A: 4.715, hara_A: 0.798
+
+learning rate 0.0001871 -> 0.0001806
+End of epoch 32 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 33, iters: 20, time: 0.293, data: 0.001) , D_A: 0.083, G_A: 0.906, cycle_A: 1.563, idt_A: 0.531, D_B: 0.125, G_B: 0.369, cycle_B: 1.194, idt_B: 0.286, spec_A: 0.317, spec_B: 0.104, db_A: 2.257, db_B: 0.325, four_A: 0.868, lbp_A: 5.240, hara_A: 0.674
+
+[Rank 0] (epoch: 33, iters: 120, time: 0.300, data: 0.001) , D_A: 0.064, G_A: 1.211, cycle_A: 0.739, idt_A: 0.602, D_B: 0.138, G_B: 0.489, cycle_B: 1.022, idt_B: 0.320, spec_A: 0.333, spec_B: 0.097, db_A: 2.324, db_B: -0.104, four_A: 0.780, lbp_A: 5.292, hara_A: 0.802
+
+[Rank 0] (epoch: 33, iters: 220, time: 0.293, data: 0.001) , D_A: 0.067, G_A: 0.553, cycle_A: 0.844, idt_A: 0.566, D_B: 0.235, G_B: 0.430, cycle_B: 0.937, idt_B: 0.223, spec_A: 0.264, spec_B: 0.100, db_A: 1.462, db_B: 0.050, four_A: 0.914, lbp_A: 3.216, hara_A: 0.650
+
+learning rate 0.0001806 -> 0.0001742
+End of epoch 33 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 34, iters: 80, time: 0.295, data: 0.001) , D_A: 0.042, G_A: 0.824, cycle_A: 1.092, idt_A: 0.515, D_B: 0.135, G_B: 0.335, cycle_B: 0.777, idt_B: 0.320, spec_A: 0.272, spec_B: 0.080, db_A: 1.617, db_B: -0.077, four_A: 0.796, lbp_A: 5.242, hara_A: 0.952
+
+[Rank 0] (epoch: 34, iters: 180, time: 0.294, data: 0.001) , D_A: 0.151, G_A: 0.737, cycle_A: 1.054, idt_A: 0.588, D_B: 0.158, G_B: 0.659, cycle_B: 1.026, idt_B: 0.264, spec_A: 0.296, spec_B: 0.085, db_A: 1.818, db_B: 0.204, four_A: 0.699, lbp_A: 5.037, hara_A: 0.940
+
+learning rate 0.0001742 -> 0.0001677
+End of epoch 34 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 35, iters: 40, time: 0.292, data: 0.001) , D_A: 0.068, G_A: 1.058, cycle_A: 1.144, idt_A: 0.661, D_B: 0.110, G_B: 0.525, cycle_B: 0.995, idt_B: 0.186, spec_A: 0.300, spec_B: 0.095, db_A: 1.874, db_B: -0.157, four_A: 0.828, lbp_A: 3.939, hara_A: 0.728
+
+[Rank 0] (epoch: 35, iters: 140, time: 0.291, data: 0.001) , D_A: 0.072, G_A: 0.858, cycle_A: 0.933, idt_A: 0.423, D_B: 0.177, G_B: 0.354, cycle_B: 0.878, idt_B: 0.236, spec_A: 0.256, spec_B: 0.078, db_A: 1.255, db_B: -0.084, four_A: 0.845, lbp_A: 3.960, hara_A: 0.739
+
+[Rank 0] (epoch: 35, iters: 240, time: 0.292, data: 0.001) , D_A: 0.114, G_A: 0.838, cycle_A: 1.133, idt_A: 0.570, D_B: 0.191, G_B: 0.808, cycle_B: 0.976, idt_B: 0.455, spec_A: 0.320, spec_B: 0.148, db_A: 1.927, db_B: -0.288, four_A: 0.922, lbp_A: 3.991, hara_A: 0.704
+
+learning rate 0.0001677 -> 0.0001613
+saving the model at the end of epoch 35, iters 8400
+End of epoch 35 / 60 	 Time Taken: 48 sec
+[Rank 0] (epoch: 36, iters: 100, time: 0.294, data: 0.001) , D_A: 0.077, G_A: 0.985, cycle_A: 1.063, idt_A: 0.578, D_B: 0.198, G_B: 0.311, cycle_B: 1.003, idt_B: 0.230, spec_A: 0.188, spec_B: 0.086, db_A: 0.403, db_B: -0.139, four_A: 0.904, lbp_A: 3.660, hara_A: 0.624
+
+[Rank 0] (epoch: 36, iters: 200, time: 0.296, data: 0.002) , D_A: 0.077, G_A: 1.134, cycle_A: 0.856, idt_A: 0.658, D_B: 0.136, G_B: 0.370, cycle_B: 1.065, idt_B: 0.242, spec_A: 0.252, spec_B: 0.102, db_A: 1.145, db_B: 0.254, four_A: 0.692, lbp_A: 4.154, hara_A: 0.609
+
+learning rate 0.0001613 -> 0.0001548
+End of epoch 36 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 37, iters: 60, time: 0.294, data: 0.002) , D_A: 0.042, G_A: 0.788, cycle_A: 0.932, idt_A: 0.475, D_B: 0.138, G_B: 0.353, cycle_B: 0.877, idt_B: 0.163, spec_A: 0.260, spec_B: 0.099, db_A: 1.500, db_B: -0.146, four_A: 0.876, lbp_A: 4.099, hara_A: 0.569
+
+[Rank 0] (epoch: 37, iters: 160, time: 0.293, data: 0.001) , D_A: 0.141, G_A: 0.515, cycle_A: 1.154, idt_A: 0.489, D_B: 0.213, G_B: 0.358, cycle_B: 1.146, idt_B: 0.262, spec_A: 0.258, spec_B: 0.084, db_A: 1.150, db_B: 0.264, four_A: 0.617, lbp_A: 3.201, hara_A: 0.584
+
+learning rate 0.0001548 -> 0.0001484
+End of epoch 37 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 38, iters: 20, time: 0.291, data: 0.002) , D_A: 0.067, G_A: 0.641, cycle_A: 0.828, idt_A: 0.440, D_B: 0.209, G_B: 0.391, cycle_B: 0.760, idt_B: 0.205, spec_A: 0.262, spec_B: 0.090, db_A: 0.994, db_B: -0.224, four_A: 0.830, lbp_A: 3.980, hara_A: 0.697
+
+[Rank 0] (epoch: 38, iters: 120, time: 0.293, data: 0.001) , D_A: 0.063, G_A: 0.993, cycle_A: 0.910, idt_A: 0.651, D_B: 0.116, G_B: 0.459, cycle_B: 1.081, idt_B: 0.251, spec_A: 0.276, spec_B: 0.101, db_A: 1.513, db_B: 0.181, four_A: 0.640, lbp_A: 3.847, hara_A: 0.736
+
+[Rank 0] (epoch: 38, iters: 220, time: 0.295, data: 0.001) , D_A: 0.056, G_A: 0.884, cycle_A: 0.634, idt_A: 0.499, D_B: 0.141, G_B: 0.465, cycle_B: 0.878, idt_B: 0.219, spec_A: 0.260, spec_B: 0.092, db_A: 1.294, db_B: -0.062, four_A: 0.723, lbp_A: 3.938, hara_A: 0.632
+
+learning rate 0.0001484 -> 0.0001419
+End of epoch 38 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 39, iters: 80, time: 0.290, data: 0.001) , D_A: 0.068, G_A: 0.457, cycle_A: 0.630, idt_A: 0.501, D_B: 0.208, G_B: 0.414, cycle_B: 0.904, idt_B: 0.297, spec_A: 0.256, spec_B: 0.079, db_A: 1.293, db_B: -0.012, four_A: 0.883, lbp_A: 3.604, hara_A: 0.825
+
+[Rank 0] (epoch: 39, iters: 180, time: 0.290, data: 0.001) , D_A: 0.125, G_A: 0.751, cycle_A: 0.825, idt_A: 0.524, D_B: 0.137, G_B: 0.695, cycle_B: 0.947, idt_B: 0.251, spec_A: 0.262, spec_B: 0.083, db_A: 1.472, db_B: -0.096, four_A: 0.800, lbp_A: 3.158, hara_A: 0.605
+
+learning rate 0.0001419 -> 0.0001355
+End of epoch 39 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 40, iters: 40, time: 0.291, data: 0.001) , D_A: 0.075, G_A: 0.589, cycle_A: 1.051, idt_A: 0.512, D_B: 0.173, G_B: 0.410, cycle_B: 0.949, idt_B: 0.343, spec_A: 0.245, spec_B: 0.106, db_A: 0.813, db_B: -0.221, four_A: 0.923, lbp_A: 4.868, hara_A: 0.615
+
+[Rank 0] (epoch: 40, iters: 140, time: 0.295, data: 0.001) , D_A: 0.043, G_A: 0.525, cycle_A: 0.990, idt_A: 0.475, D_B: 0.143, G_B: 0.512, cycle_B: 0.959, idt_B: 0.266, spec_A: 0.253, spec_B: 0.105, db_A: 1.298, db_B: -0.021, four_A: 0.730, lbp_A: 3.717, hara_A: 0.665
+
+[Rank 0] (epoch: 40, iters: 240, time: 0.296, data: 0.001) , D_A: 0.054, G_A: 0.607, cycle_A: 0.575, idt_A: 0.510, D_B: 0.201, G_B: 0.617, cycle_B: 0.893, idt_B: 0.223, spec_A: 0.286, spec_B: 0.094, db_A: 1.595, db_B: 0.067, four_A: 0.721, lbp_A: 3.088, hara_A: 0.599
+
+learning rate 0.0001355 -> 0.0001290
+saving the model at the end of epoch 40, iters 9600
+End of epoch 40 / 60 	 Time Taken: 48 sec
+[Rank 0] (epoch: 41, iters: 100, time: 0.292, data: 0.001) , D_A: 0.080, G_A: 1.154, cycle_A: 0.739, idt_A: 0.507, D_B: 0.166, G_B: 0.251, cycle_B: 0.885, idt_B: 0.173, spec_A: 0.290, spec_B: 0.099, db_A: 1.823, db_B: 0.099, four_A: 0.686, lbp_A: 4.603, hara_A: 0.904
+
+[Rank 0] (epoch: 41, iters: 200, time: 0.289, data: 0.001) , D_A: 0.304, G_A: 0.854, cycle_A: 0.730, idt_A: 0.651, D_B: 0.201, G_B: 0.228, cycle_B: 1.005, idt_B: 0.202, spec_A: 0.311, spec_B: 0.103, db_A: 1.911, db_B: 0.002, four_A: 0.757, lbp_A: 3.206, hara_A: 0.531
+
+learning rate 0.0001290 -> 0.0001226
+End of epoch 41 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 42, iters: 60, time: 0.294, data: 0.002) , D_A: 0.079, G_A: 0.924, cycle_A: 0.746, idt_A: 0.535, D_B: 0.173, G_B: 0.431, cycle_B: 0.974, idt_B: 0.214, spec_A: 0.269, spec_B: 0.088, db_A: 1.701, db_B: 0.131, four_A: 0.738, lbp_A: 3.488, hara_A: 0.600
+
+[Rank 0] (epoch: 42, iters: 160, time: 0.295, data: 0.001) , D_A: 0.092, G_A: 0.461, cycle_A: 0.626, idt_A: 0.655, D_B: 0.183, G_B: 0.463, cycle_B: 0.957, idt_B: 0.134, spec_A: 0.237, spec_B: 0.121, db_A: 0.954, db_B: -0.470, four_A: 0.581, lbp_A: 3.118, hara_A: 0.622
+
+saving the latest model (epoch 42, total_iters 10000)
+learning rate 0.0001226 -> 0.0001161
+End of epoch 42 / 60 	 Time Taken: 46 sec
+[Rank 0] (epoch: 43, iters: 20, time: 0.290, data: 0.002) , D_A: 0.062, G_A: 0.781, cycle_A: 0.639, idt_A: 0.506, D_B: 0.142, G_B: 0.215, cycle_B: 0.989, idt_B: 0.202, spec_A: 0.296, spec_B: 0.102, db_A: 1.838, db_B: 0.290, four_A: 0.656, lbp_A: 4.285, hara_A: 0.590
+
+[Rank 0] (epoch: 43, iters: 120, time: 0.294, data: 0.002) , D_A: 0.085, G_A: 0.642, cycle_A: 0.775, idt_A: 0.514, D_B: 0.184, G_B: 0.426, cycle_B: 1.048, idt_B: 0.158, spec_A: 0.257, spec_B: 0.087, db_A: 1.520, db_B: 0.047, four_A: 0.605, lbp_A: 4.561, hara_A: 0.688
+
+[Rank 0] (epoch: 43, iters: 220, time: 0.296, data: 0.001) , D_A: 0.055, G_A: 0.768, cycle_A: 0.784, idt_A: 0.615, D_B: 0.146, G_B: 0.496, cycle_B: 0.862, idt_B: 0.261, spec_A: 0.267, spec_B: 0.101, db_A: 1.138, db_B: 0.124, four_A: 0.602, lbp_A: 3.433, hara_A: 0.643
+
+learning rate 0.0001161 -> 0.0001097
+End of epoch 43 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 44, iters: 80, time: 0.293, data: 0.001) , D_A: 0.066, G_A: 1.036, cycle_A: 0.815, idt_A: 0.562, D_B: 0.172, G_B: 0.496, cycle_B: 1.088, idt_B: 0.188, spec_A: 0.249, spec_B: 0.081, db_A: 1.135, db_B: 0.070, four_A: 0.678, lbp_A: 3.618, hara_A: 0.659
+
+[Rank 0] (epoch: 44, iters: 180, time: 0.289, data: 0.001) , D_A: 0.090, G_A: 1.066, cycle_A: 0.843, idt_A: 0.438, D_B: 0.176, G_B: 0.358, cycle_B: 0.804, idt_B: 0.276, spec_A: 0.334, spec_B: 0.079, db_A: 2.148, db_B: -0.092, four_A: 0.770, lbp_A: 3.322, hara_A: 0.579
+
+learning rate 0.0001097 -> 0.0001032
+End of epoch 44 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 45, iters: 40, time: 0.293, data: 0.002) , D_A: 0.031, G_A: 0.924, cycle_A: 0.927, idt_A: 0.540, D_B: 0.141, G_B: 0.327, cycle_B: 1.071, idt_B: 0.203, spec_A: 0.292, spec_B: 0.081, db_A: 1.984, db_B: -0.038, four_A: 0.792, lbp_A: 2.315, hara_A: 0.485
+
+[Rank 0] (epoch: 45, iters: 140, time: 0.296, data: 0.001) , D_A: 0.094, G_A: 1.182, cycle_A: 1.000, idt_A: 0.495, D_B: 0.154, G_B: 0.271, cycle_B: 1.005, idt_B: 0.251, spec_A: 0.244, spec_B: 0.078, db_A: 1.073, db_B: 0.051, four_A: 0.591, lbp_A: 4.311, hara_A: 0.586
+
+[Rank 0] (epoch: 45, iters: 240, time: 0.293, data: 0.001) , D_A: 0.060, G_A: 0.485, cycle_A: 0.674, idt_A: 0.438, D_B: 0.221, G_B: 0.527, cycle_B: 0.991, idt_B: 0.193, spec_A: 0.292, spec_B: 0.096, db_A: 1.710, db_B: -0.064, four_A: 0.558, lbp_A: 4.534, hara_A: 0.904
+
+learning rate 0.0001032 -> 0.0000968
+saving the model at the end of epoch 45, iters 10800
+End of epoch 45 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 46, iters: 100, time: 0.290, data: 0.001) , D_A: 0.086, G_A: 0.651, cycle_A: 0.684, idt_A: 0.528, D_B: 0.203, G_B: 0.288, cycle_B: 0.997, idt_B: 0.212, spec_A: 0.252, spec_B: 0.089, db_A: 1.200, db_B: 0.059, four_A: 0.704, lbp_A: 4.415, hara_A: 0.641
+
+[Rank 0] (epoch: 46, iters: 200, time: 0.292, data: 0.001) , D_A: 0.048, G_A: 1.164, cycle_A: 0.721, idt_A: 0.353, D_B: 0.123, G_B: 0.591, cycle_B: 0.788, idt_B: 0.162, spec_A: 0.292, spec_B: 0.080, db_A: 1.712, db_B: 0.124, four_A: 0.836, lbp_A: 3.464, hara_A: 0.640
+
+learning rate 0.0000968 -> 0.0000903
+End of epoch 46 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 47, iters: 60, time: 0.295, data: 0.001) , D_A: 0.049, G_A: 0.639, cycle_A: 0.869, idt_A: 0.654, D_B: 0.185, G_B: 0.568, cycle_B: 1.132, idt_B: 0.286, spec_A: 0.222, spec_B: 0.093, db_A: 0.681, db_B: -0.081, four_A: 0.671, lbp_A: 3.859, hara_A: 0.631
+
+[Rank 0] (epoch: 47, iters: 160, time: 0.293, data: 0.001) , D_A: 0.094, G_A: 0.757, cycle_A: 0.717, idt_A: 0.641, D_B: 0.226, G_B: 0.207, cycle_B: 0.999, idt_B: 0.191, spec_A: 0.250, spec_B: 0.097, db_A: 1.159, db_B: -0.257, four_A: 0.849, lbp_A: 2.712, hara_A: 0.395
+
+learning rate 0.0000903 -> 0.0000839
+End of epoch 47 / 60 	 Time Taken: 45 sec
+[Rank 0] (epoch: 48, iters: 20, time: 0.293, data: 0.001) , D_A: 0.064, G_A: 0.928, cycle_A: 0.725, idt_A: 0.416, D_B: 0.162, G_B: 0.318, cycle_B: 0.833, idt_B: 0.201, spec_A: 0.289, spec_B: 0.071, db_A: 1.818, db_B: -0.138, four_A: 0.676, lbp_A: 3.612, hara_A: 0.661
+
+[Rank 0] (epoch: 48, iters: 120, time: 0.288, data: 0.001) , D_A: 0.039, G_A: 0.929, cycle_A: 0.764, idt_A: 0.529, D_B: 0.256, G_B: 0.465, cycle_B: 0.929, idt_B: 0.234, spec_A: 0.253, spec_B: 0.078, db_A: 1.132, db_B: 0.179, four_A: 0.644, lbp_A: 3.207, hara_A: 0.620
+
+[Rank 0] (epoch: 48, iters: 220, time: 0.285, data: 0.002) , D_A: 0.088, G_A: 0.483, cycle_A: 0.836, idt_A: 0.433, D_B: 0.175, G_B: 0.467, cycle_B: 0.793, idt_B: 0.142, spec_A: 0.201, spec_B: 0.075, db_A: 0.522, db_B: -0.022, four_A: 0.643, lbp_A: 3.240, hara_A: 0.543
+
+learning rate 0.0000839 -> 0.0000774
+End of epoch 48 / 60 	 Time Taken: 46 sec
+[Rank 0] (epoch: 49, iters: 80, time: 0.289, data: 0.001) , D_A: 0.062, G_A: 0.706, cycle_A: 0.621, idt_A: 0.316, D_B: 0.210, G_B: 0.421, cycle_B: 0.723, idt_B: 0.150, spec_A: 0.258, spec_B: 0.115, db_A: 1.318, db_B: -0.603, four_A: 0.720, lbp_A: 3.568, hara_A: 0.679
+
+[Rank 0] (epoch: 49, iters: 180, time: 0.287, data: 0.002) , D_A: 0.097, G_A: 0.480, cycle_A: 0.720, idt_A: 0.428, D_B: 0.209, G_B: 0.427, cycle_B: 0.840, idt_B: 0.176, spec_A: 0.193, spec_B: 0.091, db_A: 0.753, db_B: 0.106, four_A: 0.610, lbp_A: 2.801, hara_A: 0.567
+
+learning rate 0.0000774 -> 0.0000710
+End of epoch 49 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 50, iters: 40, time: 0.289, data: 0.001) , D_A: 0.084, G_A: 0.844, cycle_A: 0.641, idt_A: 0.450, D_B: 0.133, G_B: 0.439, cycle_B: 0.887, idt_B: 0.120, spec_A: 0.288, spec_B: 0.090, db_A: 1.322, db_B: -0.141, four_A: 0.704, lbp_A: 2.988, hara_A: 0.775
+
+[Rank 0] (epoch: 50, iters: 140, time: 0.288, data: 0.001) , D_A: 0.084, G_A: 0.577, cycle_A: 0.818, idt_A: 0.433, D_B: 0.224, G_B: 0.344, cycle_B: 0.828, idt_B: 0.175, spec_A: 0.232, spec_B: 0.089, db_A: 0.886, db_B: 0.279, four_A: 0.781, lbp_A: 3.760, hara_A: 0.521
+
+[Rank 0] (epoch: 50, iters: 240, time: 0.287, data: 0.001) , D_A: 0.084, G_A: 0.733, cycle_A: 0.703, idt_A: 0.497, D_B: 0.183, G_B: 0.437, cycle_B: 0.789, idt_B: 0.165, spec_A: 0.233, spec_B: 0.076, db_A: 0.693, db_B: -0.191, four_A: 0.651, lbp_A: 2.527, hara_A: 0.585
+
+learning rate 0.0000710 -> 0.0000645
+saving the model at the end of epoch 50, iters 12000
+End of epoch 50 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 51, iters: 100, time: 0.289, data: 0.002) , D_A: 0.068, G_A: 0.614, cycle_A: 0.831, idt_A: 0.445, D_B: 0.176, G_B: 0.399, cycle_B: 0.736, idt_B: 0.153, spec_A: 0.249, spec_B: 0.095, db_A: 1.146, db_B: 0.148, four_A: 0.557, lbp_A: 3.483, hara_A: 0.520
+
+[Rank 0] (epoch: 51, iters: 200, time: 0.285, data: 0.002) , D_A: 0.030, G_A: 0.772, cycle_A: 0.944, idt_A: 0.528, D_B: 0.196, G_B: 0.415, cycle_B: 0.822, idt_B: 0.174, spec_A: 0.232, spec_B: 0.079, db_A: 0.922, db_B: 0.069, four_A: 0.634, lbp_A: 2.939, hara_A: 0.688
+
+learning rate 0.0000645 -> 0.0000581
+End of epoch 51 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 52, iters: 60, time: 0.288, data: 0.002) , D_A: 0.074, G_A: 0.751, cycle_A: 1.018, idt_A: 0.363, D_B: 0.204, G_B: 0.384, cycle_B: 0.886, idt_B: 0.265, spec_A: 0.228, spec_B: 0.077, db_A: 1.262, db_B: 0.019, four_A: 0.546, lbp_A: 2.686, hara_A: 0.663
+
+[Rank 0] (epoch: 52, iters: 160, time: 0.286, data: 0.002) , D_A: 0.061, G_A: 0.840, cycle_A: 0.658, idt_A: 0.356, D_B: 0.150, G_B: 0.451, cycle_B: 0.652, idt_B: 0.169, spec_A: 0.268, spec_B: 0.087, db_A: 1.391, db_B: 0.087, four_A: 0.648, lbp_A: 3.180, hara_A: 0.525
+
+learning rate 0.0000581 -> 0.0000516
+End of epoch 52 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 53, iters: 20, time: 0.286, data: 0.002) , D_A: 0.089, G_A: 0.812, cycle_A: 0.625, idt_A: 0.314, D_B: 0.154, G_B: 0.468, cycle_B: 0.690, idt_B: 0.171, spec_A: 0.231, spec_B: 0.088, db_A: 0.956, db_B: -0.003, four_A: 0.653, lbp_A: 3.386, hara_A: 0.480
+
+[Rank 0] (epoch: 53, iters: 120, time: 0.289, data: 0.001) , D_A: 0.040, G_A: 0.776, cycle_A: 0.816, idt_A: 0.310, D_B: 0.175, G_B: 0.417, cycle_B: 0.645, idt_B: 0.151, spec_A: 0.308, spec_B: 0.076, db_A: 2.121, db_B: 0.123, four_A: 0.577, lbp_A: 4.708, hara_A: 0.760
+
+[Rank 0] (epoch: 53, iters: 220, time: 0.286, data: 0.001) , D_A: 0.096, G_A: 0.919, cycle_A: 0.781, idt_A: 0.535, D_B: 0.178, G_B: 0.431, cycle_B: 0.879, idt_B: 0.172, spec_A: 0.241, spec_B: 0.084, db_A: 0.734, db_B: -0.017, four_A: 0.577, lbp_A: 3.496, hara_A: 0.611
+
+learning rate 0.0000516 -> 0.0000452
+End of epoch 53 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 54, iters: 80, time: 0.288, data: 0.002) , D_A: 0.094, G_A: 0.597, cycle_A: 0.644, idt_A: 0.532, D_B: 0.157, G_B: 0.299, cycle_B: 0.948, idt_B: 0.131, spec_A: 0.227, spec_B: 0.079, db_A: 0.817, db_B: -0.106, four_A: 0.727, lbp_A: 3.265, hara_A: 0.561
+
+[Rank 0] (epoch: 54, iters: 180, time: 0.289, data: 0.001) , D_A: 0.089, G_A: 0.853, cycle_A: 0.523, idt_A: 0.706, D_B: 0.172, G_B: 0.388, cycle_B: 1.092, idt_B: 0.156, spec_A: 0.216, spec_B: 0.106, db_A: 0.919, db_B: -0.318, four_A: 0.633, lbp_A: 2.729, hara_A: 0.700
+
+learning rate 0.0000452 -> 0.0000387
+End of epoch 54 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 55, iters: 40, time: 0.287, data: 0.002) , D_A: 0.144, G_A: 0.834, cycle_A: 0.591, idt_A: 0.384, D_B: 0.172, G_B: 0.395, cycle_B: 0.721, idt_B: 0.123, spec_A: 0.214, spec_B: 0.073, db_A: 0.877, db_B: 0.044, four_A: 0.622, lbp_A: 4.078, hara_A: 0.560
+
+[Rank 0] (epoch: 55, iters: 140, time: 0.289, data: 0.001) , D_A: 0.087, G_A: 0.775, cycle_A: 0.829, idt_A: 0.552, D_B: 0.168, G_B: 0.380, cycle_B: 1.143, idt_B: 0.131, spec_A: 0.239, spec_B: 0.070, db_A: 1.267, db_B: -0.038, four_A: 0.551, lbp_A: 2.997, hara_A: 0.679
+
+[Rank 0] (epoch: 55, iters: 240, time: 0.287, data: 0.003) , D_A: 0.069, G_A: 0.539, cycle_A: 0.841, idt_A: 0.381, D_B: 0.164, G_B: 0.567, cycle_B: 0.845, idt_B: 0.137, spec_A: 0.213, spec_B: 0.061, db_A: 0.392, db_B: 0.067, four_A: 0.753, lbp_A: 3.000, hara_A: 0.492
+
+learning rate 0.0000387 -> 0.0000323
+saving the model at the end of epoch 55, iters 13200
+End of epoch 55 / 60 	 Time Taken: 47 sec
+[Rank 0] (epoch: 56, iters: 100, time: 0.287, data: 0.001) , D_A: 0.085, G_A: 0.561, cycle_A: 0.828, idt_A: 0.695, D_B: 0.180, G_B: 0.446, cycle_B: 1.095, idt_B: 0.238, spec_A: 0.244, spec_B: 0.090, db_A: 1.142, db_B: -0.012, four_A: 0.582, lbp_A: 2.776, hara_A: 0.599
+
+[Rank 0] (epoch: 56, iters: 200, time: 0.287, data: 0.002) , D_A: 0.059, G_A: 0.571, cycle_A: 0.699, idt_A: 0.424, D_B: 0.222, G_B: 0.399, cycle_B: 0.823, idt_B: 0.138, spec_A: 0.220, spec_B: 0.075, db_A: 0.708, db_B: 0.071, four_A: 0.519, lbp_A: 2.499, hara_A: 0.507
+
+learning rate 0.0000323 -> 0.0000258
+End of epoch 56 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 57, iters: 60, time: 0.286, data: 0.001) , D_A: 0.085, G_A: 0.433, cycle_A: 0.713, idt_A: 0.483, D_B: 0.212, G_B: 0.345, cycle_B: 0.830, idt_B: 0.145, spec_A: 0.202, spec_B: 0.091, db_A: 0.511, db_B: -0.205, four_A: 0.552, lbp_A: 2.447, hara_A: 0.447
+
+[Rank 0] (epoch: 57, iters: 160, time: 0.287, data: 0.001) , D_A: 0.036, G_A: 0.875, cycle_A: 0.592, idt_A: 0.521, D_B: 0.139, G_B: 0.397, cycle_B: 0.807, idt_B: 0.159, spec_A: 0.255, spec_B: 0.080, db_A: 1.265, db_B: 0.085, four_A: 0.511, lbp_A: 2.912, hara_A: 0.462
+
+learning rate 0.0000258 -> 0.0000194
+End of epoch 57 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 58, iters: 20, time: 0.288, data: 0.001) , D_A: 0.124, G_A: 0.693, cycle_A: 0.734, idt_A: 0.471, D_B: 0.152, G_B: 0.325, cycle_B: 0.785, idt_B: 0.140, spec_A: 0.282, spec_B: 0.072, db_A: 1.517, db_B: -0.292, four_A: 0.523, lbp_A: 2.667, hara_A: 0.514
+
+[Rank 0] (epoch: 58, iters: 120, time: 0.286, data: 0.001) , D_A: 0.073, G_A: 0.374, cycle_A: 0.488, idt_A: 0.391, D_B: 0.176, G_B: 0.430, cycle_B: 0.734, idt_B: 0.123, spec_A: 0.200, spec_B: 0.080, db_A: 0.829, db_B: -0.113, four_A: 0.501, lbp_A: 2.308, hara_A: 0.506
+
+[Rank 0] (epoch: 58, iters: 220, time: 0.288, data: 0.001) , D_A: 0.128, G_A: 0.853, cycle_A: 0.441, idt_A: 0.346, D_B: 0.178, G_B: 0.329, cycle_B: 0.686, idt_B: 0.117, spec_A: 0.290, spec_B: 0.106, db_A: 1.698, db_B: 0.003, four_A: 0.445, lbp_A: 2.920, hara_A: 0.615
+
+learning rate 0.0000194 -> 0.0000129
+End of epoch 58 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 59, iters: 80, time: 0.286, data: 0.001) , D_A: 0.064, G_A: 0.437, cycle_A: 0.533, idt_A: 0.434, D_B: 0.197, G_B: 0.307, cycle_B: 0.774, idt_B: 0.140, spec_A: 0.210, spec_B: 0.072, db_A: 0.680, db_B: -0.065, four_A: 0.682, lbp_A: 2.825, hara_A: 0.543
+
+[Rank 0] (epoch: 59, iters: 180, time: 0.288, data: 0.001) , D_A: 0.114, G_A: 0.870, cycle_A: 0.774, idt_A: 0.377, D_B: 0.161, G_B: 0.360, cycle_B: 0.722, idt_B: 0.242, spec_A: 0.257, spec_B: 0.074, db_A: 1.359, db_B: 0.095, four_A: 0.540, lbp_A: 2.077, hara_A: 0.561
+
+learning rate 0.0000129 -> 0.0000065
+End of epoch 59 / 60 	 Time Taken: 44 sec
+[Rank 0] (epoch: 60, iters: 40, time: 0.287, data: 0.001) , D_A: 0.106, G_A: 0.546, cycle_A: 0.535, idt_A: 0.307, D_B: 0.212, G_B: 0.346, cycle_B: 0.647, idt_B: 0.124, spec_A: 0.218, spec_B: 0.075, db_A: 0.805, db_B: 0.123, four_A: 0.457, lbp_A: 2.374, hara_A: 0.572
+
+[Rank 0] (epoch: 60, iters: 140, time: 0.290, data: 0.002) , D_A: 0.124, G_A: 0.588, cycle_A: 0.566, idt_A: 0.350, D_B: 0.165, G_B: 0.398, cycle_B: 0.636, idt_B: 0.149, spec_A: 0.215, spec_B: 0.082, db_A: 1.074, db_B: -0.092, four_A: 0.461, lbp_A: 2.233, hara_A: 0.493
+
+[Rank 0] (epoch: 60, iters: 240, time: 0.286, data: 0.002) , D_A: 0.088, G_A: 0.674, cycle_A: 0.508, idt_A: 0.463, D_B: 0.216, G_B: 0.410, cycle_B: 0.756, idt_B: 0.123, spec_A: 0.233, spec_B: 0.095, db_A: 1.098, db_B: -0.269, four_A: 0.436, lbp_A: 2.294, hara_A: 0.507
+
+learning rate 0.0000065 -> 0.0000000
+saving the model at the end of epoch 60, iters 14400
+End of epoch 60 / 60 	 Time Taken: 47 sec

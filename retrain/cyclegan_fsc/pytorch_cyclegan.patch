@@ -1,8 +1,219 @@
+diff --git a/data/__init__.py b/data/__init__.py
+index 3e4ea53..a1fecbd 100644
+--- a/data/__init__.py
++++ b/data/__init__.py
+@@ -85,7 +85,18 @@ class CustomDatasetDataLoader:
+             self.sampler = None
+             shuffle = not opt.serial_batches
+ 
+-        self.dataloader = torch.utils.data.DataLoader(self.dataset, batch_size=opt.batch_size, shuffle=shuffle, sampler=self.sampler, num_workers=int(opt.num_threads))
++        num_workers = int(opt.num_threads)
++        loader_kwargs = {
++            "batch_size": opt.batch_size,
++            "shuffle": shuffle,
++            "sampler": self.sampler,
++            "num_workers": num_workers,
++            "pin_memory": torch.cuda.is_available(),
++        }
++        if num_workers > 0:
++            loader_kwargs["persistent_workers"] = True
++            loader_kwargs["prefetch_factor"] = 2
++        self.dataloader = torch.utils.data.DataLoader(self.dataset, **loader_kwargs)
+ 
+     def load_data(self):
+         return self
+diff --git a/data/base_dataset.py b/data/base_dataset.py
+index 016bd89..8ff08c0 100755
+--- a/data/base_dataset.py
++++ b/data/base_dataset.py
+@@ -79,6 +79,80 @@ def get_params(opt, size):
+     return {"crop_pos": (x, y), "flip": flip}
+ 
+ 
++def _apply_make_power_2(img, base, method):
++    return __make_power_2(img, base=base, method=method)
++
++
++def _apply_scale_width(img, load_size, crop_size, method):
++    return __scale_width(img, load_size, crop_size, method)
++
++
++def _apply_crop(img, pos, size):
++    return __crop(img, pos, size)
++
++
++def _apply_flip(img, flip):
++    return __flip(img, flip)
++
++
++class _MakePower2:
++    """Picklable resize-to-multiple-of-base transform for Windows multiprocessing DataLoader."""
++
++    def __init__(self, base, method=transforms.InterpolationMode.BICUBIC):
++        self.base = base
++        self.method = method
++
++    def __call__(self, img):
++        return _apply_make_power_2(img, self.base, self.method)
++
++
++class _ScaleWidth:
++    def __init__(self, load_size, crop_size, method=transforms.InterpolationMode.BICUBIC):
++        self.load_size = load_size
++        self.crop_size = crop_size
++        self.method = method
++
++    def __call__(self, img):
++        return _apply_scale_width(img, self.load_size, self.crop_size, self.method)
++
++
++class _Crop:
++    def __init__(self, pos, size):
++        self.pos = pos
++        self.size = size
++
++    def __call__(self, img):
++        return _apply_crop(img, self.pos, self.size)
++
++
++class _Flip:
++    def __init__(self, flip):
++        self.flip = flip
++
++    def __call__(self, img):
++        return _apply_flip(img, self.flip)
++
++
++class _PadMultiple:
++    """Lossless reflection pad on bottom/right to a multiple of ``base`` (avoids bicubic resampling)."""
++
++    def __init__(self, base=4):
++        self.base = int(base)
++
++    def __call__(self, img):
++        ow, oh = img.size
++        pad_w = (self.base - ow % self.base) % self.base
++        pad_h = (self.base - oh % self.base) % self.base
++        if pad_w == 0 and pad_h == 0:
++            return img
++        arr = np.asarray(img)
++        if arr.ndim == 2:
++            padded = np.pad(arr, ((0, pad_h), (0, pad_w)), mode="reflect")
++        else:
++            padded = np.pad(arr, ((0, pad_h), (0, pad_w), (0, 0)), mode="reflect")
++        return Image.fromarray(padded)
++
++
+ def get_transform(opt, params=None, grayscale=False, method=transforms.InterpolationMode.BICUBIC, convert=True):
+     transform_list = []
+     if grayscale:
+@@ -87,22 +161,24 @@ def get_transform(opt, params=None, grayscale=False, method=transforms.Interpola
+         osize = [opt.load_size, opt.load_size]
+         transform_list.append(transforms.Resize(osize, method))
+     elif "scale_width" in opt.preprocess:
+-        transform_list.append(transforms.Lambda(lambda img: __scale_width(img, opt.load_size, opt.crop_size, method)))
++        transform_list.append(_ScaleWidth(opt.load_size, opt.crop_size, method))
+ 
+     if "crop" in opt.preprocess:
+         if params is None:
+             transform_list.append(transforms.RandomCrop(opt.crop_size))
+         else:
+-            transform_list.append(transforms.Lambda(lambda img: __crop(img, params["crop_pos"], opt.crop_size)))
++            transform_list.append(_Crop(params["crop_pos"], opt.crop_size))
+ 
+     if opt.preprocess == "none":
+-        transform_list.append(transforms.Lambda(lambda img: __make_power_2(img, base=4, method=method)))
++        transform_list.append(_MakePower2(base=4, method=method))
++    elif opt.preprocess == "pad4":
++        transform_list.append(_PadMultiple(base=4))
+ 
+     if not opt.no_flip:
+         if params is None:
+             transform_list.append(transforms.RandomHorizontalFlip())
+         elif params["flip"]:
+-            transform_list.append(transforms.Lambda(lambda img: __flip(img, params["flip"])))
++            transform_list.append(_Flip(params["flip"]))
+ 
+     if convert:
+         transform_list += [transforms.ToTensor()]
+diff --git a/data/unaligned_dataset.py b/data/unaligned_dataset.py
+index 3df7d15..edac0a9 100644
+--- a/data/unaligned_dataset.py
++++ b/data/unaligned_dataset.py
+@@ -1,4 +1,5 @@
+ import os
++from concurrent.futures import ThreadPoolExecutor
+ from data.base_dataset import BaseDataset, get_transform
+ from data.image_folder import make_dataset
+ from PIL import Image
+@@ -16,6 +17,11 @@ class UnalignedDataset(BaseDataset):
+     '/path/to/data/testA' and '/path/to/data/testB' during test time.
+     """
+ 
++    @staticmethod
++    def modify_commandline_options(parser, is_train):
++        parser.add_argument("--preload_ram", action="store_true", help="preload all dataset images into RAM once using all CPU threads")
++        return parser
++
+     def __init__(self, opt):
+         """Initialize this dataset class.
+ 
+@@ -36,6 +42,26 @@ class UnalignedDataset(BaseDataset):
+         self.transform_A = get_transform(self.opt, grayscale=(input_nc == 1))
+         self.transform_B = get_transform(self.opt, grayscale=(output_nc == 1))
+ 
++        self.preload_ram = bool(getattr(opt, "preload_ram", False))
++        self.preload_tensors = opt.preprocess in ("none", "pad4") and opt.no_flip
++        self.a_mode = "L" if input_nc == 1 else "RGB"
++        self.b_mode = "L" if output_nc == 1 else "RGB"
++        self.A_cache = None
++        self.B_cache = None
++        if self.preload_ram:
++            workers = os.cpu_count() or 1
++
++            def _load_one(args):
++                path, mode, tf = args
++                with Image.open(path) as img:
++                    conv = img.convert(mode)
++                    return tf(conv) if self.preload_tensors else conv
++
++            with ThreadPoolExecutor(max_workers=workers) as pool:
++                self.A_cache = list(pool.map(_load_one, ((p, self.a_mode, self.transform_A) for p in self.A_paths)))
++                self.B_cache = list(pool.map(_load_one, ((p, self.b_mode, self.transform_B) for p in self.B_paths)))
++            print(f"Preloaded {self.A_size} A + {self.B_size} B images into RAM using {workers} threads (tensors={self.preload_tensors})")
++
+     def __getitem__(self, index):
+         """Return a data point and its metadata information.
+ 
+@@ -54,11 +80,18 @@ class UnalignedDataset(BaseDataset):
+         else:  # randomize the index for domain B to avoid fixed pairs.
+             index_B = random.randint(0, self.B_size - 1)
+         B_path = self.B_paths[index_B]
+-        A_img = Image.open(A_path).convert("RGB")
+-        B_img = Image.open(B_path).convert("RGB")
+-        # apply image transformation
+-        A = self.transform_A(A_img)
+-        B = self.transform_B(B_img)
++        if self.preload_ram:
++            A = self.A_cache[index % self.A_size]
++            B = self.B_cache[index_B]
++            if not self.preload_tensors:
++                A = self.transform_A(A)
++                B = self.transform_B(B)
++        else:
++            A_img = Image.open(A_path).convert("RGB")
++            B_img = Image.open(B_path).convert("RGB")
++            # apply image transformation
++            A = self.transform_A(A_img)
++            B = self.transform_B(B_img)
+ 
+         return {"A": A, "B": B, "A_paths": A_path, "B_paths": B_path}
+ 
 diff --git a/models/cycle_gan_model.py b/models/cycle_gan_model.py
-index 9fa37b1..df501c5 100644
+index 9fa37b1..cabf25a 100644
 --- a/models/cycle_gan_model.py
 +++ b/models/cycle_gan_model.py
-@@ -40,6 +40,11 @@ class CycleGANModel(BaseModel):
+@@ -40,6 +40,21 @@ class CycleGANModel(BaseModel):
          parser.set_defaults(no_dropout=True)  # default CycleGAN did not use dropout
          if is_train:
              parser.add_argument("--lambda_A", type=float, default=10.0, help="weight for cycle loss (A -> B -> A)")
@@ -11,20 +222,40 @@ index 9fa37b1..df501c5 100644
 +            parser.add_argument("--spec_sectors", type=int, default=8, help="orientation sectors of the spectral profile")
 +            parser.add_argument("--spec_rmin", type=float, default=0.05, help="lowest ring centre, in cycles per pixel, that enters the spectral loss")
 +            parser.add_argument("--spec_ema", type=float, default=0.99, help="momentum of the running real-domain profile")
++            parser.add_argument("--lambda_fourier", type=float, default=0.0, help="weight of differentiable pad-train Fourier band distribution loss (0 = off)")
++            parser.add_argument("--lambda_lbp", type=float, default=0.0, help="weight of differentiable pad-train LBP histogram distribution loss (0 = off)")
++            parser.add_argument("--lambda_haralick", type=float, default=0.0, help="weight of differentiable mahotas Haralick distribution loss (0 = off)")
++            parser.add_argument("--feat_match", type=str, default="moments", choices=["moments", "mmd", "ema_l1"], help="distribution matching objective for feature losses")
++            parser.add_argument("--feat_queue", type=int, default=256, help="FIFO queue capacity of real-domain features for distribution matching")
++            parser.add_argument("--feat_fake_queue", type=int, default=32, help="FIFO queue capacity of detached fake features for moments/MMD")
++            parser.add_argument("--lbp_tau", type=float, default=0.35, help="sigmoid temperature for DifferentiableLBP")
++            parser.add_argument("--haralick_levels", type=int, default=256, help="grey levels for DifferentiableHaralick soft GLCM")
++            parser.add_argument("--feat_direction", type=str, default="AtoB", choices=["both", "AtoB"], help="apply feature losses only on A->B (fake_B vs real_B) or both domains")
++            parser.add_argument("--amp", action="store_true", help="enable bfloat16 mixed precision for generator and discriminator forward/backward (feature losses stay float32)")
              parser.add_argument("--lambda_B", type=float, default=10.0, help="weight for cycle loss (B -> A -> B)")
              parser.add_argument(
                  "--lambda_identity",
-@@ -59,6 +64,9 @@ class CycleGANModel(BaseModel):
+@@ -59,6 +74,19 @@ class CycleGANModel(BaseModel):
          BaseModel.__init__(self, opt)
          # specify the training losses you want to print out. The training/test scripts will call <BaseModel.get_current_losses>
          self.loss_names = ["D_A", "G_A", "cycle_A", "idt_A", "D_B", "G_B", "cycle_B", "idt_B"]
++        self.use_amp = bool(getattr(opt, "amp", False)) and self.isTrain and torch.cuda.is_available()
 +        self.lambda_spec = float(getattr(opt, "lambda_spec", 0.0)) if self.isTrain else 0.0
 +        if self.lambda_spec > 0:
 +            self.loss_names += ["spec_A", "spec_B", "db_A", "db_B"]   # db_*: signed deficit of the fake against the target, dB
++        self.lambda_fourier = float(getattr(opt, "lambda_fourier", 0.0)) if self.isTrain else 0.0
++        self.lambda_lbp = float(getattr(opt, "lambda_lbp", 0.0)) if self.isTrain else 0.0
++        self.lambda_haralick = float(getattr(opt, "lambda_haralick", 0.0)) if self.isTrain else 0.0
++        self.feat_direction = getattr(opt, "feat_direction", "AtoB") if self.isTrain else "AtoB"
++        for tag, lam in (("four", self.lambda_fourier), ("lbp", self.lambda_lbp), ("hara", self.lambda_haralick)):
++            if lam > 0:
++                self.loss_names.append(f"{tag}_A")
++                if self.feat_direction == "both":
++                    self.loss_names.append(f"{tag}_B")
          # specify the images you want to save/display. The training/test scripts will call <BaseModel.get_current_visuals>
          visual_names_A = ["real_A", "fake_B", "rec_A"]
          visual_names_B = ["real_B", "fake_A", "rec_B"]
-@@ -92,6 +100,10 @@ class CycleGANModel(BaseModel):
+@@ -92,6 +120,33 @@ class CycleGANModel(BaseModel):
              self.criterionGAN = networks.GANLoss(opt.gan_mode).to(self.device)  # define GAN loss.
              self.criterionCycle = torch.nn.L1Loss()
              self.criterionIdt = torch.nn.L1Loss()
@@ -32,32 +263,168 @@ index 9fa37b1..df501c5 100644
 +                from .spectral_loss import SpectralProfileLoss
 +                self.criterionSpec_A = SpectralProfileLoss(opt.spec_rings, opt.spec_sectors, opt.spec_rmin, opt.spec_ema)  # target real_B, applied to fake_B
 +                self.criterionSpec_B = SpectralProfileLoss(opt.spec_rings, opt.spec_sectors, opt.spec_rmin, opt.spec_ema)  # target real_A, applied to fake_A
++            self.feat_specs = []
++            if self.lambda_fourier > 0 or self.lambda_lbp > 0 or self.lambda_haralick > 0:
++                from .feature_losses import DifferentiableFourier, DifferentiableHaralick, DifferentiableLBP, DistributionFeatureLoss
++
++                def _make_feat_pair(tag, weight, ext_fn, standardize):
++                    crit_a = DistributionFeatureLoss(
++                        ext_fn(), match_mode=opt.feat_match, real_queue_size=opt.feat_queue,
++                        fake_queue_size=opt.feat_fake_queue, standardize=standardize,
++                    ).to(self.device)
++                    crit_b = None
++                    if self.feat_direction == "both":
++                        crit_b = DistributionFeatureLoss(
++                            ext_fn(), match_mode=opt.feat_match, real_queue_size=opt.feat_queue,
++                            fake_queue_size=opt.feat_fake_queue, standardize=standardize,
++                        ).to(self.device)
++                    self.feat_specs.append((tag, weight, crit_a, crit_b))
++
++                if self.lambda_fourier > 0:
++                    _make_feat_pair("four", self.lambda_fourier, DifferentiableFourier, True)
++                if self.lambda_lbp > 0:
++                    _make_feat_pair("lbp", self.lambda_lbp, lambda: DifferentiableLBP(tau=opt.lbp_tau), True)
++                if self.lambda_haralick > 0:
++                    _make_feat_pair("hara", self.lambda_haralick, lambda: DifferentiableHaralick(levels=opt.haralick_levels), True)
              # initialize optimizers; schedulers will be automatically created by function <BaseModel.setup>.
              self.optimizer_G = torch.optim.Adam(itertools.chain(self.netG_A.parameters(), self.netG_B.parameters()), lr=opt.lr, betas=(opt.beta1, 0.999))
              self.optimizer_D = torch.optim.Adam(itertools.chain(self.netD_A.parameters(), self.netD_B.parameters()), lr=opt.lr, betas=(opt.beta1, 0.999))
-@@ -175,8 +187,19 @@ class CycleGANModel(BaseModel):
-         self.loss_cycle_A = self.criterionCycle(self.rec_A, self.real_A) * lambda_A
-         # Backward cycle loss || G_A(G_B(B)) - B||
-         self.loss_cycle_B = self.criterionCycle(self.rec_B, self.real_B) * lambda_B
-+        # Spectral profile loss: fake_B against the running real_B profile, fake_A against real_A
+@@ -107,16 +162,17 @@ class CycleGANModel(BaseModel):
+         The option 'direction' can be used to swap domain A and domain B.
+         """
+         AtoB = self.opt.direction == "AtoB"
+-        self.real_A = input["A" if AtoB else "B"].to(self.device)
+-        self.real_B = input["B" if AtoB else "A"].to(self.device)
++        self.real_A = input["A" if AtoB else "B"].to(self.device, non_blocking=True)
++        self.real_B = input["B" if AtoB else "A"].to(self.device, non_blocking=True)
+         self.image_paths = input["A_paths" if AtoB else "B_paths"]
+ 
+     def forward(self):
+         """Run forward pass; called by both functions <optimize_parameters> and <test>."""
+-        self.fake_B = self.netG_A(self.real_A)  # G_A(A)
+-        self.rec_A = self.netG_B(self.fake_B)  # G_B(G_A(A))
+-        self.fake_A = self.netG_B(self.real_B)  # G_B(B)
+-        self.rec_B = self.netG_A(self.fake_A)  # G_A(G_B(B))
++        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=self.use_amp):
++            self.fake_B = self.netG_A(self.real_A)  # G_A(A)
++            self.rec_A = self.netG_B(self.fake_B)  # G_B(G_A(A))
++            self.fake_A = self.netG_B(self.real_B)  # G_B(B)
++            self.rec_B = self.netG_A(self.fake_A)  # G_A(G_B(B))
+ 
+     def backward_D_basic(self, netD, real, fake):
+         """Calculate GAN loss for the discriminator
+@@ -129,14 +185,15 @@ class CycleGANModel(BaseModel):
+         Return the discriminator loss.
+         We also call loss_D.backward() to calculate the gradients.
+         """
+-        # Real
+-        pred_real = netD(real)
+-        loss_D_real = self.criterionGAN(pred_real, True)
+-        # Fake
+-        pred_fake = netD(fake.detach())
+-        loss_D_fake = self.criterionGAN(pred_fake, False)
+-        # Combined loss and calculate gradients
+-        loss_D = (loss_D_real + loss_D_fake) * 0.5
++        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=self.use_amp):
++            # Real
++            pred_real = netD(real)
++            loss_D_real = self.criterionGAN(pred_real, True)
++            # Fake
++            pred_fake = netD(fake.detach())
++            loss_D_fake = self.criterionGAN(pred_fake, False)
++            # Combined loss and calculate gradients
++            loss_D = (loss_D_real + loss_D_fake) * 0.5
+         loss_D.backward()
+         return loss_D
+ 
+@@ -155,28 +212,65 @@ class CycleGANModel(BaseModel):
+         lambda_idt = self.opt.lambda_identity
+         lambda_A = self.opt.lambda_A
+         lambda_B = self.opt.lambda_B
+-        # Identity loss
+-        if lambda_idt > 0:
+-            # G_A should be identity if real_B is fed: ||G_A(B) - B||
+-            self.idt_A = self.netG_A(self.real_B)
+-            self.loss_idt_A = self.criterionIdt(self.idt_A, self.real_B) * lambda_B * lambda_idt
+-            # G_B should be identity if real_A is fed: ||G_B(A) - A||
+-            self.idt_B = self.netG_B(self.real_A)
+-            self.loss_idt_B = self.criterionIdt(self.idt_B, self.real_A) * lambda_A * lambda_idt
++        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=self.use_amp):
++            # Identity loss
++            if lambda_idt > 0:
++                # G_A should be identity if real_B is fed: ||G_A(B) - B||
++                self.idt_A = self.netG_A(self.real_B)
++                self.loss_idt_A = self.criterionIdt(self.idt_A, self.real_B) * lambda_B * lambda_idt
++                # G_B should be identity if real_A is fed: ||G_B(A) - A||
++                self.idt_B = self.netG_B(self.real_A)
++                self.loss_idt_B = self.criterionIdt(self.idt_B, self.real_A) * lambda_A * lambda_idt
++            else:
++                self.loss_idt_A = 0
++                self.loss_idt_B = 0
++
++            # GAN loss D_A(G_A(A))
++            self.loss_G_A = self.criterionGAN(self.netD_A(self.fake_B), True)
++            # GAN loss D_B(G_B(B))
++            self.loss_G_B = self.criterionGAN(self.netD_B(self.fake_A), True)
++            # Forward cycle loss || G_B(G_A(A)) - A||
++            self.loss_cycle_A = self.criterionCycle(self.rec_A, self.real_A) * lambda_A
++            # Backward cycle loss || G_A(G_B(B)) - B||
++            self.loss_cycle_B = self.criterionCycle(self.rec_B, self.real_B) * lambda_B
++
++        # Spectral profile loss (float32): fake_B against the running real_B profile, fake_A against real_A
 +        if self.lambda_spec > 0:
-+            self.criterionSpec_A.update(self.real_B)
-+            self.criterionSpec_B.update(self.real_A)
-+            self.loss_spec_A = self.criterionSpec_A(self.fake_B) * self.lambda_spec
-+            self.loss_spec_B = self.criterionSpec_B(self.fake_A) * self.lambda_spec
-+            self.loss_db_A = self.criterionSpec_A.deficit_db(self.fake_B)
-+            self.loss_db_B = self.criterionSpec_B.deficit_db(self.fake_A)
-+        else:
++            self.criterionSpec_A.update(self.real_B.float())
++            self.criterionSpec_B.update(self.real_A.float())
++            self.loss_spec_A = self.criterionSpec_A(self.fake_B.float()) * self.lambda_spec
++            self.loss_spec_B = self.criterionSpec_B(self.fake_A.float()) * self.lambda_spec
++            self.loss_db_A = self.criterionSpec_A.deficit_db(self.fake_B.float())
++            self.loss_db_B = self.criterionSpec_B.deficit_db(self.fake_A.float())
+         else:
+-            self.loss_idt_A = 0
+-            self.loss_idt_B = 0
+-
+-        # GAN loss D_A(G_A(A))
+-        self.loss_G_A = self.criterionGAN(self.netD_A(self.fake_B), True)
+-        # GAN loss D_B(G_B(B))
+-        self.loss_G_B = self.criterionGAN(self.netD_B(self.fake_A), True)
+-        # Forward cycle loss || G_B(G_A(A)) - A||
+-        self.loss_cycle_A = self.criterionCycle(self.rec_A, self.real_A) * lambda_A
+-        # Backward cycle loss || G_A(G_B(B)) - B||
+-        self.loss_cycle_B = self.criterionCycle(self.rec_B, self.real_B) * lambda_B
 +            self.loss_spec_A = 0
 +            self.loss_spec_B = 0
++
++        # Differentiable PAD feature distribution losses (float32)
++        feat_total = 0
++        for tag, weight, crit_a, crit_b in self.feat_specs:
++            crit_a.update_real(self.real_B)
++            la = crit_a(self.fake_B) * weight
++            setattr(self, f"loss_{tag}_A", la)
++            feat_total = feat_total + la
++            if crit_b is not None:
++                crit_b.update_real(self.real_A)
++                lb = crit_b(self.fake_A) * weight
++                setattr(self, f"loss_{tag}_B", lb)
++                feat_total = feat_total + lb
++
          # combined loss and calculate gradients
 -        self.loss_G = self.loss_G_A + self.loss_G_B + self.loss_cycle_A + self.loss_cycle_B + self.loss_idt_A + self.loss_idt_B
-+        self.loss_G = self.loss_G_A + self.loss_G_B + self.loss_cycle_A + self.loss_cycle_B + self.loss_idt_A + self.loss_idt_B + self.loss_spec_A + self.loss_spec_B
++        self.loss_G = (
++            self.loss_G_A.float()
++            + self.loss_G_B.float()
++            + self.loss_cycle_A.float()
++            + self.loss_cycle_B.float()
++            + (self.loss_idt_A.float() if isinstance(self.loss_idt_A, torch.Tensor) else self.loss_idt_A)
++            + (self.loss_idt_B.float() if isinstance(self.loss_idt_B, torch.Tensor) else self.loss_idt_B)
++            + self.loss_spec_A
++            + self.loss_spec_B
++            + feat_total
++        )
          self.loss_G.backward()
  
      def optimize_parameters(self):
 diff --git a/models/networks.py b/models/networks.py
-index ec1686f..20fd3a4 100644
+index ec1686f..83c35a3 100644
 --- a/models/networks.py
 +++ b/models/networks.py
 @@ -147,7 +147,10 @@ def define_G(input_nc, output_nc, ngf, netG, norm="batch", use_dropout=False, in
@@ -65,7 +432,7 @@ index ec1686f..20fd3a4 100644
      norm_layer = get_norm_layer(norm_type=norm)
  
 -    if netG == "resnet_9blocks":
-+    if netG in ("resnet_9blocks_fsc", "resnet_6blocks_fsc"):  # fixed smooth convolutional layers (Kinoshita & Kiya)
++    if netG in ("resnet_9blocks_fsc", "resnet_6blocks_fsc", "resnet_9blocks_fsc_noise", "resnet_6blocks_fsc_noise"):  # fixed smooth convolutional layers (Kinoshita & Kiya)
 +        from models.fsc_networks import build_G
 +        net = build_G(netG, input_nc, output_nc, ngf, norm, use_dropout)
 +    elif netG == "resnet_9blocks":
@@ -84,6 +451,29 @@ index ec1686f..20fd3a4 100644
          net = NLayerDiscriminator(input_nc, ndf, n_layers=3, norm_layer=norm_layer)
      elif netD == "n_layers":  # more options
          net = NLayerDiscriminator(input_nc, ndf, n_layers_D, norm_layer=norm_layer)
+diff --git a/train.py b/train.py
+index 254755f..9a413f2 100644
+--- a/train.py
++++ b/train.py
+@@ -20,6 +20,7 @@ See frequently asked questions at: https://github.com/junyanz/pytorch-CycleGAN-a
+ """
+ 
+ import time
++import torch
+ from options.train_options import TrainOptions
+ from data import create_dataset
+ from models import create_model
+@@ -30,6 +31,10 @@ from util.util import init_ddp, cleanup_ddp
+ if __name__ == "__main__":
+     opt = TrainOptions().parse()  # get training options
+     opt.device = init_ddp()
++    if torch.cuda.is_available():
++        torch.backends.cudnn.benchmark = True
++        torch.backends.cuda.matmul.allow_tf32 = True
++        torch.backends.cudnn.allow_tf32 = True
+     dataset = create_dataset(opt)  # create a dataset given opt.dataset_mode and other options
+     dataset_size = len(dataset)  # get the number of images in the dataset.
+     print(f"The number of training images = {dataset_size}")
 diff --git a/util/visualizer.py b/util/visualizer.py
 index a3573fa..8044bf5 100644
 --- a/util/visualizer.py

@@ -8,6 +8,8 @@ Example (PowerShell):
   python run_pad_train_cleaned.py --data-root <data root> --source AE_Res-clean --datasets PLUS --out <work>/results_pad_train_PLUS_clean.csv
 """
 import argparse
+import inspect
+import os
 from pathlib import Path
 
 import pad_train
@@ -27,6 +29,7 @@ def main():
     ap.add_argument("--extractors", nargs="+", default=["fourier", HARALICK, "lbp"])
     ap.add_argument("--per-fold", action="store_true")
     ap.add_argument("--scale", action="store_true", help="standardise the features before the k-NN (StandardScaler fitted on the training fold only)")
+    ap.add_argument("--workers", type=int, default=os.cpu_count() or 1, help="CPU worker threads for image loading and feature extraction")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -37,8 +40,18 @@ def main():
             raise SystemExit(f"missing folder: {settings.data_root / name}")
         settings.synthetic_sources[name] = DataSource(name=name, path=Path(name), url=None)
 
-    table = pad_train.evaluate(datasets=a.datasets, extractors=a.extractors, synthetic=a.source,
-                               protocols=["baseline", "synthetic"], per_fold=a.per_fold, download=False)
+    eval_kwargs = dict(
+        datasets=a.datasets,
+        extractors=a.extractors,
+        synthetic=a.source,
+        protocols=["baseline", "synthetic"],
+        per_fold=a.per_fold,
+        download=False,
+    )
+    if "workers" in inspect.signature(pad_train.evaluate).parameters:
+        eval_kwargs["workers"] = max(1, a.workers)
+
+    table = pad_train.evaluate(**eval_kwargs)
     table.to_csv(a.out, index=False)
     print(table.to_string(index=False))
     print("->", a.out)

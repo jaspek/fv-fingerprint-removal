@@ -1,0 +1,8 @@
+﻿dataset extractor  protocol             train_attack    APCER    BPCER     ACER
+  IDIAP   fourier  baseline                    spoof 0.000000 0.004167 0.002083
+  IDIAP   fourier synthetic CycleGAN-fsc-feat3-IDIAP 0.000000 0.004167 0.002083
+  IDIAP  haralick  baseline                    spoof 0.012500 0.000000 0.006250
+  IDIAP  haralick synthetic CycleGAN-fsc-feat3-IDIAP 0.041667 0.004167 0.022917
+  IDIAP       lbp  baseline                    spoof 0.029167 0.012500 0.020833
+  IDIAP       lbp synthetic CycleGAN-fsc-feat3-IDIAP 0.566667 0.004167 0.285417
+-> F:\FH_Salzburg\Media_Security\Proseminar\fv-fingerprint-removal\results\results_pad_train_v210_IDIAP_cyclegan_feat3.csv

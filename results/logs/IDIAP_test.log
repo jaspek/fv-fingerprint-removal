@@ -1,0 +1,99 @@
+﻿Warning: wandb package cannot be found. The option "--use_wandb" will result in error.
+----------------- Options ---------------
+             aspect_ratio: 1.0                           
+               batch_size: 1                             
+          checkpoints_dir: ./checkpoints                 
+                crop_size: 256                           
+                 dataroot: ../datasets/idiap_fv/testA    	[default: None]
+             dataset_mode: single                        
+                direction: AtoB                          
+          display_winsize: 256                           
+                    epoch: latest                        
+                     eval: False                         
+                init_gain: 0.02                          
+                init_type: normal                        
+                 input_nc: 1                             	[default: 3]
+                  isTrain: False                         	[default: None]
+                load_iter: 0                             	[default: 0]
+                load_size: 256                           
+         max_dataset_size: inf                           
+                    model: test                          
+             model_suffix: _A                            	[default: ]
+               n_layers_D: 3                             
+                     name: idiap_fsc_feat3               	[default: experiment_name]
+                      ndf: 64                            
+                     netD: basic                         
+                     netG: resnet_9blocks_fsc_noise      	[default: resnet_9blocks]
+                      ngf: 64                            
+               no_dropout: True                          	[default: False]
+                  no_flip: True                          	[default: False]
+                     norm: instance                      
+                 num_test: 2048                          	[default: 50]
+              num_threads: 4                             
+                output_nc: 1                             	[default: 3]
+                    phase: test                          
+               preprocess: pad4                          	[default: resize_and_crop]
+              results_dir: ./results/                    
+           serial_batches: False                         
+                   suffix:                               
+                use_wandb: False                         
+                  verbose: False                         
+       wandb_project_name: CycleGAN-and-pix2pix          
+----------------- End -------------------
+dataset [SingleDataset] was created
+model [TestModel] was created
+Initialized with device cuda:0
+initialize network with normal
+loading the model from checkpoints\idiap_fsc_feat3\latest_net_G_A.pth
+---------- Networks initialized -------------
+[Network G_A] Total number of parameters : 11.654 M
+-----------------------------------------------
+creating web directory results\idiap_fsc_feat3\test_latest
+processing (0000)-th image... ['..\\datasets\\idiap_fv\\testA\\001-M_001_L_1.png']
+processing (0005)-th image... ['..\\datasets\\idiap_fv\\testA\\002-M_002_L_2.png']
+processing (0010)-th image... ['..\\datasets\\idiap_fv\\testA\\003-M_003_R_1.png']
+processing (0015)-th image... ['..\\datasets\\idiap_fv\\testA\\004-F_004_R_2.png']
+processing (0020)-th image... ['..\\datasets\\idiap_fv\\testA\\006-M_006_L_1.png']
+processing (0025)-th image... ['..\\datasets\\idiap_fv\\testA\\008-M_008_L_2.png']
+processing (0030)-th image... ['..\\datasets\\idiap_fv\\testA\\009-M_009_R_1.png']
+processing (0035)-th image... ['..\\datasets\\idiap_fv\\testA\\010-M_010_R_2.png']
+processing (0040)-th image... ['..\\datasets\\idiap_fv\\testA\\012-M_012_L_1.png']
+processing (0045)-th image... ['..\\datasets\\idiap_fv\\testA\\013-M_013_L_2.png']
+processing (0050)-th image... ['..\\datasets\\idiap_fv\\testA\\014-F_014_R_1.png']
+processing (0055)-th image... ['..\\datasets\\idiap_fv\\testA\\015-F_015_R_2.png']
+processing (0060)-th image... ['..\\datasets\\idiap_fv\\testA\\017-F_017_L_1.png']
+processing (0065)-th image... ['..\\datasets\\idiap_fv\\testA\\018-M_018_L_2.png']
+processing (0070)-th image... ['..\\datasets\\idiap_fv\\testA\\019-M_019_R_1.png']
+processing (0075)-th image... ['..\\datasets\\idiap_fv\\testA\\020-F_020_R_2.png']
+processing (0080)-th image... ['..\\datasets\\idiap_fv\\testA\\022-M_022_L_1.png']
+processing (0085)-th image... ['..\\datasets\\idiap_fv\\testA\\023-F_023_L_2.png']
+processing (0090)-th image... ['..\\datasets\\idiap_fv\\testA\\024-M_024_R_1.png']
+processing (0095)-th image... ['..\\datasets\\idiap_fv\\testA\\025-F_025_R_2.png']
+processing (0100)-th image... ['..\\datasets\\idiap_fv\\testA\\027-M_027_L_1.png']
+processing (0105)-th image... ['..\\datasets\\idiap_fv\\testA\\028-M_028_L_2.png']
+processing (0110)-th image... ['..\\datasets\\idiap_fv\\testA\\029-M_029_R_1.png']
+processing (0115)-th image... ['..\\datasets\\idiap_fv\\testA\\030-M_030_R_2.png']
+processing (0120)-th image... ['..\\datasets\\idiap_fv\\testA\\032-M_032_L_1.png']
+processing (0125)-th image... ['..\\datasets\\idiap_fv\\testA\\033-M_033_L_2.png']
+processing (0130)-th image... ['..\\datasets\\idiap_fv\\testA\\034-M_034_R_1.png']
+processing (0135)-th image... ['..\\datasets\\idiap_fv\\testA\\035-M_035_R_2.png']
+processing (0140)-th image... ['..\\datasets\\idiap_fv\\testA\\037-M_037_L_1.png']
+processing (0145)-th image... ['..\\datasets\\idiap_fv\\testA\\038-M_038_L_2.png']
+processing (0150)-th image... ['..\\datasets\\idiap_fv\\testA\\039-F_039_R_1.png']
+processing (0155)-th image... ['..\\datasets\\idiap_fv\\testA\\040-F_040_R_2.png']
+processing (0160)-th image... ['..\\datasets\\idiap_fv\\testA\\050-M_050_L_1.png']
+processing (0165)-th image... ['..\\datasets\\idiap_fv\\testA\\051-M_051_L_2.png']
+processing (0170)-th image... ['..\\datasets\\idiap_fv\\testA\\052-M_052_R_1.png']
+processing (0175)-th image... ['..\\datasets\\idiap_fv\\testA\\053-F_053_R_2.png']
+processing (0180)-th image... ['..\\datasets\\idiap_fv\\testA\\055-F_055_L_1.png']
+processing (0185)-th image... ['..\\datasets\\idiap_fv\\testA\\056-M_056_L_2.png']
+processing (0190)-th image... ['..\\datasets\\idiap_fv\\testA\\057-M_057_R_1.png']
+processing (0195)-th image... ['..\\datasets\\idiap_fv\\testA\\058-M_058_R_2.png']
+processing (0200)-th image... ['..\\datasets\\idiap_fv\\testA\\060-M_060_L_1.png']
+processing (0205)-th image... ['..\\datasets\\idiap_fv\\testA\\062-M_062_L_2.png']
+processing (0210)-th image... ['..\\datasets\\idiap_fv\\testA\\063-F_063_R_1.png']
+processing (0215)-th image... ['..\\datasets\\idiap_fv\\testA\\065-M_065_R_2.png']
+processing (0220)-th image... ['..\\datasets\\idiap_fv\\testA\\067-M_067_L_1.png']
+processing (0225)-th image... ['..\\datasets\\idiap_fv\\testA\\069-F_069_L_2.png']
+processing (0230)-th image... ['..\\datasets\\idiap_fv\\testA\\070-M_070_R_1.png']
+processing (0235)-th image... ['..\\datasets\\idiap_fv\\testA\\071-M_071_R_2.png']
